@@ -21,11 +21,37 @@ function loaded(content) {
   return Promise.allSettled([...images, ...fonts]);
 }
 
+/** Keeps the layout for the next map, in this browser only; the server reads the cookie. */
+function remember(query, seconds) {
+  const secure = window.location.protocol === "https:" ? ";secure" : "";
+  document.cookie = `okf-print=${encodeURIComponent(query)};path=/bundles;max-age=${seconds};samesite=lax${secure}`;
+}
+
 window.addEventListener("DOMContentLoaded", async () => {
   const at = (id) => document.getElementById(id);
   const [state, save] = [at("state"), at("save")];
   const form = document.querySelector(".bar form");
+  const more = at("more");
+  more.open = window.sessionStorage.getItem("okf-print-more") === "1";
+  more.addEventListener("toggle", () =>
+    window.sessionStorage.setItem("okf-print-more", more.open ? "1" : "0"),
+  );
   form.addEventListener("change", () => form.requestSubmit());
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    // Of a checkbox and the 0 before it the last one counts.
+    const values = new Map(new window.FormData(form));
+    if (values.get("margins") !== "own") {
+      for (const side of ["top", "bottom", "inner", "outer"]) values.delete(side);
+    }
+    const query = new window.URLSearchParams([...values]).toString();
+    remember(query, 365 * 24 * 3600);
+    window.location.replace(`${window.location.pathname}?${query}`);
+  });
+  at("reset")?.addEventListener("click", () => {
+    remember("", 0);
+    window.location.replace(window.location.pathname);
+  });
   save.addEventListener("click", () => window.print());
   try {
     const css = at("book-styles").textContent;

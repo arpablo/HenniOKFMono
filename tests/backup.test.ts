@@ -65,6 +65,7 @@ const SETTINGS: Record<string, unknown> = {
   "extensions.json": { off: ["skills"] },
   "display.json": { iconHeight: 32 },
   "vocabulary.json": { shared: "c".repeat(64), exempt: [] },
+  "print.json": { paper: "a5", facing: "1" },
 };
 
 /** A data directory with the settings and one database. */

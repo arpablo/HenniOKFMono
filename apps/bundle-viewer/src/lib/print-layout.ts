@@ -53,20 +53,147 @@ export type Paper = keyof typeof PAPERS;
 export const PAPER_IDS = Object.keys(PAPERS) as readonly Paper[];
 export const paperName = (paper: Paper): string => PAPERS[paper].name;
 
+/** How wide the margins are against those of the paper; `own` takes them in mm. */
+const MARGIN_FACTORS = { narrow: 0.7, normal: 1, wide: 1.25 } as const;
+export const MARGIN_IDS = ["narrow", "normal", "wide", "own"] as const;
+export type Margins = (typeof MARGIN_IDS)[number];
+
+export const SIDES = ["top", "bottom", "inner", "outer"] as const;
+export type Side = (typeof SIDES)[number];
+
+/** The space between the lines, as a factor of the type size. */
+const LEADINGS = { tight: 1.35, normal: 1.5, loose: 1.65 } as const;
+export type Leading = keyof typeof LEADINGS;
+export const LEADING_IDS = Object.keys(LEADINGS) as readonly Leading[];
+
+/** What a field may hold: margins in mm, the type size in pt. */
+export const LIMITS = {
+  margin: { min: 5, max: 60, step: 1 },
+  size: { min: 7, max: 16, step: 0.2 },
+} as const;
+
+/** The parts of the book a layout can leave out. */
+export const PARTS = ["head", "number", "cover", "contents"] as const;
+export type Part = (typeof PARTS)[number];
+
 export type PrintLayout = {
   paper: Paper;
   /** Left and right pages: the wider margin lies at the binding, the page number outside. */
   facing: boolean;
+  margins: Margins;
+  /** Millimetres, which count with `margins: "own"`. On single pages `inner` is the left. */
+  own: Record<Side, number>;
+  /** The type size in pt, or null for the one that suits the paper. */
+  size: number | null;
+  leading: Leading;
+  /** Whether each concept begins on a page of its own, or only each chapter. */
+  breaks: boolean;
+} & Record<Part, boolean>;
+
+export const DEFAULT_PRINT_LAYOUT: PrintLayout = {
+  paper: "a4",
+  facing: false,
+  margins: "normal",
+  own: { top: 28, bottom: 28, inner: 28, outer: 28 },
+  size: null,
+  leading: "normal",
+  breaks: true,
+  head: true,
+  number: true,
+  cover: true,
+  contents: true,
 };
 
-export const DEFAULT_PRINT_LAYOUT: PrintLayout = { paper: "a4", facing: false };
+const SWITCHES = ["facing", "breaks", ...PARTS] as const;
 
-/** The layout an address asks for; what it does not say, or says wrongly, is the default. */
-export function readPrintLayout(query: URLSearchParams): PrintLayout {
-  const paper = query.get("paper") as Paper;
+/**
+ * The layout that an address, a form or a stored choice asks for. What it does
+ * not say, or says wrongly, comes from `base`. A form sends `0` before the `1`
+ * of a checkbox, so the last value of a name counts.
+ */
+export function readPrintLayout(
+  query: URLSearchParams,
+  base: PrintLayout = DEFAULT_PRINT_LAYOUT,
+): PrintLayout {
+  const last = (name: string) => query.getAll(name).at(-1);
+  const one = <T extends string>(name: string, ids: readonly T[], other: T): T => {
+    const value = last(name) as T;
+    return ids.includes(value) ? value : other;
+  };
+  const measure = (name: string, { min, max }: { min: number; max: number }) => {
+    const text = last(name)?.trim().replace(",", ".");
+    const value = text ? Number(text) : NaN;
+    return Number.isFinite(value)
+      ? Math.round(Math.min(max, Math.max(min, value)) * 10) / 10
+      : null;
+  };
+  const margin = (side: Side) => measure(side, LIMITS.margin) ?? base.own[side];
+  const layout: PrintLayout = {
+    ...base,
+    paper: one("paper", PAPER_IDS, base.paper),
+    margins: one("margins", MARGIN_IDS, base.margins),
+    own: {
+      top: margin("top"),
+      bottom: margin("bottom"),
+      inner: margin("inner"),
+      outer: margin("outer"),
+    },
+    // An empty field is the size of the paper; a missing one says nothing.
+    size: last("size") === "" ? null : (measure("size", LIMITS.size) ?? base.size),
+    leading: one("leading", LEADING_IDS, base.leading),
+  };
+  for (const name of SWITCHES) {
+    const value = last(name);
+    if (value === "0" || value === "1") layout[name] = value === "1";
+  }
+  return layout;
+}
+
+/** The layout as an address says it, the counterpart of `readPrintLayout`. */
+export function writePrintLayout(layout: PrintLayout): URLSearchParams {
+  const query = new URLSearchParams({ paper: layout.paper, margins: layout.margins });
+  if (layout.margins === "own") {
+    for (const side of SIDES) query.set(side, String(layout.own[side]));
+  }
+  query.set("size", layout.size === null ? "" : String(layout.size));
+  query.set("leading", layout.leading);
+  for (const name of SWITCHES) query.set(name, layout[name] ? "1" : "0");
+  return query;
+}
+
+/** The type size that suits a paper, in pt. */
+export const paperSize = (paper: Paper): number => PAPERS[paper].type;
+
+/** The page of a layout in numbers: millimetres, and pt for the type. */
+export type Sheet = Record<Side | "width" | "height", number> & {
+  type: number;
+  leading: number;
+};
+
+/** What a layout comes to on its paper. On single pages both sides are equal, unless they are own. */
+export function sheet(layout: PrintLayout): Sheet {
+  const p = PAPERS[layout.paper];
+  const { margins, facing } = layout;
+  const round = (n: number) => Math.round(n * 10) / 10;
+  let sides: Record<Side, number>;
+  if (margins === "own") {
+    sides = layout.own;
+  } else {
+    const f = MARGIN_FACTORS[margins];
+    const even = (p.inner + p.outer) / 2;
+    sides = {
+      top: round(p.top * f),
+      bottom: round(p.bottom * f),
+      inner: round((facing ? p.inner : even) * f),
+      outer: round((facing ? p.outer : even) * f),
+    };
+  }
   return {
-    paper: PAPER_IDS.includes(paper) ? paper : DEFAULT_PRINT_LAYOUT.paper,
-    facing: query.get("facing") === "1",
+    ...sides,
+    width: p.width,
+    height: p.height,
+    type: layout.size ?? p.type,
+    leading: LEADINGS[layout.leading],
   };
 }
 
@@ -104,26 +231,37 @@ export const PRINT_FONTS = (Object.keys(RANGES) as (keyof typeof RANGES)[])
 export const SANS = '"OKF Print Inter",system-ui,sans-serif';
 const SERIF = '"OKF Print Source Serif 4",Georgia,serif';
 
-const HEAD = `font:500 6.8pt/1.2 ${SANS};letter-spacing:.07em;text-transform:uppercase;color:#6b665e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;padding-bottom:2mm;margin-bottom:6mm;border-bottom:.4pt solid #b9b3a8`;
-const FOOT = `font:500 8.2pt/1 ${SANS};font-variant-numeric:tabular-nums;color:#3a3732;vertical-align:top;padding-top:6.5mm`;
+/** The lines at the top and at the bottom keep their distance to the text while the margin has room. */
+const headLook = (top: number) =>
+  `font:500 6.8pt/1.2 ${SANS};letter-spacing:.07em;text-transform:uppercase;color:#6b665e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;padding-bottom:${Math.min(2, top * 0.1)}mm;margin-bottom:${Math.min(6, top * 0.25)}mm;border-bottom:.4pt solid #b9b3a8`;
+const footLook = (bottom: number) =>
+  `font:500 8.2pt/1 ${SANS};font-variant-numeric:tabular-nums;color:#3a3732;vertical-align:top;padding-top:${Math.min(6.5, bottom * 0.3)}mm`;
+
+/** A text as a string of CSS; every sign beyond letters and digits is written as its number. */
+const cssString = (text: string) =>
+  `"${text.replace(/[^\p{L}\p{N} ]/gu, (c) => `\\${c.codePointAt(0)!.toString(16)} `)}"`;
 
 /** The rules of the pages: size, margins, and what stands above and below the text. */
-function pageRules({ paper, facing }: PrintLayout): string {
-  const p = PAPERS[paper];
+function pageRules(layout: PrintLayout, title: string): string {
+  const p = sheet(layout);
   const mm = (...sides: number[]) => sides.map((n) => `${n}mm`).join(" ");
   const box = (place: string, content: string, look: string, align: string) =>
     `@${place}{content:${content};${look};text-align:${align}}`;
+  const head = (place: string, content: string, align: string) =>
+    layout.head ? box(place, content, headLook(p.top), align) : "";
+  const foot = (place: string, align: string) =>
+    layout.number ? box(place, "counter(page)", footLook(p.bottom), align) : "";
+  const map = cssString(title);
   const bare = ["top-left", "top-right", "bottom-left", "bottom-center", "bottom-right"]
     .map((place) => `@${place}{content:none;border:0}`)
     .join("");
   const size = `size:${p.width}mm ${p.height}mm`;
-  if (!facing) {
-    const side = (p.inner + p.outer) / 2;
+  if (!layout.facing) {
     return [
-      `@page{${size};margin:${mm(p.top, side, p.bottom)};`,
-      box("top-left", "string(map)", HEAD, "left"),
-      box("top-right", "string(chapter)", HEAD, "right"),
-      box("bottom-center", "counter(page)", FOOT, "center"),
+      `@page{${size};margin:${mm(p.top, p.outer, p.bottom, p.inner)};`,
+      head("top-left", map, "left"),
+      head("top-right", "string(chapter)", "right"),
+      foot("bottom-center", "center"),
       `}`,
       `@page front{${bare}}`,
     ].join("\n");
@@ -131,12 +269,12 @@ function pageRules({ paper, facing }: PrintLayout): string {
   return [
     `@page{${size};margin:${mm(p.top, p.outer, p.bottom, p.inner)}}`,
     `@page:left{margin:${mm(p.top, p.inner, p.bottom, p.outer)};`,
-    box("top-left", "string(map)", HEAD, "left"),
-    box("bottom-left", "counter(page)", FOOT, "left"),
+    head("top-left", map, "left"),
+    foot("bottom-left", "left"),
     `}`,
     `@page:right{margin:${mm(p.top, p.outer, p.bottom, p.inner)};`,
-    box("top-right", "string(chapter)", HEAD, "right"),
-    box("bottom-right", "counter(page)", FOOT, "right"),
+    head("top-right", "string(chapter)", "right"),
+    foot("bottom-right", "right"),
     `}`,
     ...["front", "front:left", "front:right"].map((name) => `@page ${name}{${bare}}`),
   ].join("\n");
@@ -164,13 +302,13 @@ const LEVELS = [
   )
   .join("\n");
 
-/** The style sheet of the pages. */
-export function printStyles(layout: PrintLayout): string {
-  const { type, height, top, bottom } = PAPERS[layout.paper];
+/** The style sheet of the pages of a map with this title. */
+export function printStyles(layout: PrintLayout, title: string): string {
+  const { type, leading, height, top, bottom } = sheet(layout);
   const text = height - top - bottom;
   return `${PRINT_FONTS}
-${pageRules(layout)}
-.book{font:${type}pt/1.5 ${SERIF};color:#1f1d1a;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;orphans:2;widows:2;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+${pageRules(layout, title)}
+.book{font:${type}pt/${leading} ${SERIF};color:#1f1d1a;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;orphans:2;widows:2;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .front{page:front}
 .contents,.chapter{break-before:page}
 a{color:inherit;text-decoration:none}
@@ -180,7 +318,7 @@ h1,h2,h3,h4,h5,h6{margin:0;color:#14120f;font-weight:600;line-height:1.2;hyphens
 .cover img{display:block;max-width:100%;max-height:${Math.round(text * 0.5)}mm;border-radius:1mm}
 .kicker{margin:0 0 1.4em;font:500 7.5pt/1.3 ${SANS};letter-spacing:.14em;text-transform:uppercase;color:#6b665e}
 .plain .kicker{margin-top:${Math.round(text * 0.22)}mm}
-.title h1{font-size:2.9em;font-weight:400;line-height:1.1;letter-spacing:-.02em;string-set:map content(text)}
+.title h1{font-size:2.9em;font-weight:400;line-height:1.1;letter-spacing:-.02em}
 .title h1::after{content:"";display:block;width:14mm;border-top:1.2pt solid #14120f;margin:.55em 0}
 .lead{font-size:1.3em;line-height:1.4;font-style:italic;color:#4a4640}
 .about{margin-top:4em;font:400 7.2pt/1.6 ${SANS};color:#6b665e;hyphens:none;-webkit-hyphens:none;overflow-wrap:anywhere}
@@ -195,7 +333,7 @@ h1,h2,h3,h4,h5,h6{margin:0;color:#14120f;font-weight:600;line-height:1.2;hyphens
 .contents a .dots{flex:1;min-width:1.5em;border-bottom:.5pt dotted #a8a297;transform:translateY(-.22em)}
 .contents a::after{content:target-counter(attr(href url),page);font-variant-numeric:tabular-nums;font-weight:400}
 .chapter>section>h2{font-size:2.3em;font-weight:400;line-height:1.1;letter-spacing:-.018em;string-set:chapter content(text);margin-bottom:.95em;padding-bottom:.42em;border-bottom:1.2pt solid #14120f}
-.concept{break-before:page}
+.concept{break-before:${layout.breaks ? "page" : "auto"}}${layout.breaks ? "" : ".concept:not(.follows){margin-top:2.4em}"}
 .concept.follows{break-before:auto}
 .concept>:is(h3,h4,h5,h6),.group>:is(h3,h4,h5,h6){font-size:1.62em;letter-spacing:-.01em;margin-bottom:.6em}${INNER_HEADINGS}
 img{max-width:100%;height:auto}

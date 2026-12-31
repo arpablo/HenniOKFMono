@@ -329,6 +329,8 @@ async function main() {
       ["Ben Lehmann", "ben", "user"],
       ["Research Assistant", "assistant", "agent"],
     ]) {
+      await open(page, "/users");
+      await page.getByRole("button", { name: "New account" }).click();
       const create = page.getByRole("form", { name: "New account" });
       await create.getByLabel("Name", { exact: true }).fill(name);
       await create.getByLabel("Username").fill(username);
@@ -336,11 +338,12 @@ async function main() {
       await create.getByLabel("Repeat the password").fill(PASSWORD);
       await create.getByLabel("Role").selectOption(role);
       await create.getByRole("button", { name: "Create" }).click();
-      await create.getByRole("status").waitFor();
+      await page.locator(`[data-user="${username}"]`).waitFor();
     }
     await open(page, "/users");
     await shot(page, "users", both, { fullPage: true });
     const agent = page.locator('[data-user="assistant"]');
+    await agent.locator("summary").first().click();
     await agent.getByLabel("Label, such as “Claude Code”").fill("Claude Code");
     await agent.getByRole("button", { name: /^Create key/ }).click();
     await agent.locator("code.okf-token").waitFor();
@@ -357,6 +360,13 @@ async function main() {
     await shot(page, "folders", [DOCS], { fullPage: true });
     await open(page, "/settings/viewer");
     await shot(page, "extensions", [DOCS], { fullPage: true });
+    await open(page, "/settings/print?paper=a5&facing=1&margins=normal");
+    await shot(page, "pdf-layout", [DOCS], { fullPage: true });
+    // The print view allows no foreign style, so it is opened without `open`.
+    await page.goto(`${BASE}/bundles/fina-s1-scp/print/first-espresso?paper=a5&facing=1`);
+    await page.locator("#state[data-ready], #save:enabled").first().waitFor({ timeout: 60000 });
+    await page.locator("#more summary").click();
+    await shot(page, "print-view", [DOCS]);
     await open(page, "/settings/styles");
     await shot(page, "layout", both);
     await open(page, "/status");

@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-31
+* **Create**: [The layout of PDFs](running/pdf-layout.md) describes how an admin chooses the paper, margins, type and parts every PDF starts with. [Maps](reading/maps.md#a-map-as-a-pdf) explains the settings beside the pages. [The settings at a glance](running/settings-overview.md), [Extensions](running/extensions.md) and [The data directory](reference/data-directory.md) take it in.
+
 ## 2026-12-30
 * **Update**: the reader lays a map out in pages, to print or to save as a PDF, which an admin can switch off. [Maps](reading/maps.md#a-map-as-a-pdf), [Extensions](running/extensions.md) and [Settings](reference/settings.md) say so.
 * **Update**: the user management is a short list, two lines per account, whose details open on a click, and the form for a new account opens with a button. **Show password** shows what is typed, also for the own password, and **Delete** asks first. [Accounts](running/accounts.md), [Your account](taking-part/account.md) and [Access for agents](running/agent-access.md) say so.

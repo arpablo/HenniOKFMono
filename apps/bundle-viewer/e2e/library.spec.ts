@@ -701,7 +701,8 @@ test.describe("the findings of a bundle", () => {
   }) => {
     await page.goto("/about");
     const table = page.locator(".okf-finding-summary");
-    await expect(table.locator("tbody tr")).toHaveCount(1);
+    // Acme Retail has findings too since 2026-12-31, when its pages fell due for review.
+    await expect(table.getByRole("link", { name: "Garden Guide" })).toHaveCount(0);
     await expect(table.getByRole("link", { name: "Faulty OKF bundle" })).toHaveAttribute(
       "href",
       F,

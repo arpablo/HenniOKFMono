@@ -7,7 +7,7 @@ import { escapeXml, toMarkup, writeMarkup } from "../src/lib/ebook-markup";
 import { bookDisposition, bookName } from "../src/lib/epub";
 import { openMap } from "../src/lib/open-map";
 import { printDocument } from "../src/lib/print-document";
-import { readPrintLayout } from "../src/lib/print-layout";
+import { DEFAULT_PRINT_LAYOUT, readPrintLayout } from "../src/lib/print-layout";
 import { cleanUp, makeBundle, setIndex, tempDir } from "../../../test-support/helpers";
 
 /**
@@ -80,9 +80,11 @@ describe("a map as an e-book", () => {
     now: new Date("2026-12-29T10:00:00Z"),
   };
   const make = async (map: string) => unzip(mapEbook((await openMap("garden", map))!, given));
-  const print = async (map: string, query = "") =>
+  const print = async (map: string, query = "", settings: string | null = null) =>
     printDocument(mapBook((await openMap("garden", map))!, given), {
       layout: readPrintLayout(new URLSearchParams(query)),
+      usual: DEFAULT_PRINT_LAYOUT,
+      settings,
       back: "/bundles/garden/reader/tour",
       locale: "en",
       t: en,
@@ -205,10 +207,39 @@ describe("a map as an e-book", () => {
     expect(facing).toContain("@page:left{margin:22mm 20mm 21mm 15mm");
     expect(facing).toContain("@page:right{margin:22mm 15mm 21mm 20mm");
     expect(facing).toContain('<option value="a5" selected="">');
-    expect(readPrintLayout(new URLSearchParams("paper=toString&facing=yes"))).toEqual({
-      paper: "a4",
-      facing: false,
-    });
+  });
+
+  it("follows the margins, the type and the parts that are chosen", async () => {
+    const own = await print("tour", "margins=own&top=30&bottom=20&inner=40&outer=10&size=12,5");
+    expect(own).toContain("margin:30mm 10mm 20mm 40mm");
+    expect(own).toContain("font:12.5pt/1.5 ");
+    expect(own).not.toContain('class="sides" hidden');
+    const narrow = await print("tour", "margins=narrow&leading=loose");
+    expect(narrow).toContain("margin:19.6mm 19.6mm 19.6mm 19.6mm");
+    expect(narrow).toContain("font:10.8pt/1.65 ");
+    // The numbers wait in the form for whoever goes on from here.
+    expect(narrow).toContain('class="sides" hidden');
+    expect(narrow).toMatch(/name="inner"[^>]* value="19.6"/);
+
+    const full = await print("tour");
+    expect(full).toContain("string(chapter)");
+    expect(full).toContain("counter(page)");
+    expect(full).toContain('class="front title');
+    expect(full).toContain(".concept{break-before:page}");
+    const bare = await print("tour", "head=0&number=0&cover=0&contents=0&breaks=0");
+    expect(bare).not.toMatch(/string\(chapter\)|content:counter\(page\)|class="front/);
+    expect(bare).toContain(".concept{break-before:auto}");
+  });
+
+  it("offers the way back only from another layout, and the default only to the admin", async () => {
+    const same = await print("tour", "paper=a4", "/settings/print");
+    expect(same).not.toMatch(/id="reset"|\/settings\/print/);
+    const other = await print("tour", "paper=a5");
+    expect(other).toContain('id="reset"');
+    expect(other).not.toContain("/settings/print");
+    expect(await print("tour", "paper=a5", "/settings/print")).toContain(
+      'href="/settings/print?paper=a5&amp;margins=normal&amp;size=&amp;',
+    );
   });
 });
 

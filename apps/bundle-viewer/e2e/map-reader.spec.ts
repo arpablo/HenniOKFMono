@@ -170,6 +170,29 @@ test("lays the map out in pages to print, with left and right pages", async ({ p
   );
   expect(number).toBe('"5"');
 
+  await page.emulateMedia({ media: null });
+
+  // The panel stays open while the pages are laid out anew.
+  await page.getByText("Layout", { exact: true }).click();
+  await page.getByLabel("Margins").selectOption("own");
+  await expect(page).toHaveURL(/margins=own/);
+  await expect(page.getByLabel("Inside (mm)")).toHaveValue("20");
+  await accessible(page);
+  await page.getByLabel("Inside (mm)").fill("35");
+  await page.getByLabel("Inside (mm)").press("Enter");
+  await expect(page).toHaveURL(/inner=35/);
+  await page.getByLabel("Title page").uncheck();
+  await expect(page).toHaveURL(/cover=0/);
+  await expect(page.getByRole("status")).toHaveText("4 pages");
+  // This browser keeps the choice for the next map, and a visitor cannot make it the default.
+  await page.goto("/bundles/garden-guide/print/first-spring");
+  await expect(page.getByRole("status")).toHaveText("4 pages");
+  await expect(page.getByLabel("Inside (mm)")).toHaveValue("35");
+  await expect(page.getByRole("link", { name: /default for everybody/ })).toHaveCount(0);
+  await page.getByRole("button", { name: "Back to the default" }).click();
+  await expect(page.getByRole("status")).toHaveText("5 pages");
+  await expect(page.getByLabel("Paper")).toHaveValue("a4");
+
   const missing = await page.request.get("/bundles/garden-guide/print/mowing");
   expect(missing.status()).toBe(404);
 });

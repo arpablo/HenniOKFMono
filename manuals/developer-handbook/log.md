@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-31
+* **Update**: [The components of the viewer](interface/viewer-components.md) says where the layout of a PDF comes from, and a layout has one more place for a picture, `settings-print`, in [All keys, places and rules](layouts/reference.md).
+
 ## 2026-12-30
 * **Update**: [The components of the viewer](interface/viewer-components.md) says how a map is laid out in pages for a PDF.
 * **Update**: [Accounts and settings](interface/accounts-and-settings.md) says how `UserManager` lists the accounts.

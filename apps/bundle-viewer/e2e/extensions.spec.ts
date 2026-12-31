@@ -177,6 +177,40 @@ test.describe("as an admin", () => {
     await expect(body.locator("[data-okf-embed]")).toHaveCount(2);
   });
 
+  test("sets the layout every PDF starts with, from a map, and takes it back", async ({
+    page,
+  }) => {
+    const pages = page.locator("#state");
+    await page.goto("/bundles/garden-guide/print/first-spring?paper=a5&cover=0");
+    await expect(pages).toHaveText("4 pages");
+    await page.getByText("Layout", { exact: true }).click();
+    await page.getByRole("link", { name: /default for everybody/ }).click();
+    await expect(page.locator("[data-print-proposed]")).toBeVisible();
+    await expect(page.getByLabel("Paper")).toHaveValue("a5");
+    await expect(page.getByLabel("Title page")).not.toBeChecked();
+    await page.getByRole("combobox", { name: "Margins" }).selectOption("own");
+    const left = page.getByRole("spinbutton", { name: "Left" });
+    // Own margins begin with those that were there.
+    await expect(left).toHaveValue("17.5");
+    await left.fill("30");
+    await accessible(page);
+    await page.getByRole("button", { name: "Save" }).click();
+    await expect(page.locator("[data-print-saved]")).toBeVisible();
+    await expect(left).toHaveValue("30");
+
+    await page.goto("/bundles/garden-guide/print/first-spring");
+    await expect(pages).toHaveText("4 pages");
+    await expect(page.getByLabel("Paper")).toHaveValue("a5");
+    await expect(page.locator('input[name="inner"]')).toHaveValue("30");
+
+    await page.goto("/settings");
+    await page.locator('#viewer [data-settings-tile][href="/settings/print"]').click();
+    await page.getByRole("button", { name: "Back to the layout of the viewer" }).click();
+    await expect(page.locator("[data-print-saved]")).toBeVisible();
+    await page.goto("/bundles/garden-guide/print/first-spring");
+    await expect(pages).toHaveText("5 pages");
+  });
+
   test("shares a vocabulary, leaves a bundle out of it, and takes it back", async ({
     page,
   }) => {
