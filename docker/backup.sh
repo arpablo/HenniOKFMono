@@ -48,6 +48,7 @@ PARTS=(
   extensions.json
   display.json
   vocabulary.json
+  print.json
   users
   styles
   folder-images

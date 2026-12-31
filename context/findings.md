@@ -11,7 +11,7 @@ never guesses in their place.
 The codes live in `FINDING_CODES` of `@okfmono/okf/findings`; the labels in
 `okfEn.findings.codes` and `okfDe.findings.codes` of `@okfmono/okf-react`.
 A test checks that both label sets name every code. The severities are
-`error`, `warning` and `info`. A bundle is **conformant with OKF 0.3** when
+`error`, `warning` and `info`. A bundle is **conformant** with the version it is checked against, OKF 0.3 by default, when
 it has no finding whose code is marked "decides conformance"
 (`conformance()`); other errors, such as `bundle-size`, concern what the
 application could read, not the format.
@@ -34,12 +34,20 @@ application, not to OKF: `source-fetch` and `source-empty` come from
 `@okfmono/okf-sources`; `sources-file` is meant for an application that
 reports the errors of `parseSourceList()`.
 
+`type-required` and `root-index-keys` occur only in a bundle that is checked
+against OKF 0.1 or 0.2, the version it declares (`check` of `readBundle()`,
+`@okfmono/okf/check-version`). There `type-required` stands in place of
+`not-a-concept`, and `extension-unprefixed`, `path-fallback` and
+`log-front-matter` are left out, since only 0.3 has their rules.
+
 ## The codes
 
 | Code | Severity | Rule | Decides conformance | Label |
 | --- | --- | --- | --- | --- |
 | `front-matter` | error | §4, §11.1(1) | yes | Front matter not readable |
 | `not-a-concept` | warning | §3.2(2) |  | Not an OKF concept |
+| `type-required` | error | OKF 0.2 §11, OKF 0.1 §9 | yes | File without a type |
+| `root-index-keys` | error | OKF 0.2 §8, OKF 0.1 §11 | yes | Root index with keys of a later version |
 | `index-missing` | warning | §8.1, §11.2 |  | Bundle without root index |
 | `index-front-matter` | error | §8, §11.1(2) | yes | Index with front matter |
 | `log-front-matter` | error | §9, §11.1(2) | yes | Log with front matter |

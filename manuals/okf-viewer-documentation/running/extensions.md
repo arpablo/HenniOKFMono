@@ -3,13 +3,13 @@ type: Guide
 title: Extensions
 description: Switching on and off what the viewer does beyond plain OKF, such as maps, hazards, embeds and plugins, and features such as ratings and related pages.
 tags: [extensions, maps, hazards, embeds, plugins, scp, ratings]
-generated: { by: claude-code/2.1.358, at: "2026-12-30T12:45:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-31T09:30:00Z" }
 ---
 
-# Plain OKF, plus fourteen switches
+# Plain OKF, plus sixteen switches
 
 Out of the box the viewer reads plain OKF. Six extensions add more,
-such as reading paths, safety messages and plugins. Eight features of the
+such as reading paths, safety messages and plugins. Ten features of the
 viewer itself have a switch too, such as the ratings. You decide which of
 them your library uses.
 
@@ -33,7 +33,7 @@ beyond that for pages of a certain type or with a certain key.
 [Installing a plugin](../agents/installing-plugins.md) describe what readers and agents
 see of them.
 
-Eight more switches stand in the same list. They are features of the viewer
+Ten more switches stand in the same list. They are features of the viewer
 itself.
 
 | Feature | What the viewer does |
@@ -43,25 +43,28 @@ itself.
 | Pictures inside SVG files | shows a photo that an SVG file holds also when a reader opens the file on its own |
 | Reader for maps | shows a whole map as one text whose pages open and close in place ([Maps](../reading/maps.md)). It needs the extension Maps |
 | Maps as e-books | offers a whole map as an EPUB file at the top of the reader ([Maps](../reading/maps.md#a-map-as-an-e-book)). It needs the reader for maps |
-| Maps as PDF | lays a whole map out in pages, to print or to save as a PDF ([Maps](../reading/maps.md#a-map-as-a-pdf)). It needs the reader for maps |
+| Maps as PDF | lays a whole map out in pages, to print or to save as a PDF ([Maps](../reading/maps.md#a-map-as-a-pdf)). It needs the reader for maps. **Set up** beside it leads to the [layout of the pages](pdf-layout.md) |
 | Bundles bring their layout | shows a bundle in the layout it names with the key `x-okf-viewer-layout` ([Preparing a bundle](../writing/preparing-a-bundle.md#a-layout-for-the-bundle)) |
 | Page-turning effects | turns the page like the leaf of a book with **Previous** and **Next** ([A page and its details](../reading/page.md)), and unfolds a concept in the reader for maps |
+| Check against the version of the bundle | checks a bundle against the version of OKF it declares, not always against 0.3 ([Findings](../writing/findings.md#the-version-a-bundle-is-checked-against)). It is off at first |
+| Check against OKF 0.1 and 0.2 | says on the page **Findings** of a bundle what a reader of an earlier version would find in it ([Findings](../writing/findings.md#earlier-versions-of-okf)). It is off at first |
 
 # Switching an extension or a feature
 
-The gear, then **Viewer Configuration**, lists all fourteen in its section
+The gear, then **Viewer Configuration**, lists all sixteen in its section
 **Extensions**, below the switches for
 [guests](who-sees-what.md#what-guests-may). A toggle switches its
 extension or feature off or on. The button **?** beside a name explains it and says
-what it reads, and a click on the title of a section folds it. Everything is on until
+what it reads, and a click on the title of a section folds it. Everything but the two checks against other versions of OKF is on until
 you switch it off, unless the setting `OKF_EXTENSIONS` of the installation
 names those that start on. Once you switch one here, your choice counts
 and the setting no longer does.
 
 ![The page Viewer Configuration with the switches for guests and the extensions](../images/extensions.png)
 
-After you switch an extension, the viewer reads the bundles again. With
-many bundles that takes a moment. The seven features change at once.
+After you switch an extension or **Check against the version of the bundle**,
+the viewer reads the bundles again. With many bundles that takes a moment. The
+other features change at once.
 
 # The height of icons
 
@@ -120,11 +123,16 @@ extension are not reported.
   reader, and the address of a book answers "not found". Books that were
   downloaded before stay with whoever has them.
 * **Maps as PDF off.** The button **Save as PDF** is gone from the reader, and
-  the address of the print view answers "not found".
+  the address of the print view answers "not found". The
+  [layout you chose for PDFs](pdf-layout.md) stays stored.
 * **Bundles bring their layout off.** The key of a bundle is ignored. The
   layout of its folder applies, else the one of the reader or the general one.
 * **Page-turning effects off.** The previous and the next page show at once,
   and so does a concept in the reader for maps.
+* **Check against the version of the bundle off.** Every bundle is checked
+  against OKF 0.3.
+* **Check against OKF 0.1 and 0.2 off.** The page **Findings** of a bundle
+  has no section about earlier versions.
 
 Switching it on again brings all of it back, the ratings included.
 

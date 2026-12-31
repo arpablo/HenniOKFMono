@@ -15,12 +15,15 @@ describe("finding codes", () => {
     expect(isFindingCode("okf-kopf")).toBe(false);
   });
 
-  it("rule 85: conformance depends only on the codes marked §11.1", () => {
+  it("rule 85: conformance depends only on the marked codes", () => {
     expect([...CONFORMANCE_CODES].sort()).toEqual([
       "front-matter",
       "index-front-matter",
       "log-date",
       "log-front-matter",
+      // Under OKF 0.1 and 0.2 only.
+      "root-index-keys",
+      "type-required",
     ]);
     expect(conformance([{ code: "bundle-size" }, { code: "not-a-concept" }])).toEqual({
       conformant: true,
@@ -41,8 +44,10 @@ describe("finding codes", () => {
       "index-front-matter",
       "log-date",
       "log-front-matter",
+      "root-index-keys",
       "source-fetch",
       "sources-file",
+      "type-required",
     ]);
     expect(by("info")).toEqual([
       "attester-missing",

@@ -1,13 +1,18 @@
 import { DESKTOP_ORIGIN, isDesktop } from "@okfmono/okf-next/instance";
 import { decodeSegments } from "@okfmono/okf/addresses";
+import { can } from "@okfmono/okf-accounts/roles";
 import { scopedRoute } from "@okfmono/okf-next/bundle-visibility";
 import { baseAddress } from "@okfmono/okf-next/contract";
+import { currentVisitor } from "@okfmono/okf-next/session";
+import { cookies } from "next/headers";
 import { mapBook } from "../../../../../components/map-ebook";
 import { getTexts } from "../../../../../i18n/server";
-import { readerAddress } from "../../../../../lib/addresses";
+import { PRINT_LAYOUT_PATH, readerAddress } from "../../../../../lib/addresses";
+import { readConfig } from "../../../../../lib/config";
 import { featureActive } from "../../../../../lib/extensions";
 import { openMap } from "../../../../../lib/open-map";
-import { PRINT_CSP, printDocument } from "../../../../../lib/print-document";
+import { readPrintDefault } from "../../../../../lib/print-default";
+import { PRINT_CHOICE, PRINT_CSP, printDocument } from "../../../../../lib/print-document";
 import { readPrintLayout } from "../../../../../lib/print-layout";
 
 export const runtime = "nodejs";
@@ -17,8 +22,9 @@ type Params = { params: Promise<{ slug: string; route: string[] }> };
 
 /**
  * GET /bundles/<slug>/print/<map>: the map laid out in pages, to print or to
- * save as a PDF, from what the visitor may see. `paper` and `facing` choose
- * the layout. 404 while the feature `pdf`, the reader or the extension `maps`
+ * save as a PDF, from what the visitor may see. The address chooses
+ * the layout; without that the last choice of this browser counts, which
+ * `print.js` keeps in a cookie, and then the default of the admin. 404 while the feature `pdf`, the reader or the extension `maps`
  * is off, and for a page that is no map.
  */
 async function get(request: Request, { params }: Params): Promise<Response> {
@@ -39,8 +45,14 @@ async function get(request: Request, { params }: Params): Promise<Response> {
     t,
     now: new Date(),
   });
+  const asked = new URL(request.url).searchParams;
+  const kept = (await cookies()).get(PRINT_CHOICE)?.value;
+  const usual = readPrintDefault(readConfig());
+  const visitor = await currentVisitor();
   const page = printDocument(book, {
-    layout: readPrintLayout(new URL(request.url).searchParams),
+    layout: readPrintLayout(asked.size > 0 ? asked : new URLSearchParams(kept), usual),
+    usual,
+    settings: can(visitor?.role, "extensions") ? PRINT_LAYOUT_PATH : null,
     back: readerAddress(open.bundle.slug, open.map.route),
     locale,
     t,

@@ -43,6 +43,7 @@ export const LAYOUT_PLACES = {
   "settings-visibility": {},
   "settings-styles": {},
   "settings-viewer": {},
+  "settings-print": {},
   "settings-plugins": {},
   "settings-status": {},
   /** The wide picture under the stage of the welcome page. */

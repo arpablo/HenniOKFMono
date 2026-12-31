@@ -90,6 +90,9 @@
     "settings-viewer": {
       "file": "agents.webp"
     },
+    "settings-print": {
+      "file": "print.webp"
+    },
     "settings-plugins": {
       "file": "plugins.webp"
     },

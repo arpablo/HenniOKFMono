@@ -33,7 +33,7 @@ test.describe("as an admin", () => {
     await expect(page).toHaveURL(new RegExp(`${EXTENSIONS}$`));
     await expect(page.locator("h1")).toHaveText("Viewer Configuration");
     await expect(page.locator("#extensions-title")).toHaveText("Extensions");
-    await expect(page.locator("[data-extension]")).toHaveCount(14);
+    await expect(page.locator("[data-extension]")).toHaveCount(16);
     await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(14);
     await accessible(page);
     expect((await page.request.get("/plugins")).status()).toBe(200);
@@ -177,6 +177,40 @@ test.describe("as an admin", () => {
     await expect(body.locator("[data-okf-embed]")).toHaveCount(2);
   });
 
+  test("sets the layout every PDF starts with, from a map, and takes it back", async ({
+    page,
+  }) => {
+    const pages = page.locator("#state");
+    await page.goto("/bundles/garden-guide/print/first-spring?paper=a5&cover=0");
+    await expect(pages).toHaveText("4 pages");
+    await page.getByText("Layout", { exact: true }).click();
+    await page.getByRole("link", { name: /default for everybody/ }).click();
+    await expect(page.locator("[data-print-proposed]")).toBeVisible();
+    await expect(page.getByLabel("Paper")).toHaveValue("a5");
+    await expect(page.getByLabel("Title page")).not.toBeChecked();
+    await page.getByRole("combobox", { name: "Margins" }).selectOption("own");
+    const left = page.getByRole("spinbutton", { name: "Left" });
+    // Own margins begin with those that were there.
+    await expect(left).toHaveValue("17.5");
+    await left.fill("30");
+    await accessible(page);
+    await page.getByRole("button", { name: "Save" }).click();
+    await expect(page.locator("[data-print-saved]")).toBeVisible();
+    await expect(left).toHaveValue("30");
+
+    await page.goto("/bundles/garden-guide/print/first-spring");
+    await expect(pages).toHaveText("4 pages");
+    await expect(page.getByLabel("Paper")).toHaveValue("a5");
+    await expect(page.locator('input[name="inner"]')).toHaveValue("30");
+
+    await page.goto("/settings");
+    await page.locator('#viewer [data-settings-tile][href="/settings/print"]').click();
+    await page.getByRole("button", { name: "Back to the layout of the viewer" }).click();
+    await expect(page.locator("[data-print-saved]")).toBeVisible();
+    await page.goto("/bundles/garden-guide/print/first-spring");
+    await expect(pages).toHaveText("5 pages");
+  });
+
   test("shares a vocabulary, leaves a bundle out of it, and takes it back", async ({
     page,
   }) => {
@@ -244,6 +278,53 @@ test.describe("as an admin", () => {
     await expect(page.locator("[data-vocabulary-saved]")).toBeVisible();
     await page.goto("/types/Routine");
     await expect(shown).toHaveText(["Mow the lawn"]);
+  });
+
+  test("holds a bundle against earlier versions of OKF only while that is on", async ({
+    page,
+  }) => {
+    const FINDINGS = "/bundles/garden-guide/findings";
+    const section = page.locator("#older-versions");
+    const row = page.locator('[data-extension="older-versions"]');
+    const flip = async (on: string) => {
+      await page.goto(EXTENSIONS);
+      await page.getByRole("switch", { name: "Check against OKF 0.1 and 0.2" }).click();
+      await expect(row).toHaveAttribute("data-on", on);
+      await page.goto(FINDINGS);
+    };
+    await page.goto(FINDINGS);
+    await expect(section).toHaveCount(0);
+    await flip("1");
+    await expect(section.locator('[data-older-version="0.2"]')).toContainText("title");
+    await expect(section.locator('[data-older-version="0.1"]')).toBeVisible();
+    await expect(page.locator("[data-conformant]").first()).toHaveAttribute(
+      "data-conformant",
+      "true",
+    );
+    await accessible(page);
+    await flip("0");
+    await expect(section).toHaveCount(0);
+  });
+
+  test("checks a bundle against the version it declares only while that is on", async ({
+    page,
+  }) => {
+    test.slow();
+    const row = page.locator('[data-extension="declared-version"]');
+    const verdict = page.locator("[data-conformant]").first();
+    const flip = async (on: string) => {
+      await page.goto(EXTENSIONS);
+      await page
+        .getByRole("switch", { name: "Check against the version of the bundle" })
+        .click();
+      await expect(row).toHaveAttribute("data-on", on, { timeout: 30_000 });
+      await page.goto("/bundles/garden-guide/findings");
+    };
+    // The bundle declares 0.3, so both ways give the same.
+    await flip("1");
+    await expect(verdict).toHaveText("Conformant with OKF 0.3");
+    await flip("0");
+    await expect(verdict).toHaveText("Conformant with OKF 0.3");
   });
 
   test("switches the maps off and on again", async ({ page }) => {
@@ -444,7 +525,7 @@ test.describe("as an admin", () => {
     await page.goto(EXTENSIONS);
     const section = page.locator("#extensions");
     const maps = section.locator('[data-extension="maps"]');
-    await expect(section).toContainText("14 of 14 on");
+    await expect(section).toContainText("14 of 16 on");
     const text = maps.getByText("A page of the type OKF-Map");
     await expect(text).toBeHidden();
     await maps.getByRole("button", { name: "About Maps", exact: true }).click();

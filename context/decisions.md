@@ -232,6 +232,9 @@ repository is looked up here.
 | 191 | A sixth layout after a picture of an interior magazine | [look](decisions/look.md) |
 | 192 | The user management folds like the page of the sources | [accounts](decisions/accounts.md) |
 | 193 | A map as a PDF, with left and right pages | [reading](decisions/reading.md) |
+| 194 | A check against OKF 0.1 and 0.2 | [application](decisions/application.md) |
+| 195 | Checked against the version of the bundle or always against 0.3 | [application](decisions/application.md) |
+| 196 | The layout of a PDF is set in the interface | [reading](decisions/reading.md) |
 
 ## Determined by Claude, confirmed
 
@@ -568,6 +571,9 @@ withdrawn by decision 21, AT to BG by decision 17.
 | MG | The old name of a renamed layout keeps working | [look](decisions/look.md) |
 | MJ | How Terracotta is laid out | [look](decisions/look.md) |
 | ML | How a map is laid out for a PDF | [reading](decisions/reading.md) |
+| MM | How a bundle is held against OKF 0.1 and 0.2 | [application](decisions/application.md) |
+| MN | What the check against the declared version changes | [application](decisions/application.md) |
+| MO | Where the layout of a PDF is set and which choice counts | [reading](decisions/reading.md) |
 | MA | Where the focus goes when a link leads into the reader | [reading](decisions/reading.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |

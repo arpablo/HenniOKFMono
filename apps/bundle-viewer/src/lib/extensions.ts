@@ -8,6 +8,7 @@ import {
   extensionSet,
 } from "@okfmono/okf/extensions";
 import { isDesktop } from "@okfmono/okf-next/instance";
+import type { Check } from "@okfmono/okf/check-version";
 import { type Config, readConfig } from "./config";
 
 /**
@@ -16,13 +17,15 @@ import { type Config, readConfig } from "./config";
  * `FEATURE_IDS`. The admin switches both at `/settings/viewer`; the choice stands in `extensions.json` of the data
  * directory as the list `off` of what is switched off.
  * What that file does not name is on, so that an extension added later is on
- * at once. Without the file `OKF_EXTENSIONS` says which are on, a list such
- * as `maps,hazards` or `none`; without that every extension is on. A file
+ * at once. The features of `OFF_AT_FIRST` are the exception: they are off
+ * until the list `on` of the file or `OKF_EXTENSIONS` names them. Without the file `OKF_EXTENSIONS` says which are on, a list such
+ * as `maps,hazards` or `none`; without that every extension is on, save those of `OFF_AT_FIRST`. A file
  * that cannot be read counts as absent.
  *
  * The index is built with the extensions that are on (`library.ts`): a
  * change builds it anew with the next request. A feature changes nothing in
- * the index, which knows none and stays as it is.
+ * the index, which knows none and stays as it is, save `declared-version`,
+ * which decides the findings that are stored there.
  */
 
 /**
@@ -35,7 +38,10 @@ import { type Config, readConfig } from "./config";
  * `pdf`, that text laid out in pages to print or save as a PDF; it needs `reader`,
  * `bundle-layout`, the layout a bundle names itself (`bundle-layout.ts`), and
  * `page-turn`, the leaf that turns with previous and next and the concepts
- * of the reader that unfold.
+ * of the reader that unfold,
+ * `declared-version`, whether a bundle is checked against the version it
+ * declares and not always against OKF 0.3, and
+ * `older-versions`, what a reader of OKF 0.1 or 0.2 would find in a bundle, on the page of its findings.
  */
 export const FEATURE_IDS = [
   "ratings",
@@ -46,13 +52,20 @@ export const FEATURE_IDS = [
   "pdf",
   "bundle-layout",
   "page-turn",
+  "declared-version",
+  "older-versions",
 ] as const;
 export type FeatureId = (typeof FEATURE_IDS)[number];
+
+/** What is off until the admin switches it on: checks only some libraries need. */
+const OFF_AT_FIRST: readonly SwitchId[] = ["declared-version", "older-versions"];
 
 /** Everything the admin can switch, in the order of the settings page. */
 export type SwitchId = ExtensionId | FeatureId;
 export const SWITCH_IDS: readonly SwitchId[] = [...EXTENSION_IDS, ...FEATURE_IDS];
 export type SwitchSet = ReadonlySet<SwitchId>;
+const onAtFirst = (): SwitchSet =>
+  new Set(SWITCH_IDS.filter((id) => !OFF_AT_FIRST.includes(id)));
 
 const isSwitchId = (id: string): id is SwitchId =>
   (SWITCH_IDS as readonly string[]).includes(id);
@@ -68,7 +81,7 @@ const fileOf = (config: Config) => path.join(config.data, FILE);
 /**
  * What is on while the admin has switched none, from
  * `OKF_EXTENSIONS`: names separated by commas, or `none`. Unset, empty or
- * without any name it knows, everything is on.
+ * without any name it knows, everything is on that is not off at first.
  */
 export function initialSwitches(
   env: Record<string, string | undefined> = process.env,
@@ -80,7 +93,7 @@ export function initialSwitches(
     .filter(Boolean);
   if (names.length === 1 && names[0] === "none") return new Set();
   const on = new Set(names.filter(isSwitchId));
-  return on.size > 0 ? on : new Set(SWITCH_IDS);
+  return on.size > 0 ? on : onAtFirst();
 }
 
 /** The extensions and features that are on. */
@@ -90,16 +103,25 @@ export function readSwitches(config: Config): SwitchSet {
 
 function storedSwitches(config: Config): SwitchSet {
   let off: unknown;
+  let chosen: unknown;
   try {
     const data = JSON.parse(
       fs.readFileSync(/*turbopackIgnore: true*/ fileOf(config), "utf8"),
     ) as unknown;
-    off = data && typeof data === "object" ? (data as { off?: unknown }).off : null;
+    if (data && typeof data === "object") {
+      ({ off, on: chosen } = data as { off?: unknown; on?: unknown });
+    }
   } catch {
     return initialSwitches();
   }
   if (!Array.isArray(off)) return initialSwitches();
-  return new Set(SWITCH_IDS.filter((id) => !off.includes(id)));
+  const without: unknown[] = off;
+  const added: unknown[] = Array.isArray(chosen) ? chosen : [];
+  return new Set(
+    SWITCH_IDS.filter((id) =>
+      OFF_AT_FIRST.includes(id) ? added.includes(id) : !without.includes(id),
+    ),
+  );
 }
 
 /** The extensions that are on, as the index is built with them. */
@@ -107,22 +129,33 @@ export function readExtensions(config: Config): ExtensionSet {
   return extensionSet([...readSwitches(config)]);
 }
 
+/** Against which version of OKF the bundles are checked, as the index is built with it. */
+export function readCheck(config: Config): Check {
+  return readSwitches(config).has("declared-version") ? "declared" : "latest";
+}
+
+/** Whether switching this builds the index anew. */
+export const changesIndex = (id: string) => !isFeatureId(id) || id === "declared-version";
+
 /** Switches one extension or feature on or off and writes the file; returns the new set. */
 export function switchExtension(config: Config, id: string, on: boolean): SwitchSet {
   if (!isSwitchId(id)) throw new ExtensionRejected(`There is no extension "${id}".`);
   const next = new Set(readSwitches(config));
   if (on) next.add(id);
   else next.delete(id);
-  const off = SWITCH_IDS.filter((e) => !next.has(e));
+  const off = SWITCH_IDS.filter((e) => !OFF_AT_FIRST.includes(e) && !next.has(e));
+  const added = OFF_AT_FIRST.filter((e) => next.has(e));
   fs.mkdirSync(config.data, { recursive: true });
   const file = fileOf(config);
   const draft = `${file}.${process.pid}.new`;
-  fs.writeFileSync(draft, `${JSON.stringify({ off }, null, 2)}\n`);
+  fs.writeFileSync(
+    draft,
+    `${JSON.stringify(added.length > 0 ? { off, on: added } : { off }, null, 2)}\n`,
+  );
   fs.renameSync(draft, file);
   return new Set(SWITCH_IDS.filter((e) => next.has(e)));
 }
 
-/** What is on in this instance; everything while no library is configured. */
 /**
  * What is always off in the desktop app, which shows one bundle to one reader
  * without an account: no one rates, and there is no library whose bundles a
@@ -130,11 +163,12 @@ export function switchExtension(config: Config, id: string, on: boolean): Switch
  */
 export const DESKTOP_OFF: ReadonlySet<SwitchId> = new Set<SwitchId>(["ratings", "vocabulary"]);
 
+/** What is on in this instance; what is on at first while no library is configured. */
 function switchesNow(): SwitchSet {
   try {
     return readSwitches(readConfig());
   } catch {
-    return withoutDesktopOff(new Set(SWITCH_IDS));
+    return withoutDesktopOff(onAtFirst());
   }
 }
 

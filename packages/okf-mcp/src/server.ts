@@ -283,6 +283,7 @@ export async function createOkfMcpServer(
           okfVersion: b.okfVersion,
           pages: b.concepts + b.otherPages,
           conformant: b.conformanceErrors === 0,
+          checkedAgainst: b.checkedVersion,
           license: b.licenseRaw,
           profile: b.scpVersion
             ? { name: "OKF Structured Concept Profile", version: b.scpVersion, lang: b.scpLang }
@@ -868,6 +869,7 @@ export async function createOkfMcpServer(
           .sort((x, y) => y.count - x.count || x.tag.localeCompare(y.tag))
           .map(({ definition, ...t }) => ({ ...t, ...meaning(known(definition)) })),
         conformant: conformance(findings).conformant,
+        checkedAgainst: b.checkedVersion,
         findings: countBySeverity(findings),
         maps: extensionOn("maps") ? bundleMaps(bundle).length : null,
         hazards: extensionOn("hazards") ? bundleHazards(bundle).length : null,
@@ -1035,7 +1037,8 @@ export async function createOkfMcpServer(
       annotations: readOnly,
     },
     async ({ bundle, severity, code, route }) => {
-      if (!bundleOf(bundle)) return failure(`There is no bundle "${bundle}".`);
+      const found = bundleOf(bundle);
+      if (!found) return failure(`There is no bundle "${bundle}".`);
       if (code !== undefined && !isFindingCode(code)) {
         return failure(`There is no finding code "${code}".`);
       }
@@ -1054,6 +1057,7 @@ export async function createOkfMcpServer(
       return result({
         bundle,
         conformant: conformance(all).conformant,
+        checkedAgainst: found.checkedVersion,
         counts: countBySeverity(all),
         total: chosen.length,
         findings: chosen.slice(0, FINDINGS_LIMIT).map((f) => {

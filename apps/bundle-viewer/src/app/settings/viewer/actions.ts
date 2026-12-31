@@ -8,7 +8,7 @@ import { currentVisitor } from "@okfmono/okf-next/session";
 import { VIEWER_PATH } from "../../../lib/addresses";
 import { readConfig } from "../../../lib/config";
 import { setIconHeight } from "../../../lib/display";
-import { isFeatureId, switchExtension } from "../../../lib/extensions";
+import { changesIndex, switchExtension } from "../../../lib/extensions";
 import { ensureInstance } from "../../../lib/instance";
 import { readChange } from "../../../lib/library";
 
@@ -40,7 +40,8 @@ export async function setGuestAccessAction(data: FormData): Promise<void> {
 /**
  * Switches one extension or feature on or off. Only `extensions.json` of the data
  * directory is written. The action waits until the library was read again and
- * the index built with the extensions that are on. A feature needs neither.
+ * the index built with the extensions that are on. A feature needs neither, save the one
+ * that says against which version of OKF the bundles are checked.
  */
 export async function switchExtensionAction(data: FormData): Promise<void> {
   await ensureInstance();
@@ -52,7 +53,7 @@ export async function switchExtensionAction(data: FormData): Promise<void> {
     console.error("Extensions:", error instanceof Error ? error.message : error);
     return;
   }
-  if (!isFeatureId(id)) await readChange();
+  if (changesIndex(id)) await readChange();
   revalidatePath("/", "layout");
   revalidatePath(VIEWER_PATH);
 }

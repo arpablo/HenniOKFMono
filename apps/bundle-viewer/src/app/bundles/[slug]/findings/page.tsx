@@ -7,13 +7,15 @@ import {
   FindingCounts,
   FindingFilter,
   FindingsByFile,
+  OlderVersions,
   filterFindings,
 } from "@okfmono/okf-react/findings";
 import { format } from "@okfmono/okf-react/i18n";
 import { NotConfiguredNotice } from "../../../../components/notices";
 import { getTexts } from "../../../../i18n/server";
 import { bundleAddress, findingsAddress, pageAddress } from "../../../../lib/addresses";
-import { findingFilter, findingsOfBundle } from "../../../../lib/findings";
+import { featureActive } from "../../../../lib/extensions";
+import { findingFilter, findingsOfBundle, olderNotesOf } from "../../../../lib/findings";
 import { bundleOf, loadLibrary } from "../../../../lib/load";
 
 export const dynamic = "force-dynamic";
@@ -30,11 +32,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * The findings of one bundle: whether it conforms with OKF, the counts per
+ * The findings of one bundle: whether it conforms with the version of OKF it is checked against, the counts per
  * severity, a filter by severity and code, and the findings by file, each
  * file with a link to its page. The findings across bundles of the
  * Structured Concept Profile and the pages due for review now are among
- * them. Whoever reads the bundle sees this page; it names no path of the
+ * them. With the feature `older-versions` a section below says what a reader
+ * of OKF 0.1 or 0.2 would find; it counts among no findings. Whoever reads the bundle sees this page; it names no path of the
  * server.
  */
 export default async function BundleFindingsPage({ params, searchParams }: Props) {
@@ -48,6 +51,10 @@ export default async function BundleFindingsPage({ params, searchParams }: Props
   const filter = findingFilter(await searchParams);
   const shown = filterFindings(all, filter);
   const conforms = conformance(all);
+  const fileHref = (file: string) => {
+    const page = pageByFile(bundle.slug, file);
+    return page ? pageAddress(bundle.slug, page.route) : null;
+  };
   return (
     <section className="mx-auto max-w-4xl px-4 py-10" data-findings-of={bundle.slug}>
       <p className="text-sm">
@@ -62,8 +69,11 @@ export default async function BundleFindingsPage({ params, searchParams }: Props
           <dt className="text-okf-muted">{F.conformance}</dt>
           <dd className="text-okf-ink" data-conformant={conforms.conformant}>
             {conforms.conformant
-              ? F.conformant
-              : format(F.notConformant, { n: conforms.errors })}
+              ? format(F.conformant, { version: bundle.checkedVersion })
+              : format(F.notConformant, {
+                  version: bundle.checkedVersion,
+                  n: conforms.errors,
+                })}
           </dd>
         </div>
         <div className="grid gap-1 border-b border-okf-line py-2 sm:grid-cols-[12rem_1fr]">
@@ -82,15 +92,17 @@ export default async function BundleFindingsPage({ params, searchParams }: Props
         />
       </div>
       <div className="mt-8">
-        <FindingsByFile
-          findings={shown}
-          fileHref={(file) => {
-            const page = pageByFile(bundle.slug, file);
-            return page ? pageAddress(bundle.slug, page.route) : null;
-          }}
+        <FindingsByFile findings={shown} fileHref={fileHref} t={t} />
+      </div>
+      {featureActive("older-versions") && (
+        <OlderVersions
+          declared={bundle.okfVersion}
+          checked={bundle.checkedVersion}
+          notes={olderNotesOf(bundle)}
+          fileHref={fileHref}
           t={t}
         />
-      </div>
+      )}
     </section>
   );
 }

@@ -455,6 +455,13 @@ app.on("before-quit", () => {
 app.whenReady().then(async () => {
   setMenu();
   const jar = new CookieJar(path.join(app.getPath("userData"), "cookies.json"));
+  // A script of the viewer that keeps a choice in a cookie of its own (`okf-…`)
+  // hands it over here: Chromium keeps no cookies for the protocol of the app.
+  ipcMain.on("okf:cookie", (event, line: unknown) => {
+    if (fromApp(event) && typeof line === "string" && /^okf-[\w-]+=/.test(line)) {
+      jar.take([line]);
+    }
+  });
   protocol.handle(SCHEME, (request) => {
     if (new URL(request.url).host !== HOST) return new Response(null, { status: 404 });
     // Without a bundle, or while the viewer starts, every page is the start page.

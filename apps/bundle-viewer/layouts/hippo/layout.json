@@ -108,6 +108,9 @@
     "settings-viewer": {
       "file": "viewer.webp"
     },
+    "settings-print": {
+      "file": "print.webp"
+    },
     "settings-plugins": {
       "file": "plugins.webp"
     },

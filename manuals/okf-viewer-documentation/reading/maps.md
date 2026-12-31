@@ -3,7 +3,7 @@ type: Guide
 title: Maps
 description: Reading a bundle along a path of its own, as one text, as an e-book to take along or as a PDF.
 tags: [maps, extensions, e-books, epub, pdf, printing]
-generated: { by: claude-code/2.1.358, at: "2026-12-30T15:40:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-31T09:30:00Z" }
 ---
 
 # Another way through a bundle
@@ -102,6 +102,22 @@ file** and asks only where to put the file.
 The bar above the pages sets the paper, A4, A5, B5 or Letter. Tick **Left and
 right pages** when you print on both sides and bind the pages. The margin at
 the binding is then wider, and the page numbers stand on the outside.
+
+**Layout** in the same bar opens the finer settings.
+
+![The print view of a map with its layout settings open](../images/print-view.png)
+
+| Setting | What it does |
+| --- | --- |
+| Margins | narrow, normal or wide margins to match the paper, or your own values in millimetres |
+| Type size | the size of the text in points. An empty field stands for the size that suits the paper |
+| Line spacing | tight, normal or loose |
+| Show | the titles at the top, the page number, the title page and the contents, each on or off |
+| Begin each concept on a new page | when off, concepts follow one another, which saves paper |
+
+Each change lays the pages out again at once. Your browser keeps your choice for the
+next map. **Back to the default** returns to the layout the admin
+[chose for everybody](../running/pdf-layout.md).
 
 Links look like the text around them. In the PDF you can still click them. If
 your browser adds a date or an address of its own at the edge of the paper,

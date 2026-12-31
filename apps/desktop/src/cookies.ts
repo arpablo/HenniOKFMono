@@ -6,7 +6,8 @@ import fs from "node:fs";
  * cookies, so the bridge stores what the viewer sets and sends it back with
  * every request. The viewer sets only a few cookies of its own (language,
  * the view of embeds, the personal style, the first visit); none is read
- * by scripts in the page. Path and domain do not matter: there is one
+ * by scripts in the page. The print view writes one of its own, `okf-print`,
+ * through the preload script. Path and domain do not matter: there is one
  * origin. The jar lives in one JSON file, written after each change.
  */
 export class CookieJar {

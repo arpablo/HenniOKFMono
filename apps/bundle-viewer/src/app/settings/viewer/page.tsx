@@ -9,7 +9,7 @@ import { format } from "@okfmono/okf-react/i18n";
 import { NotConfiguredNotice } from "../../../components/notices";
 import { NumberRow, SwitchRow, SwitchSection } from "../../../components/switch-section";
 import { getTexts } from "../../../i18n/server";
-import { VIEWER_PATH, VOCABULARY_PATH } from "../../../lib/addresses";
+import { PRINT_LAYOUT_PATH, VIEWER_PATH, VOCABULARY_PATH } from "../../../lib/addresses";
 import { MAX_ICON_HEIGHT, readIconHeight } from "../../../lib/display";
 import { DESKTOP_OFF, FEATURE_IDS, SWITCH_IDS, readSwitches } from "../../../lib/extensions";
 import { ensureInstance } from "../../../lib/instance";
@@ -120,6 +120,11 @@ export default async function ViewerSettingsPage() {
               data-extension={id}
               name={E.names[id]}
               on={active}
+              link={
+                id === "pdf" && active
+                  ? { href: PRINT_LAYOUT_PATH, label: t.vocabularySettings.setUp, beside: true }
+                  : undefined
+              }
               help={E.texts[id]}
               helpLabel={format(V.help, { name: E.names[id] })}
               action={switchExtensionAction}

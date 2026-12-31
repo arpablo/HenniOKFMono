@@ -10,6 +10,7 @@ import {
   activeType,
   extensionSet,
 } from "@okfmono/okf/extensions";
+import { type Check, type CheckedVersion, checkedVersion } from "@okfmono/okf/check-version";
 import { parseFrontMatter } from "@okfmono/okf/front-matter";
 import { type HazardLevel, hazardLevel } from "@okfmono/okf/hazards";
 import type {
@@ -41,7 +42,13 @@ import { currentScope, hiddenIn, installScope } from "./scope.ts";
  * (`readPageSource`, `mediaFile`).
  */
 
-type Open = { db: Database.Database; ino: number; file: string; extensions?: ExtensionSet };
+type Open = {
+  db: Database.Database;
+  ino: number;
+  file: string;
+  extensions?: ExtensionSet;
+  check?: Check;
+};
 const SLOT = Symbol.for("okfmono.index");
 const slot = globalThis as unknown as Record<symbol, Open | null | undefined>;
 
@@ -102,6 +109,19 @@ export function indexExtensions(): ExtensionSet {
     open.extensions = row ? extensionSet(JSON.parse(row.value) as unknown[]) : ALL_EXTENSIONS;
   }
   return open.extensions;
+}
+
+/** Against which version the bundles were checked when the index was built. */
+export function indexCheck(): Check {
+  const db = openIndex();
+  const open = slot[SLOT];
+  if (!db || !open) return "latest";
+  if (!open.check) {
+    const row = db.prepare("SELECT value FROM meta WHERE key = 'check'").get() as
+      { value: string } | undefined;
+    open.check = row?.value === "declared" ? "declared" : "latest";
+  }
+  return open.check;
 }
 
 /** Whether an extension was on when the index was built. */
@@ -166,6 +186,8 @@ export type BundleRow = {
   /** The declared `okf_version`, or null: "not declared". */
   okfVersion: string | null;
   okfVersionKnown: boolean;
+  /** The version of OKF its findings and its conformance are about. */
+  checkedVersion: CheckedVersion;
   /** Whether the fallbacks of 0.2 and earlier apply. */
   legacy: boolean;
   licenseRaw: string | null;
@@ -185,7 +207,7 @@ export type BundleRow = {
   errors: number;
   warnings: number;
   infos: number;
-  /** The findings that decide conformance; 0 means "Conformant with OKF 0.3". */
+  /** The findings that decide conformance; 0 means conformant with `checkedVersion`. */
   conformanceErrors: number;
   state: "ok" | "empty";
   /** The version of the OKF Structured Concept Profile the root declares, or null. */
@@ -224,6 +246,7 @@ function bundleRow(r: RawBundle | undefined): BundleRow | null {
     description: r.description as string | null,
     okfVersion: r.okf_version,
     okfVersionKnown: r.okf_version_known === 1,
+    checkedVersion: checkedVersion(r.okf_version, indexCheck()),
     legacy: r.legacy === 1,
     licenseRaw: r.license_raw,
     license: parse<License>(r.license),
