@@ -59,7 +59,7 @@ the browser marks the current page.
 | `items` | the entries, links or groups (`MenuItem`) |
 | `info` | the info sign |
 | `settings` | the gear, for whoever may change the settings, or null |
-| `account` | "Sign in", or the name of the account |
+| `account` | "Sign in", or the name of the account, or null where no one signs in, as in the desktop app |
 | `comments` | the speech bubble of the comment mode, for whoever may comment, or null |
 | `labels` | `HeaderMenuLabels` |
 

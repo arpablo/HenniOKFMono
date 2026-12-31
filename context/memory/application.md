@@ -156,6 +156,14 @@ because another tab may have paused recording.
 - A test that moves the clock past the interval takes its base time after
   the first reading, which itself takes a while.
 
+## The desktop app keeps no library
+
+- The viewer never replaces a stored `library.json` that has no
+  `library-seed.json` beside it. A copy from an earlier version of the
+  desktop app kept showing one bundle whatever was opened. The app now
+  removes the library files before every start of the viewer, since its
+  library holds only the one bundle (`apps/desktop/src/main.ts`).
+
 ## 2026-12-30. Paged.js measures what is there
 
 - Paged.js 1.0.0-alpha.4 fills a page by measuring its content. An image or
@@ -180,3 +188,11 @@ because another tab may have paused recording.
   Playwright's WebKit makes no PDF.
 - A browser writes a variable font into a PDF as Type 3 drawings. Files of
   one weight become TrueType.
+
+## The desktop app keeps the cookies
+
+- Chromium keeps no cookies for the protocol `okf-viewer` of the desktop
+  app, so `document.cookie` writes nothing there. The bridge keeps what the
+  viewer sets with `Set-Cookie`. A script that writes a cookie itself, as
+  `public/print/print.js` does with `okf-print`, hands it over with
+  `window.okfDesktop.setCookie()` when that exists.

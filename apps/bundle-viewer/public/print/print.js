@@ -2,7 +2,8 @@
 
 /**
  * Lays out the book of the print view (`src/lib/print-document.ts`) in pages
- * with Paged.js and opens the dialog to print. Paged.js stands in a script of
+ * with Paged.js and opens the dialog to print, or in the desktop app the
+ * dialog to save the PDF file. Paged.js stands in a script of
  * its own, which runs after this one and must not start by itself.
  */
 window.PagedConfig = { auto: false };
@@ -46,7 +47,10 @@ function trimTop(page) {
 /** Keeps the layout for the next map, in this browser only; the server reads the cookie. */
 function remember(query, seconds) {
   const secure = window.location.protocol === "https:" ? ";secure" : "";
-  document.cookie = `okf-print=${encodeURIComponent(query)};path=/bundles;max-age=${seconds};samesite=lax${secure}`;
+  const line = `okf-print=${encodeURIComponent(query)};path=/bundles;max-age=${seconds};samesite=lax${secure}`;
+  // The desktop app keeps its cookies itself.
+  if (window.okfDesktop?.setCookie) window.okfDesktop.setCookie(line);
+  else document.cookie = line;
 }
 
 window.addEventListener("DOMContentLoaded", async () => {
@@ -74,7 +78,10 @@ window.addEventListener("DOMContentLoaded", async () => {
     remember("", 0);
     window.location.replace(window.location.pathname);
   });
-  save.addEventListener("click", () => window.print());
+  // The desktop app saves the PDF file itself; a browser opens its dialog to print.
+  save.addEventListener("click", () =>
+    window.okfDesktop?.savePdf ? window.okfDesktop.savePdf(document.title) : window.print(),
+  );
   try {
     const css = at("book-styles").textContent;
     // A template is inert: only a copy in this document loads its images.

@@ -9,7 +9,9 @@
   },
   "workspaces": [
     "packages/*",
-    "apps/*",
+    "apps/bundle-viewer",
+    "apps/csv-okf",
+    "apps/obsidian-okf",
     "tutorial/step-*"
   ],
   "scripts": {

@@ -376,6 +376,7 @@ export const en = {
     makeDefault: "Make it the default for everybody …",
     apply: "Apply",
     save: "Print or save as PDF",
+    saveFile: "Save as PDF file",
     working: "Laying out the pages …",
     pages: "{n} pages",
     failed: "The pages could not be laid out.",

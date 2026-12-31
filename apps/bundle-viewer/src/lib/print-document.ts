@@ -1,3 +1,4 @@
+import { isDesktop } from "@okfmono/okf-next/instance";
 import type { MapBook } from "../components/map-ebook";
 import type { Texts } from "../i18n/en";
 import { type Markup, element, elements, writeMarkup } from "./ebook-markup";
@@ -134,7 +135,12 @@ export function printDocument(
       { id: "state", role: "status", "data-pages": p.pages, "data-failed": p.failed },
       p.working,
     ),
-    element("button", { id: "save", type: "button", disabled: "" }, p.save),
+    element(
+      "button",
+      { id: "save", type: "button", disabled: "" },
+      // The desktop app writes the file itself, without the dialog to print.
+      isDesktop() ? p.saveFile : p.save,
+    ),
   );
   return `<!DOCTYPE html>
 <html lang="${locale}">

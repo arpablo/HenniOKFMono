@@ -1,3 +1,4 @@
+import { DESKTOP_ORIGIN, isDesktop } from "@okfmono/okf-next/instance";
 import { decodeSegments } from "@okfmono/okf/addresses";
 import { scopedRoute } from "@okfmono/okf-next/bundle-visibility";
 import { baseAddress } from "@okfmono/okf-next/contract";
@@ -29,7 +30,12 @@ async function get(request: Request, { params }: Params): Promise<Response> {
     });
   }
   const { locale, t } = await getTexts();
-  const data = mapEbook(open, { origin: baseAddress(request), locale, t, now: new Date() });
+  const data = mapEbook(open, {
+    origin: isDesktop() ? DESKTOP_ORIGIN : baseAddress(request),
+    locale,
+    t,
+    now: new Date(),
+  });
   return new Response(new Uint8Array(data), {
     headers: {
       "content-type": "application/epub+zip",

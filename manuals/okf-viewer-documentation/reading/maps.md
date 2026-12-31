@@ -120,7 +120,9 @@ explains.
 **Save as PDF** at the top of the reader opens the whole map laid out in pages,
 with a title page, a table of contents with page numbers, and the title of the
 map and of the chapter above the text. **Print or save as PDF** then opens the
-dialog of your browser. On a Mac, choose **Save as PDF** there.
+dialog of your browser. On a Mac, choose **Save as PDF** there. In [the
+desktop app](../installing/desktop-app.md) the button reads **Save as PDF
+file** and asks only where to put the file.
 
 The bar above the pages sets the paper, A4, A5, B5 or Letter. Tick **Left and
 right pages** when you print on both sides and bind the pages. The margin at

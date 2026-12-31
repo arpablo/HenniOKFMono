@@ -6,6 +6,7 @@ Every way to run the viewer, the first admin, the start configuration and the ch
 
 * [Choosing how to run it](choosing.md) - Four ways to run the viewer, what each of them needs, and what to know about the Docker image.
 * [On your own computer](own-computer.md) - The quick way from the source code with npm, to try the viewer or to look at your own bundles.
+* [The desktop app](desktop-app.md) - The OKF Viewer as an app for macOS, Windows and Linux, for one person and one bundle, without an account, a server or a network port.
 * [With Docker on your own computer](docker-own-computer.md) - One command or a Compose file for a viewer that only your own computer reaches.
 * [On a server with Docker](server.md) - From an empty server to a viewer with its own address and a certificate, with Docker, Compose and Traefik.
 * [Docker without a terminal](docker-manager.md) - Running the viewer in the Docker Manager of a hosting provider, by clicking instead of typing.

@@ -105,7 +105,7 @@ export function HeaderMenu({
   items,
   info,
   settings = null,
-  account,
+  account = null,
   comments = null,
   labels,
 }: {
@@ -114,8 +114,8 @@ export function HeaderMenu({
   info: MenuLink;
   /** The gear, for whoever may change the settings; null, no gear. */
   settings?: MenuLink | null;
-  /** "Sign in", or the name of the account with the way to it. */
-  account: MenuLink;
+  /** "Sign in", or the name of the account with the way to it; null, none. */
+  account?: MenuLink | null;
   /** The speech bubble of the comment mode, for whoever may comment; null, none. */
   comments?: CommentSwitchLabels | null;
   labels: HeaderMenuLabels;
@@ -132,7 +132,7 @@ export function HeaderMenu({
   const isActive = (link: MenuLink) => at(link.href) || (link.also ?? []).some(at);
   const infoActive = isActive(info);
   const settingsActive = settings ? isActive(settings) : false;
-  const accountActive = isActive(account);
+  const accountActive = account ? isActive(account) : false;
   const commenting = useCommentMode();
   const groupActive = (g: MenuGroup) => g.items.some(isActive);
 
@@ -188,13 +188,15 @@ export function HeaderMenu({
             <Gear />
           </Link>
         )}
-        <Link
-          href={account.href}
-          aria-current={accountActive ? "page" : undefined}
-          className={`md:order-2 ${accountActive ? ACTIVE : NORMAL}`}
-        >
-          {account.title}
-        </Link>
+        {account && (
+          <Link
+            href={account.href}
+            aria-current={accountActive ? "page" : undefined}
+            className={`md:order-2 ${accountActive ? ACTIVE : NORMAL}`}
+          >
+            {account.title}
+          </Link>
+        )}
       </nav>
 
       <button
@@ -315,16 +317,18 @@ export function HeaderMenu({
                 </Link>
               </li>
             )}
-            <li>
-              <Link
-                href={account.href}
-                onClick={close}
-                aria-current={accountActive ? "page" : undefined}
-                className={`block py-3 ${accountActive ? ACTIVE : NORMAL}`}
-              >
-                {account.title}
-              </Link>
-            </li>
+            {account && (
+              <li>
+                <Link
+                  href={account.href}
+                  onClick={close}
+                  aria-current={accountActive ? "page" : undefined}
+                  className={`block py-3 ${accountActive ? ACTIVE : NORMAL}`}
+                >
+                  {account.title}
+                </Link>
+              </li>
+            )}
           </ul>
         </nav>
       )}

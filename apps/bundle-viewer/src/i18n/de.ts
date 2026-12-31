@@ -375,6 +375,7 @@ export const de: Texts = {
     makeDefault: "Als Vorgabe für alle übernehmen …",
     apply: "Anwenden",
     save: "Drucken oder als PDF sichern",
+    saveFile: "Als PDF-Datei sichern",
     working: "Die Seiten werden gesetzt …",
     pages: "{n} Seiten",
     failed: "Die Seiten konnten nicht gesetzt werden.",

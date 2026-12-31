@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { can } from "@okfmono/okf-accounts/roles";
 import { setGuestAccess } from "@okfmono/okf-next/guest-access";
+import { isDesktop } from "@okfmono/okf-next/instance";
 import { currentVisitor } from "@okfmono/okf-next/session";
 import { VIEWER_PATH } from "../../../lib/addresses";
 import { readConfig } from "../../../lib/config";
@@ -44,8 +45,7 @@ export async function setGuestAccessAction(data: FormData): Promise<void> {
  */
 export async function switchExtensionAction(data: FormData): Promise<void> {
   await ensureInstance();
-  const who = await currentVisitor();
-  if (!who || !can(who.role, "extensions")) return;
+  if (!(await changesTheViewer())) return;
   const id = String(data.get("id") ?? "");
   try {
     switchExtension(readConfig(), id, data.get("on") === "1");
@@ -65,9 +65,15 @@ export async function switchExtensionAction(data: FormData): Promise<void> {
  */
 export async function setIconHeightAction(data: FormData): Promise<void> {
   await ensureInstance();
-  const who = await currentVisitor();
-  if (!who || !can(who.role, "extensions")) return;
+  if (!(await changesTheViewer())) return;
   if (!setIconHeight(readConfig(), String(data.get("iconHeight") ?? ""))) return;
   revalidatePath("/", "layout");
   revalidatePath(VIEWER_PATH);
+}
+
+/** The admin, or on the desktop the one person, who never signs in. */
+async function changesTheViewer(): Promise<boolean> {
+  if (isDesktop()) return true;
+  const who = await currentVisitor();
+  return !!who && can(who.role, "extensions");
 }

@@ -56,6 +56,9 @@ import { type MailLabels, smtpFromEnv, smtpMail } from "./mail";
  *   it every request to `/mcp` needs the API key of an agent.
  * - `OKF_MCP_GUEST_LIMIT`: the requests per minute and address to `/mcp`
  *   without a key, 30 by default.
+ * - `OKF_MODE`: `desktop` for the desktop application (`isDesktop()`):
+ *   signing up stays off, guests choose a layout and read no comments, and
+ *   no account is needed.
  * - `OKF_SETUP_TOKEN`: the token that creates the first admin in the form of
  *   the page to sign in, while there is no account.
  * - `OKF_STYLE`: the style variant that applies while the admin has chosen
@@ -116,7 +119,26 @@ export const ENV = {
   captchaSiteKey: "OKF_CAPTCHA_SITE_KEY",
   captchaSecret: "OKF_CAPTCHA_SECRET",
   visibilityStrict: STRICT_ENV,
+  mode: "OKF_MODE",
 } as const;
+
+/** The value of `OKF_MODE` for the desktop application. */
+export const DESKTOP_MODE = "desktop";
+
+/**
+ * The address the desktop app serves its pages at (`apps/desktop/src/bridge.ts`).
+ * A book of a map names it, since the request there comes as plain HTTP.
+ */
+export const DESKTOP_ORIGIN = "okf-viewer://app";
+
+/**
+ * Whether the application runs as the viewer of one person on one computer
+ * (`OKF_MODE=desktop`): no one signs in, no one comments, guests choose a
+ * layout and change the features of the viewer.
+ */
+export function isDesktop(env: Env = process.env): boolean {
+  return value(env, ENV.mode)?.toLowerCase() === DESKTOP_MODE;
+}
 
 /** The directory of the accounts in the data directory. */
 export const USERS_DIRECTORY = "users";
@@ -216,7 +238,8 @@ export function configureInstance(options: InstanceOptions): void {
   const mail = smtp
     ? smtpMail(smtp, { appName: options.appName, labels: options.mailLabels ?? (() => okfEn) })
     : null;
-  const signUp = signUpFromEnv(env);
+  const desktop = isDesktop(env);
+  const signUp = desktop ? "off" : signUpFromEnv(env);
   if (signUp !== "off" && !mail) {
     console.warn(
       `${ENV.signUp}=${signUp} needs the delivery of e-mail (OKF_SMTP_HOST and a sender); signing up stays off.`,
@@ -251,7 +274,8 @@ export function configureInstance(options: InstanceOptions): void {
     strict: isStrict(value(env, ENV.visibilityStrict)),
   });
   installAudience();
-  configureGuests(readGuestAccess);
+  // On the desktop the one person reads as a guest and chooses a layout.
+  configureGuests(desktop ? () => ["chooseStyle"] : readGuestAccess);
 }
 
 /**
@@ -269,7 +293,7 @@ export function setUpInstance(options: InstanceOptions): Promise<InstanceSetup> 
     await setUpUsers();
     // Where the index is there already, earlier records get their lasting identity.
     await adoptPlaces();
-    if ((await countAccounts()) > 0) return { state: "ready" };
+    if (isDesktop(options.env) || (await countAccounts()) > 0) return { state: "ready" };
     const env = options.env ?? process.env;
     return {
       state: "no-account",

@@ -3,7 +3,7 @@ type: Guide
 title: Releases and images
 description: How a release is made, what it holds, how the images are built and which check runs when.
 tags: [releases, docker, workflows]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T17:15:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-29T18:00:00Z" }
 ---
 
 # Two kinds of versions
@@ -67,6 +67,7 @@ unless `main` has moved on.
 | Image for `amd64`, which is started, backed up and restored | after a push to `main` | yes |
 | Image for `arm64`, tried in the same way | no | yes |
 | Image of the converters, each of which serves and converts its example | after a push to `main` | yes |
+| `desktop.yml` on macOS, Windows and Linux, with the desktop app for each, tried, in the pre-release `desktop-latest` | after a push to `main` that changes the app, the viewer or a package | no |
 
 The times of the load test stand in the summary of the run.
 

@@ -7,6 +7,7 @@ import {
   extensionList,
   extensionSet,
 } from "@okfmono/okf/extensions";
+import { isDesktop } from "@okfmono/okf-next/instance";
 import type { Check } from "@okfmono/okf/check-version";
 import { type Config, readConfig } from "./config";
 
@@ -97,6 +98,10 @@ export function initialSwitches(
 
 /** The extensions and features that are on. */
 export function readSwitches(config: Config): SwitchSet {
+  return withoutDesktopOff(storedSwitches(config));
+}
+
+function storedSwitches(config: Config): SwitchSet {
   let off: unknown;
   let chosen: unknown;
   try {
@@ -151,13 +156,25 @@ export function switchExtension(config: Config, id: string, on: boolean): Switch
   return new Set(SWITCH_IDS.filter((e) => next.has(e)));
 }
 
+/**
+ * What is always off in the desktop app, which shows one bundle to one reader
+ * without an account: no one rates, and there is no library whose bundles a
+ * shared vocabulary would bring together.
+ */
+export const DESKTOP_OFF: ReadonlySet<SwitchId> = new Set<SwitchId>(["ratings", "vocabulary"]);
+
 /** What is on in this instance; what is on at first while no library is configured. */
 function switchesNow(): SwitchSet {
   try {
     return readSwitches(readConfig());
   } catch {
-    return onAtFirst();
+    return withoutDesktopOff(onAtFirst());
   }
+}
+
+/** The switches without those the desktop app keeps off, when it is the desktop app. */
+function withoutDesktopOff(on: SwitchSet): SwitchSet {
+  return isDesktop() ? new Set([...on].filter((id) => !DESKTOP_OFF.has(id))) : on;
 }
 
 /** The extensions that are on in this instance; all of them while no library is configured. */

@@ -1,3 +1,4 @@
+import { DESKTOP_ORIGIN, isDesktop } from "@okfmono/okf-next/instance";
 import { decodeSegments } from "@okfmono/okf/addresses";
 import { can } from "@okfmono/okf-accounts/roles";
 import { scopedRoute } from "@okfmono/okf-next/bundle-visibility";
@@ -38,7 +39,12 @@ async function get(request: Request, { params }: Params): Promise<Response> {
     });
   }
   const { locale, t } = await getTexts();
-  const book = mapBook(open, { origin: baseAddress(request), locale, t, now: new Date() });
+  const book = mapBook(open, {
+    origin: isDesktop() ? DESKTOP_ORIGIN : baseAddress(request),
+    locale,
+    t,
+    now: new Date(),
+  });
   const asked = new URL(request.url).searchParams;
   const kept = (await cookies()).get(PRINT_CHOICE)?.value;
   const usual = readPrintDefault(readConfig());

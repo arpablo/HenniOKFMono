@@ -1,0 +1,11 @@
+{
+  "name": "@okfmono/desktop-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The website from which the OKF Viewer for the desktop is installed",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "node src/main.ts"
+  }
+}

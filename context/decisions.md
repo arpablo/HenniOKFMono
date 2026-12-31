@@ -225,6 +225,8 @@ repository is looked up here.
 | 184 | One vocabulary for the types and tags of all bundles | [profile](decisions/profile.md) |
 | 185 | The bundle and the type of a result are links | [profile](decisions/profile.md) |
 | 186 | The vocabulary has a tile, and the other names show in the clouds | [profile](decisions/profile.md) |
+| 187 | The desktop app shows one bundle | [operation](decisions/operation.md) |
+| 188 | A website for the desktop app | [operation](decisions/operation.md) |
 | 189 | Rhino is called Hippo | [look](decisions/look.md) |
 | 190 | The page rolls away like paper | [reading](decisions/reading.md) |
 | 191 | A sixth layout after a picture of an interior magazine | [look](decisions/look.md) |
@@ -373,6 +375,9 @@ withdrawn by decision 21, AT to BG by decision 17.
 
 | Id | Title | File |
 | --- | --- | --- |
+| MF | How the website of the desktop app is built and served | [operation](decisions/operation.md) |
+| MH | How the desktop app works | [operation](decisions/operation.md) |
+| MI | Installing the desktop app without a Developer ID | [operation](decisions/operation.md) |
 | EP | The start page | [application](decisions/application.md) |
 | EQ | The article | [documents](decisions/documents.md) |
 | ER | The keys of the profile | [profile](decisions/profile.md) |

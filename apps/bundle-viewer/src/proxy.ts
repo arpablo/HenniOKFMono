@@ -22,6 +22,14 @@ import { FIRST_COOKIE, FIRST_COOKIE_MAX_AGE, VISIT_PATH } from "./lib/visit-page
  */
 export function proxy(request: NextRequest): NextResponse {
   const path = request.nextUrl.pathname;
+  if (process.env.OKF_MODE === "desktop") {
+    if (!desktopServes(path)) {
+      const nowhere = request.nextUrl.clone();
+      nowhere.pathname = "/_desktop-not-served";
+      return NextResponse.rewrite(nowhere);
+    }
+    return passOn(request);
+  }
   if (/^\/plugins\/[a-z0-9-]+\.(zip|json|md)$/.test(path)) {
     const destination = request.nextUrl.clone();
     destination.pathname = path.replace("/plugins/", "/api/plugin-files/");
@@ -57,6 +65,37 @@ export function proxy(request: NextRequest): NextResponse {
     });
   }
   return response;
+}
+
+/**
+ * The pages the desktop application leaves out (`OKF_MODE=desktop`): it shows
+ * one bundle to one person, who never signs in. Accounts, comments, the
+ * welcome page, the plugins and every setting but the features of the viewer
+ * answer "not found". The pages check their own access as before.
+ */
+export const DESKTOP_LEFT_OUT = [
+  "/sign-in",
+  "/sign-up",
+  "/forgot-password",
+  "/reset-password",
+  "/account",
+  "/users",
+  "/comments",
+  "/favorites",
+  "/welcome",
+  "/plugins",
+  "/status",
+  "/sync",
+  "/settings",
+];
+
+/** The pages the desktop application keeps among those it leaves out. */
+const DESKTOP_KEPT = ["/settings/viewer"];
+
+/** Whether the desktop application serves the page at this path. */
+export function desktopServes(path: string): boolean {
+  const under = (prefix: string) => path === prefix || path.startsWith(`${prefix}/`);
+  return DESKTOP_KEPT.some(under) || !DESKTOP_LEFT_OUT.some(under);
 }
 
 /** Lets a request through with its address, by which `lib/place.ts` finds the layout of a bundle or a folder. */
