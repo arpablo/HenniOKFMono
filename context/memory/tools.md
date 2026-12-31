@@ -92,6 +92,9 @@
   `git archive` writes CRLF too (2026-12-27).
 - Windows removes no directory in which a process still runs. Wait for its
   event `exit` after `kill()` (2026-12-27).
+- The same test takes between 33 and 88 seconds there, with the same code
+  (`reuse.test.ts`, 2026-12-31). A limit of its own at a test replaces the 60
+  seconds of `vitest.config.ts`, so give it three times what Linux needs or more.
 - `readdirSync()` gives another order on Windows. Sort what a message or a
   test shows (2026-12-27).
 - **An open index cannot be replaced there** (2026-12-23): a test built an
