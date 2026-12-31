@@ -168,6 +168,13 @@ because another tab may have paused recording.
   sets it to `visible` for print, makes a page a pixel lower than the paper
   (else a white page follows each), and takes the number of the footer from
   `print.js`.
+- Paged.js counts the lines of a page as if a margin ended at the break. WebKit
+  keeps such a margin at the top of the page, and draws the marker of a list
+  item again where the item goes on, so the last lines were cut off (found
+  2026-12-31, only with concepts that follow one another). `trimTop` in
+  `public/print/print.js` takes both away after the layout. Chromium never
+  shows this, so check a change of the print styles in WebKit too, by
+  comparing the text of each `paged-page` with its `.page-area`.
 - WebKit can be tried without a Mac: `gir1.2-webkit2-4.1` of Ubuntu prints
   through `WebKit2.PrintOperation` into a PDF. It is not Safari itself, and
   Playwright's WebKit makes no PDF.

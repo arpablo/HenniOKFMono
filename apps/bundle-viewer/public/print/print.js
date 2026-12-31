@@ -21,6 +21,28 @@ function loaded(content) {
   return Promise.allSettled([...images, ...fonts]);
 }
 
+/**
+ * Takes the space above the first line of a page away. A page is filled as if
+ * a margin ended at the break, which Chromium also draws that way; WebKit
+ * keeps the margin and pushes the last lines out of the page. It also draws
+ * the number of a list item again where the item goes on, in a line of its own
+ * when an image follows. The title page places its text with a margin and keeps it.
+ */
+function trimTop(page) {
+  let element = page.querySelector(".book");
+  while (element && !element.matches(".title")) {
+    element.style.marginTop = "0";
+    if (element.matches("li[data-split-from]")) element.style.listStyleType = "none";
+    const { display, paddingTop, borderTopWidth } = window.getComputedStyle(element);
+    if (!/^(block|list-item)$/.test(display)) return;
+    if (parseFloat(paddingTop) > 0 || parseFloat(borderTopWidth) > 0) return;
+    const first = [...element.childNodes].find(
+      (node) => node.nodeType === 1 || (node.nodeType === 3 && node.data.trim()),
+    );
+    element = first?.nodeType === 1 ? first : null;
+  }
+}
+
 /** Keeps the layout for the next map, in this browser only; the server reads the cookie. */
 function remember(query, seconds) {
   const secure = window.location.protocol === "https:" ? ";secure" : "";
@@ -67,6 +89,7 @@ window.addEventListener("DOMContentLoaded", async () => {
     // The style sheet of the page writes this number into the footer.
     document.querySelectorAll("paged-page").forEach((page, index) => {
       page.style.setProperty("--okf-page", `"${index + 1}"`);
+      trimTop(page);
     });
     state.textContent = state.dataset.pages.replace("{n}", String(flow.total));
     document.documentElement.dataset.pages = String(flow.total);
