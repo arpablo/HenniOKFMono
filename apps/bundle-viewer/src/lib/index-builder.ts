@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import { Worker } from "node:worker_threads";
+import type { Check } from "@okfmono/okf/check-version";
 import type { ExtensionSet } from "@okfmono/okf/extensions";
 import type { Finding } from "@okfmono/okf/findings";
 import type { SourceBundle } from "@okfmono/okf-sources/load";
@@ -20,6 +21,8 @@ export type IndexBuild = {
   /** The index in use, for what it remembers of revisions and the bundles that did not change. */
   previous: string;
   extensions: ExtensionSet;
+  /** Against which version of OKF the bundles are checked. */
+  check: Check;
   /** What the index is built from; null when it is not to be used after a restart. */
   origin: string | null;
   /** The build of the application, whose code reads the bundles; null reads every bundle. */

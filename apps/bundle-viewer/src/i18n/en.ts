@@ -201,6 +201,8 @@ export const en = {
       pdf: "Maps as PDF",
       "bundle-layout": "Bundles bring their layout",
       "page-turn": "Page-turning effects",
+      "declared-version": "Check against the version of the bundle",
+      "older-versions": "Check against OKF 0.1 and 0.2",
     },
     texts: {
       maps: "A page of the type OKF-Map gives the pages of its bundle another order than the folders. The viewer offers it as a table of contents.",
@@ -228,6 +230,10 @@ export const en = {
         "A bundle can name the layout it wants to be shown in, with the key x-okf-viewer-layout in its root index.md. It then comes before the layout of its folder and before the one a visitor chose. A bundle names only one of the layouts of this viewer and brings none along; one the viewer does not have is ignored. While this is off, every such key is ignored.",
       "page-turn":
         "Previous and Next turn the page like the leaf of a book, and in the reader for maps a concept unfolds when it opens. While this is off, both change at once. For a visitor whose system asks for reduced motion they always do.",
+      "declared-version":
+        "Findings and conformance then follow the version of OKF that a bundle declares, 0.1, 0.2 or 0.3. A bundle that declares none, or one the viewer does not know, is checked against 0.3. While this is off, every bundle is checked against 0.3. The pages look the same either way. After a change the viewer reads the bundles again. This is off at first.",
+      "older-versions":
+        "The page with the findings of a bundle also says what a reader that knows only OKF 0.1 or 0.2 would find in it. That helps when others use such a reader for your bundles. The notes stand apart from the findings and count nowhere. This is off at first.",
     },
   },
   setup: {
@@ -319,7 +325,7 @@ export const en = {
     onePlugin: "1 plugin",
     plugins: "{n} plugins",
     aside: "About this bundle",
-    conformant: "Conformant with OKF 0.3",
+    conformant: "Conformant with OKF {version}",
     noFindings: "No findings",
     pluginsTitle: "Plugins",
     pluginsText: "Skills of this bundle as plugins for Claude Code and Codex.",
@@ -818,8 +824,8 @@ export const en = {
     back: "Back to {bundle}",
     text: "What this bundle does not follow of OKF or of the OKF Structured Concept Profile, and what the viewer cannot show as it is meant. Nothing here stops the reading. The text of a finding is English.",
     conformance: "Conformance",
-    conformant: "Conformant with OKF 0.3",
-    notConformant: "Not conformant with OKF 0.3, findings that decide it: {n}",
+    conformant: "Conformant with OKF {version}",
+    notConformant: "Not conformant with OKF {version}, findings that decide it: {n}",
     counts: "Findings",
     onPage: "Findings on this page: {n}",
   },

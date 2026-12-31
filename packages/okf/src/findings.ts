@@ -15,9 +15,9 @@ export type Severity = (typeof SEVERITIES)[number];
 
 type CodeInfo = {
   severity: Severity;
-  /** The rule of OKF v0.3, or "application" for the application's own codes. */
+  /** The rule of OKF v0.3, or of the version the text names, or "application" for the application's own codes. */
   rule: string;
-  /** Whether the code decides conformance with OKF 0.3. */
+  /** Whether the code decides conformance with the version of OKF the bundle is checked against. */
   conformance?: true;
 };
 
@@ -30,6 +30,13 @@ export const FINDING_CODES = {
     severity: "error",
 
     rule: "§8, §11.1(2)",
+    conformance: true,
+  },
+  // Only in a bundle that is checked against 0.1 or 0.2 (`check-version.ts`).
+  "type-required": { severity: "error", rule: "OKF 0.2 §11, OKF 0.1 §9", conformance: true },
+  "root-index-keys": {
+    severity: "error",
+    rule: "OKF 0.2 §8, OKF 0.1 §11",
     conformance: true,
   },
   "log-front-matter": { severity: "error", rule: "§9, §11.1(2)", conformance: true },
@@ -115,7 +122,7 @@ export function severityOf(code: FindingCode): Severity {
   return FINDING_CODES[code].severity;
 }
 
-/** The codes that decide conformance with OKF 0.3. */
+/** The codes that decide conformance; two of them occur only under 0.1 and 0.2. */
 export const CONFORMANCE_CODES: readonly FindingCode[] = (
   Object.keys(FINDING_CODES) as FindingCode[]
 ).filter((c) => (FINDING_CODES[c] as CodeInfo).conformance === true);
@@ -156,7 +163,8 @@ export function countBySeverity(
 }
 
 /**
- * Conformance with OKF 0.3: only the codes marked §11.1 decide it. A
+ * Conformance with the version the bundle was checked against, OKF 0.3 unless
+ * an application chose otherwise: only the marked codes decide it. Under 0.3 a
  * `.md` file without front matter or `type` does not make a bundle
  * non-conformant.
  */

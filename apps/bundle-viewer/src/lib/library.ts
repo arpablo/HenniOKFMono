@@ -20,7 +20,7 @@ import { type Source, tokenFromEnvironment } from "@okfmono/okf-sources/source";
 import { bundleAddress, mediaAddress, pageAddress } from "./addresses";
 import { buildId } from "./build-id";
 import { type Config, readConfig } from "./config";
-import { extensionsKey, readExtensions } from "./extensions";
+import { extensionsKey, readCheck, readExtensions } from "./extensions";
 import type { Folder } from "./folders";
 import { type IndexBuilder, buildInWorker } from "./index-builder";
 import { type LibraryFile, parseLibraryFile } from "./library-file";
@@ -282,8 +282,10 @@ async function refresh(memory: Memory, force: Force): Promise<LibraryState> {
   );
   // The extensions belong to what the index is built from: a switch builds it anew.
   const extensions = readExtensions(config);
+  const check = readCheck(config);
   const key = JSON.stringify([
     extensionsKey(extensions),
+    check,
     loaded.results.map((r) => [r.source, r.version]),
   ]);
   let findings = memory.state?.findings ?? [];
@@ -314,6 +316,7 @@ async function refresh(memory: Memory, force: Force): Promise<LibraryState> {
       early: loaded.findings,
       previous: index,
       extensions,
+      check,
       origin,
       reader: application,
       full: force === "full",

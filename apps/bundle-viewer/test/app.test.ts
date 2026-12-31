@@ -1162,6 +1162,45 @@ describe("the extensions", () => {
     ]);
   });
 
+  it("keep the check against earlier versions off until the admin switches it on", async () => {
+    const dir = await library();
+    const config = readConfig();
+    const file = path.join(dir, "data", "extensions.json");
+    const stored = () => JSON.parse(fs.readFileSync(file, "utf8"));
+    expect(featureActive("older-versions")).toBe(false);
+    expect(initialSwitches({ OKF_EXTENSIONS: "maps,older-versions" }).size).toBe(2);
+    // Another switch does not bring it along.
+    switchExtension(config, "ratings", false);
+    expect(featureActive("older-versions")).toBe(false);
+    switchExtension(config, "older-versions", true);
+    expect(stored()).toEqual({ off: ["ratings"], on: ["older-versions"] });
+    expect(featureActive("older-versions")).toBe(true);
+    switchExtension(config, "ratings", true);
+    expect(featureActive("older-versions")).toBe(true);
+    switchExtension(config, "older-versions", false);
+    expect(stored()).toEqual({ off: [] });
+    expect(featureActive("older-versions")).toBe(false);
+  });
+
+  it("check the bundles against the version they declare only while that is on", async () => {
+    const dir = await library();
+    writeFiles(dir, {
+      "bundles/notes/index.md": '---\nokf_version: "0.2"\ntitle: Notes\n---\n\n# Notes\n',
+    });
+    const start = Date.now();
+    const now = vi.spyOn(Date, "now");
+    const read = async (after: number) => {
+      now.mockReturnValue(start + after);
+      const bundle = (await currentLibrary()).bundles.find((b) => b.slug === "notes")!;
+      return [bundle.okfVersion, bundle.checkedVersion, bundle.conformanceErrors];
+    };
+    expect(await read(6000)).toEqual(["0.2", "0.3", 0]);
+    switchExtension(readConfig(), "declared-version", true);
+    expect(await read(12000)).toEqual(["0.2", "0.2", 1]);
+    switchExtension(readConfig(), "declared-version", false);
+    expect(await read(18000)).toEqual(["0.2", "0.3", 0]);
+  });
+
   it("leave the index as it is when a feature of the viewer is switched", async () => {
     await library();
     const first = await currentLibrary();

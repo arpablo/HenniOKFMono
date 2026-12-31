@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import Database from "better-sqlite3";
 import { bundleDigest } from "@okfmono/okf/bundle";
+import type { Check } from "@okfmono/okf/check-version";
 import { type ExtensionSet, extensionList } from "@okfmono/okf/extensions";
 import type { Finding } from "@okfmono/okf/findings";
 import type { ScpEntry } from "./profile-check.ts";
@@ -41,13 +42,14 @@ export type StoredIndex = {
 
 /**
  * Opens the index in use when its rows are what this reader would write: the
- * same schema, the same `reader` (`BuildOptions`), the same extensions, and a file
+ * same schema, the same `reader` (`BuildOptions`), the same extensions, the same check, and a file
  * that is whole. Null otherwise.
  */
 export function openStored(
   file: string | null,
   reader: string | null | undefined,
   extensions: ExtensionSet,
+  check: Check = "latest",
 ): StoredIndex | null {
   if (!file || !reader || !fs.existsSync(file)) return null;
   let db: Database.Database | null = null;
@@ -58,6 +60,7 @@ export function openStored(
       meta.get("schema") !== String(SCHEMA_VERSION) ||
       meta.get("reader") !== reader ||
       meta.get("extensions") !== JSON.stringify(extensionList(extensions)) ||
+      (meta.get("check") ?? "latest") !== check ||
       open.pragma("quick_check(1)", { simple: true }) !== "ok"
     ) {
       open.close();
