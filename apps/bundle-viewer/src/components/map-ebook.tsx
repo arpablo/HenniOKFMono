@@ -38,7 +38,7 @@ export function mapEbook(open: OpenMap, given: Given): Buffer {
 type OpenMap = NonNullable<Awaited<ReturnType<typeof openMap>>>;
 
 /**
- * The book of a map: what its reader shows with every concept open, for the
+ * The book of a map or an index: what its reader shows with every concept open, for the
  * EPUB file and for the print view. A page with the title names the bundle, the day and the address
  * of the map, since a book does not follow later changes. Each entry of the
  * first level is a chapter in a file of its own. A link to a concept of the
@@ -191,6 +191,8 @@ export function mapBook(open: OpenMap, { origin, locale, t, now }: Given): MapBo
     .flatMap((p) => (p ? [reading.sourceOf(p)?.body ?? ""] : []))
     .join("\n");
   const day = new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(now);
+  // The root index has the title of its bundle, which need not stand twice.
+  const named = map.title !== bundle.title;
   return {
     address,
     title: map.title,
@@ -202,7 +204,7 @@ export function mapBook(open: OpenMap, { origin, locale, t, now }: Given): MapBo
     titlePage: {
       language: locale,
       body: [
-        element("p", { class: "kicker" }, bundle.title),
+        ...(named ? [element("p", { class: "kicker" }, bundle.title)] : []),
         element("h1", {}, map.title),
         ...(page.description ? [element("p", { class: "lead" }, page.description)] : []),
         element(

@@ -106,13 +106,13 @@ export const ROUTES: readonly RouteDefinition[] = [
     method: "get",
     path: "/bundles/{slug}/ebook/{route}",
     operationId: "ebook",
-    summary: "A map as an e-book",
+    summary: "A map or an index as an e-book",
     description:
-      "An EPUB file with every concept of a map of the bundle, its images and hazards, made at the request. 404 while the admin has e-books, the reader or maps switched off. Open.",
+      "An EPUB file with every concept of a map of the bundle, or of an index page and every index below it, its images and hazards, made at the request. 404 while the admin has e-books or the reader switched off, for a map also while maps are off. The root index has the address without a route. Open.",
     secured: false,
     parameters: [
       pathParameter("slug", "The slug of the bundle."),
-      pathParameter("route", "The route of the map in the bundle."),
+      pathParameter("route", "The route of the map or the index in the bundle."),
     ],
     responses: { "200": { description: "The EPUB file." }, "404": ANSWERS.notFound },
   },
@@ -120,13 +120,13 @@ export const ROUTES: readonly RouteDefinition[] = [
     method: "get",
     path: "/bundles/{slug}/print/{route}",
     operationId: "print",
-    summary: "A map laid out in pages",
+    summary: "A map or an index laid out in pages",
     description:
-      "A page with every concept of a map of the bundle, which the browser lays out in pages to print or to save as a PDF. 404 while the admin has PDFs, the reader or maps switched off. Open.",
+      "A page with every concept of a map of the bundle, or of an index page and every index below it, which the browser lays out in pages to print or to save as a PDF. 404 while the admin has PDFs or the reader switched off, for a map also while maps are off. The root index has the address without a route. Open.",
     secured: false,
     parameters: [
       pathParameter("slug", "The slug of the bundle."),
-      pathParameter("route", "The route of the map in the bundle."),
+      pathParameter("route", "The route of the map or the index in the bundle."),
       {
         name: "paper",
         in: "query",

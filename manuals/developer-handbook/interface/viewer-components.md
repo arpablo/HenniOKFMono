@@ -3,7 +3,7 @@ type: Reference
 title: Components of the viewer
 description: "The components that belong to the OKF Viewer alone and live in its own folder. The tiles and heads of the start page, the start page of a bundle, the reading page, the search of the header, the plugins and the pictures of Playground and Hippo."
 tags: [components, bundle-viewer, reference]
-generated: { by: claude-code/2.1.358, at: "2026-12-30T12:45:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-31T09:00:00Z" }
 ---
 
 # Where they live
@@ -78,7 +78,10 @@ Around it stand a few helpers.
 # A map as one text
 
 The page `/bundles/<slug>/reader/<map>` shows the outline of a map with its
-concepts to open in place.
+concepts to open in place. An index page has the same address with its own route,
+and the root index the address without one. `openMap` of `src/lib/open-map.ts`
+answers for both. It takes the outline of an index from `indexTree()` of
+[okf-index](../packages/okf-index.md), so the e-book and the PDF work for it too.
 
 | Component | Module | What it does |
 | --- | --- | --- |

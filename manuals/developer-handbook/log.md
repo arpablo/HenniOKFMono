@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-31
+* **Update**: [The components of the viewer](interface/viewer-components.md), [okf](packages/okf.md) and [okf-index](packages/okf-index.md) say how the reader opens an index page.
+
 ## 2026-12-30
 * **Update**: [The components of the viewer](interface/viewer-components.md) says how a map is laid out in pages for a PDF.
 * **Update**: [Accounts and settings](interface/accounts-and-settings.md) says how `UserManager` lists the accounts.
