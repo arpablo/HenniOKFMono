@@ -3,7 +3,7 @@ type: Reference
 title: okf-index
 description: The SQLite index with the search, the contents, the tags and the graph of all bundles.
 tags: [packages, reference, index, search]
-generated: { by: claude-code/2.1.358, at: "2026-12-29T15:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-31T09:00:00Z" }
 ---
 
 `@okfmono/okf-index` puts bundles into one SQLite file and answers
@@ -25,6 +25,7 @@ stands on it.
 | `recent` | `recentPages()` lists the pages that changed last. |
 | `graph` | `bundleGraph()` gives the links of a bundle as a graph, `localGraph()` the surroundings of one page. |
 | `maps` | `bundleMaps()` lists the maps of a bundle, `mapTree()` gives one as a tree. |
+| `index-map` | `indexTree()` gives what an `index.md` lists, with every index below it, as a tree of the same form. |
 | `hazards` | `pageHazards()` gives the safety messages that belong to a page. |
 | `profile` | `pageRelations()` and `conceptCopies()` answer for bundles with the Structured Concept Profile. |
 | `scope` | `configureScope()` limits which bundles a reader sees. |

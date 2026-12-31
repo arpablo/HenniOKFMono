@@ -71,6 +71,7 @@ topic, and its row at the top of the list below.
 | 2026-12-29 | the vocabulary is easier to find | [profile](status/profile.md) |
 | 2026-12-29 | a shared vocabulary for types and tags | [profile](status/profile.md) |
 | 2026-12-31 | the layout of a PDF can be set | [reading](status/reading.md) |
+| 2026-12-31 | the reader for index pages | [reading](status/reading.md) |
 | 2026-12-30 | a map as a PDF | [reading](status/reading.md) |
 | 2026-12-29 | a map as an e-book | [reading](status/reading.md) |
 | 2026-12-29 | the welcome page with the features since 2026-12-22 | [application](status/application.md) |

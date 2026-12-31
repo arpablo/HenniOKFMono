@@ -196,3 +196,40 @@ test("lays the map out in pages to print, with left and right pages", async ({ p
   const missing = await page.request.get("/bundles/garden-guide/print/mowing");
   expect(missing.status()).toBe(404);
 });
+
+test("opens the contents of a bundle as one text, with every index below", async ({ page }) => {
+  await page.goto("/bundles/garden-guide");
+  await page.getByRole("link", { name: "Read as one text: Contents" }).click();
+  await expect(page).toHaveURL(/\/bundles\/garden-guide\/reader$/);
+  // The map is left out, and the index of the hazards is the heading of its page.
+  expect(await outline(page)).toEqual([
+    "1 Garden Guide",
+    "2 Water the beds",
+    "2 Prune the roses",
+    "2 Mow the lawn",
+    "2 Hazards",
+    "3 Cuts from sharp blades",
+  ]);
+  await page.getByRole("button", { name: "Open all" }).click();
+  await expect(page.locator("article button[aria-expanded=true]")).toHaveCount(4);
+  await expect(page.getByText("Cut each shoot above a bud")).toBeVisible();
+  await expect
+    .poll(() =>
+      page.locator("article").evaluate((el) => el.getAnimations({ subtree: true }).length),
+    )
+    .toBe(0);
+  await accessible(page);
+
+  const book = await page.request.get("/bundles/garden-guide/ebook");
+  expect(book.headers()["content-type"]).toBe("application/epub+zip");
+  await page.getByRole("link", { name: "Save as PDF" }).click();
+  await expect(page).toHaveURL(/\/bundles\/garden-guide\/print$/);
+  await expect(page.getByRole("button", { name: "Print or save as PDF" })).toBeEnabled();
+
+  // The page of an index leads to its own reader, and from there to its first page.
+  await page.goto("/bundles/garden-guide/read/hazards");
+  await page.getByRole("link", { name: "Read as one text" }).click();
+  await expect(page).toHaveURL(/\/reader\/hazards$/);
+  await page.getByRole("link", { name: "Page by page" }).click();
+  await expect(page).toHaveURL(/\/read\/hazards\/sharp-blades$/);
+});

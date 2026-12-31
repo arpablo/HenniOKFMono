@@ -4,6 +4,7 @@ import { Magnifier } from "@okfmono/okf-react/search-field";
 import { mayRead, pageOfComments } from "@okfmono/okf-comments/comments";
 import { conformance, countBySeverity } from "@okfmono/okf/findings";
 import { bundleHazards } from "@okfmono/okf-index/hazards";
+import { indexTree } from "@okfmono/okf-index/index-map";
 import { bundleMaps } from "@okfmono/okf-index/maps";
 import {
   type BundleRow,
@@ -11,6 +12,7 @@ import {
   getPage,
   treeOf,
   pageByRoute,
+  readPageSource,
 } from "@okfmono/okf-index/read";
 import { tagCloud } from "@okfmono/okf-index/tags";
 import { typeCounts } from "@okfmono/okf-index/type-pages";
@@ -46,6 +48,7 @@ import { readFeatured } from "../lib/featured";
 import type { Folder } from "../lib/folders";
 import type { Loaded } from "../lib/load";
 import { mapEntry } from "../lib/map-entry";
+import { readerEntries } from "../lib/map-reader";
 import { publishedList } from "../lib/published-plugins";
 import { FeatureToggle } from "./feature-toggle";
 import { LayoutImage } from "./layout-image";
@@ -101,6 +104,15 @@ export async function BundleHome({
         : null;
     })
     .filter((s) => s !== null);
+
+  // The contents as one text, when the root index lists any page.
+  const wholeText =
+    first?.kind === "index" &&
+    featureActive("reader") &&
+    readerEntries(
+      view,
+      indexTree(view, first, (p) => readPageSource(bundle, p)?.body ?? null),
+    ).length > 0;
 
   // Each map opens at its first page, with the map as the contents.
   const maps = bundleMaps(slug).map((m) => ({ ...m, ...mapEntry(view, m) }));
@@ -272,9 +284,20 @@ export async function BundleHome({
                 <p className="mt-1 text-sm text-okf-muted">{H.contentsText}</p>
               </div>
               {first && (
-                <Link href={pageAddress(slug, first.route)} className="okf-link text-sm">
-                  {H.chapters} <span aria-hidden>→</span>
-                </Link>
+                <div className="flex flex-wrap gap-x-5 gap-y-1">
+                  {wholeText && (
+                    <Link
+                      href={readerAddress(slug, first.route)}
+                      className="okf-link text-sm"
+                      aria-label={`${t.reader.open}: ${H.contentsTitle}`}
+                    >
+                      {t.reader.open} <span aria-hidden>→</span>
+                    </Link>
+                  )}
+                  <Link href={pageAddress(slug, first.route)} className="okf-link text-sm">
+                    {H.chapters} <span aria-hidden>→</span>
+                  </Link>
+                </div>
               )}
             </div>
             {first ? (

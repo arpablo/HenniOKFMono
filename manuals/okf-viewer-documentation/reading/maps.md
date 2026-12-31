@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: Maps
-description: Reading a bundle along a path of its own, as one text, as an e-book to take along or as a PDF.
+description: Reading a bundle along a path of its own or by its contents, as one text, as an e-book to take along or as a PDF.
 tags: [maps, extensions, e-books, epub, pdf, printing]
 generated: { by: claude-code/2.1.358, at: "2026-12-31T09:30:00Z" }
 ---
@@ -51,7 +51,7 @@ The head of the map stays while you scroll and folds to a line, as on
 The admin can switch the reader off, as [Extensions](../running/extensions.md)
 explains. The maps then stay, and the ways into the reader are gone.
 
-The index pages of the folders do not open in the reader, since they only list
+The index pages of a map do not open in the reader, since they only list
 what the outline shows. An index page with entries below it is their heading, and
 any other is left out.
 
@@ -67,6 +67,31 @@ page the bundle does not have is plain text.
 A link to a page of the same map opens that concept in the reader. When you
 come back from another page, the same concepts are open.
 
+# The contents as one text
+
+The reader also works without a map. Every folder of a bundle has an index page
+that lists what is in it. The reader follows that list, and the list of
+every index it leads to, down to the last. What comes out is a map made for the
+moment, and no file in the bundle holds it.
+
+On the start page of a bundle, **Read as one text** beside **All chapters** opens
+the whole bundle. On an index page, the button with the same name below the title
+opens that index and everything below it.
+
+The order and the headings are those of the index pages. A few things differ
+from a map.
+
+* A page stands once, at the first place that lists it.
+* The maps of the bundle and its log are left out. A map would only repeat the
+  same pages in another order.
+* A link from an index up to the index of a folder above is left out, since it is
+  only the way back.
+* A page that no index lists is missing. For a folder without an index page, its
+  pages stand in the order of the contents.
+* The text an index page has besides its list is not shown.
+
+The e-book and the PDF work in the same way for the contents.
+
 # A map as an e-book
 
 **Download as e-book** at the top of the reader gives you the whole map as one
@@ -81,8 +106,8 @@ the one of its bundle, and has a table of contents you can tap. A link to a
 concept of the map jumps to its place in the book. Any other link opens the
 viewer in your browser.
 
-A book does not change when the map does. Its first page names the day it was
-made and links to the current map. A map with many pictures makes a large file.
+A book does not follow later changes. Its first page names the day it was
+made and links to the current text. A map with many pictures makes a large file.
 
 The book holds only what you may see in the viewer. It stays readable for
 everyone who gets the file, so think about whom you pass it on to.
@@ -136,4 +161,4 @@ place of a bundle. Its button leads to the first page of the map.
 
 The admin can switch maps off, as [Extensions](../running/extensions.md)
 explains. A bundle then offers only its folders as contents, and a map is
-an ordinary page with a list.
+an ordinary page with a list. The contents still open as one text.
