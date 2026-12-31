@@ -655,7 +655,7 @@ export const en = {
         title: "Extensions",
         note: "The admin switches each one on or off.",
         items:
-          "Maps: reading paths of their own through a bundle|Reader: a whole map or the whole contents of a bundle as one text whose pages open and close in place|E-books: a whole map as an EPUB file to take along, with cover, contents, pictures and safety messages|Skills and plugins: skills from a bundle for Claude Code and Codex, once an admin approved them|Hazards: safety messages as boxes on every page they belong to, and with every text that is shown elsewhere|Embeds: a text written once and shown on several pages|Vocabulary: what a type or a tag means, and one list for all its names across the bundles|Concepts with an id: copies, translations and newer revisions of a page",
+          "Maps: reading paths of their own through a bundle|Reader: a whole map or the whole contents of a bundle as one text whose pages open and close in place|E-books: a whole map as an EPUB file to take along, with cover, contents, pictures and safety messages|PDFs: a whole map laid out in pages to print or save, in a layout you can set|Skills and plugins: skills from a bundle for Claude Code and Codex, once an admin approved them|Hazards: safety messages as boxes on every page they belong to, and with every text that is shown elsewhere|Embeds: a text written once and shown on several pages|Vocabulary: what a type or a tag means, and one list for all its names across the bundles|Concepts with an id: copies, translations and newer revisions of a page",
       },
       agents: {
         title: "AI agents",
