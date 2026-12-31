@@ -60,6 +60,8 @@ export const de: Texts = {
       "Den Titel der Bibliothek setzen und die Bundles in Ordner und Unterordner sortieren, mit Titelbildern.",
     vocabularyArea:
       "Für alle Bundles einmal festlegen, was ein Typ oder ein Tag bedeutet und wie er noch heißt.",
+    printArea:
+      "Wie eine Map als PDF aussieht: Papier, Ränder, Schrift und was auf jeder Seite steht.",
     viewerArea:
       "Was Gäste ohne Anmeldung dürfen, und die Erweiterungen über reines OKF hinaus.",
     releasesArea: "Plugins aus den Skills der Bundles prüfen und freigeben.",
@@ -201,6 +203,8 @@ export const de: Texts = {
       pdf: "Maps als PDF",
       "bundle-layout": "Bundles dürfen ihr Layout mitbringen",
       "page-turn": "Blätter-Effekte",
+      "declared-version": "Gegen die Version des Bundles prüfen",
+      "older-versions": "Prüfung gegen OKF 0.1 und 0.2",
     },
     texts: {
       maps: "Eine Seite vom Typ OKF-Map gibt den Seiten ihres Bundles eine andere Ordnung als die Ordner. Der Viewer bietet sie als Inhaltsverzeichnis an.",
@@ -228,6 +232,10 @@ export const de: Texts = {
         "Ein Bundle kann mit dem Schlüssel x-okf-viewer-layout in seiner obersten index.md das Layout nennen, in dem es erscheinen soll. Es gilt dann vor dem Layout seines Ordners und vor dem, das ein Besucher gewählt hat. Ein Bundle nennt nur eines der Layouts dieses Viewers und bringt selbst keines mit. Eines, das der Viewer nicht hat, wird übergangen. Solange das aus ist, wird jeder solche Schlüssel übergangen.",
       "page-turn":
         "„Zurück“ und „Weiter“ blättern die Seite um wie in einem Buch, und im Reader für Maps faltet sich ein Concept beim Öffnen auf. Solange das aus ist, wechselt beides sofort. Bei Besuchern, deren System weniger Bewegung verlangt, ist das immer so.",
+      "declared-version":
+        "Befunde und Konformität richten sich dann nach der OKF-Version, die ein Bundle angibt, also 0.1, 0.2 oder 0.3. Gibt es keine an oder eine, die der Viewer nicht kennt, gilt 0.3. Solange das aus ist, wird jedes Bundle gegen 0.3 geprüft. Die Seiten sehen in beiden Fällen gleich aus. Nach einer Änderung liest der Viewer die Bundles neu. Anfangs ist das aus.",
+      "older-versions":
+        "Die Seite mit den Befunden eines Bundles nennt zusätzlich, was einem Programm auffiele, das nur OKF 0.1 oder 0.2 kennt. Das hilft, wenn andere deine Bundles mit einem solchen Programm lesen. Die Angaben stehen getrennt von den Befunden und zählen nirgends mit. Anfangs ist das aus.",
     },
   },
   setup: {
@@ -319,7 +327,7 @@ export const de: Texts = {
     onePlugin: "1 Plugin",
     plugins: "{n} Plugins",
     aside: "Zu diesem Bundle",
-    conformant: "Konform mit OKF 0.3",
+    conformant: "Konform mit OKF {version}",
     noFindings: "Keine Befunde",
     pluginsTitle: "Plugins",
     pluginsText: "Skills dieses Bundles als Plugins für Claude Code und Codex.",
@@ -346,6 +354,25 @@ export const de: Texts = {
     paper: "Papier",
     facing: "Linke und rechte Seiten",
     facingHint: "Für beidseitigen Druck: mehr Rand an der Bindung, Seitenzahlen außen",
+    more: "Layout",
+    margins: "Ränder",
+    marginNames: { narrow: "Schmal", normal: "Normal", wide: "Breit", own: "Eigene Werte" },
+    sides: "Eigene Ränder",
+    singleSides: { top: "Oben", bottom: "Unten", inner: "Links", outer: "Rechts" },
+    facingSides: { top: "Oben", bottom: "Unten", inner: "Innen", outer: "Außen" },
+    size: "Schriftgröße",
+    leading: "Zeilenabstand",
+    leadingNames: { tight: "Eng", normal: "Normal", loose: "Weit" },
+    parts: "Anzeigen",
+    partNames: {
+      head: "Titel in der Kopfzeile",
+      number: "Seitenzahl",
+      cover: "Titelseite",
+      contents: "Inhaltsverzeichnis",
+    },
+    breaks: "Jedes Concept auf einer neuen Seite beginnen",
+    reset: "Zurück zur Vorgabe",
+    makeDefault: "Als Vorgabe für alle übernehmen …",
     apply: "Anwenden",
     save: "Drucken oder als PDF sichern",
     working: "Die Seiten werden gesetzt …",
@@ -392,6 +419,20 @@ export const de: Texts = {
     open: "Seite der Definition öffnen",
     unused: "Keine Seite hier verwendet das.",
   },
+  printSettings: {
+    title: "PDF-Layout",
+    text: "Mit diesem Layout beginnt jede Map als PDF. Wer liest, kann es neben den Seiten für sich ändern, und der Browser merkt sich die Wahl.",
+    saved: "Gespeichert. Es gilt ab dem nächsten PDF.",
+    resetDone: "Es gilt wieder das Layout des Viewers.",
+    error: "Das ließ sich nicht speichern. Es wurde nichts geändert.",
+    proposed: "Diese Werte kommen aus der Druckansicht. Sie gelten, sobald du sie speicherst.",
+    off: "Die Ausgabe als PDF ist ausgeschaltet. Einschalten kannst du sie unter",
+    sizeHint: "Leer lassen für die Größe, die zum Papier passt, {n} pt.",
+    sketch: "Zwei Seiten mit diesen Rändern",
+    save: "Speichern",
+    reset: "Zurück zum Layout des Viewers",
+  },
+
   vocabularySettings: {
     setUp: "Einrichten",
     title: "Vokabular",
@@ -790,8 +831,8 @@ export const de: Texts = {
     back: "Zurück zu {bundle}",
     text: "Was dieses Bundle von OKF oder vom OKF Structured Concept Profile nicht einhält und was der Viewer nicht so zeigen kann, wie es gemeint ist. Nichts davon hindert am Lesen. Der Text eines Befunds ist englisch.",
     conformance: "Konformität",
-    conformant: "Konform mit OKF 0.3",
-    notConformant: "Nicht konform mit OKF 0.3, Befunde, die das entscheiden: {n}",
+    conformant: "Konform mit OKF {version}",
+    notConformant: "Nicht konform mit OKF {version}, Befunde, die das entscheiden: {n}",
     counts: "Befunde",
     onPage: "Befunde auf dieser Seite: {n}",
   },

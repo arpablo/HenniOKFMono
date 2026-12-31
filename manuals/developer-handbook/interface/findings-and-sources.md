@@ -3,7 +3,7 @@ type: Reference
 title: Findings, sources and status
 description: "The components that show what the reading core found in a bundle, which sources an application reads and the state of an instance, with the button that reads the bundles anew."
 tags: [components, findings, sources, status, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-25T15:35:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-31T09:20:00Z" }
 ---
 
 # Findings
@@ -22,6 +22,7 @@ server.
 | `FindingFilter` | the filter as links, every severity and every code with its count | `findings`, `value`, `href`, `t` |
 | `FindingCounts` | the counts per severity in one line, such as "Errors 2 · Warnings 3" | `counts`, `t` |
 | `FindingSummary` | the bundles with findings as a table, each leading to its findings | `rows`, `t` |
+| `OlderVersions` | what a reader of OKF 0.1 or 0.2 would find in a bundle, from `olderNotes()` of `@okfmono/okf/older-versions`. These notes are no findings and count nowhere. | `declared`, `checked`, `notes`, `fileHref`, `t` |
 
 `filterFindings()` applies a `FindingFilterValue` to a list.
 `WHOLE_BUNDLE` names the findings that concern no single file.

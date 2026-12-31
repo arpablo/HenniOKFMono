@@ -160,9 +160,10 @@ describe("the bundle of review skills", () => {
       [...text.matchAll(/\| `([a-z-]+)` \| (error|warning|info) \|/g)].map((m) => [m[1], m[2]]);
     const okf = rows(read("okf-checklist.md"));
     const scp = rows(read("scp-checklist.md"));
-    // Those of the application concern its sources, not a bundle.
+    // Those of the application concern its sources, not a bundle, and the
+    // checklists are about OKF 0.3, not about the rules of 0.1 and 0.2 alone.
     const codes = Object.entries(FINDING_CODES)
-      .filter(([, info]) => info.rule !== "application")
+      .filter(([, info]) => info.rule !== "application" && !info.rule.startsWith("OKF 0."))
       .map(([code, info]) => [code, info.severity]);
     const unique = (list: string[][]) => [...new Set(list.map((r) => r.join(" ")))].sort();
     expect(unique(scp)).toEqual(unique(codes.filter(([c]) => c.startsWith("scp-"))));
@@ -438,6 +439,9 @@ const FAULTY_CODES: Record<string, string[]> = {
  * an earlier reading, and the rest belong to the application.
  */
 const NOT_SHOWN = [
+  // Only under OKF 0.1 and 0.2, which no example is checked against.
+  "type-required",
+  "root-index-keys",
   "path-case-clash",
   "scp-revision-decreased",
   "bundle-size",

@@ -257,6 +257,8 @@ export const okfDe: OkfLabels = {
       "not-a-concept": "Kein OKF-Konzept",
       "index-missing": "Bundle ohne Wurzel-Index",
       "index-front-matter": "Index mit Kopf",
+      "type-required": "Datei ohne Typ",
+      "root-index-keys": "Oberster Index mit Schlüsseln einer späteren Version",
       "log-front-matter": "Log mit Kopf",
       "log-date": "Datum im Log nicht lesbar",
       "log-order": "Log nicht neueste zuerst",
@@ -338,6 +340,38 @@ export const okfDe: OkfLabels = {
     all: "Alle",
     bundle: "Bundle",
     severity: { error: "Fehler", warning: "Warnung", info: "Hinweis" },
+  },
+  olderVersions: {
+    title: "Frühere Versionen von OKF",
+    text: "Was einem Programm auffiele, das nur OKF 0.1 oder 0.2 kennt. Diese Angaben dienen der Information. Sie zählen nicht zu den Befunden, und was dort steht, wird hier nicht wiederholt.",
+    version: "OKF {version}",
+    declared: "OKF {version}, von diesem Bundle deklariert",
+    none: "Über die Befunde oben hinaus fällt nichts auf.",
+    breaks: "verletzt eine Regel",
+    differs: "wird anders gelesen",
+    keys: "Schlüssel:",
+    files: "{n} Dateien",
+    codes: {
+      "root-keys": "Oberster Index mit weiteren Schlüsseln",
+      "no-concept": "Datei ohne Typ",
+      "date-only": "Zeitangabe ohne Uhrzeit",
+      "earlier-review": "Prüfung vor der letzten Änderung",
+      "last-change": "Letzte Änderung unter anderem Schlüssel",
+      "later-keys": "Schlüssel einer späteren Version",
+    },
+    texts: {
+      "root-keys":
+        "Diese Version erlaubt im Frontmatter der obersten index.md nur okf_version. Eine strenge Prüfung lehnt die übrigen ab.",
+      "no-concept":
+        "Diese Version verlangt in jeder Markdown-Datei außer index.md und log.md ein Frontmatter mit type.",
+      "date-only": "Diese Version verlangt bei jeder Zeitangabe eine Uhrzeit mit Zeitzone.",
+      "earlier-review":
+        "Diese Version zählt jede Prüfung, auch eine vor der letzten Änderung. Die Seite kann besser bestätigt wirken, als sie ist.",
+      "last-change":
+        "Diese Version liest die letzte Änderung nur aus timestamp. Die Seite hat dort kein Datum.",
+      "later-keys":
+        "Diese Version kennt diese Schlüssel nicht. Die Seite bleibt lesbar, aber was sie aussagen, fehlt.",
+    },
   },
   sources: {
     title: "Quellen",

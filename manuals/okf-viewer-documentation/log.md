@@ -1,6 +1,8 @@
 # Update Log
 
 ## 2026-12-31
+* **Create**: [The layout of PDFs](running/pdf-layout.md) describes how an admin chooses the paper, margins, type and parts every PDF starts with. [Maps](reading/maps.md#a-map-as-a-pdf) explains the settings beside the pages. [The settings at a glance](running/settings-overview.md), [Extensions](running/extensions.md) and [The data directory](reference/data-directory.md) take it in.
+* **Update**: an admin can have each bundle checked against the version of OKF it declares, and can switch on notes about what OKF 0.1 and 0.2 would find. [Findings](writing/findings.md#earlier-versions-of-okf), [Extensions](running/extensions.md) and [Settings](reference/settings.md) say so.
 * **Update**: the reader opens an index page like a map, with every index below it, also as an e-book and as a PDF. [Maps](reading/maps.md#the-contents-as-one-text) and [Extensions](running/extensions.md) say so.
 
 ## 2026-12-30

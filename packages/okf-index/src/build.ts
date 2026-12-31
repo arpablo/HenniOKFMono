@@ -15,6 +15,7 @@ import {
   readBundle,
   readMedia,
 } from "@okfmono/okf/bundle";
+import type { Check } from "@okfmono/okf/check-version";
 import { type ExtensionSet, ALL_EXTENSIONS, extensionList } from "@okfmono/okf/extensions";
 import type { MapEntry } from "@okfmono/okf/maps";
 import { type ScpRef, profileOf, scpReader, urnKey } from "@okfmono/okf-scp/scp";
@@ -110,6 +111,8 @@ const json = (v: unknown) => (v === null || v === undefined ? null : JSON.string
 export type BuildOptions = {
   /** The extensions that are on (`@okfmono/okf/extensions`); all of them by default. */
   extensions?: ExtensionSet;
+  /** Against which version of OKF the bundles are checked; 0.3 by default. */
+  check?: Check;
   /** What stands for everything the index is built from; `storedBuild()` of `origin` compares it. */
   origin?: string | null;
   /**
@@ -144,7 +147,9 @@ export function buildIndex(
   options: BuildOptions = {},
 ): BuildResult {
   const extensions = options.extensions ?? ALL_EXTENSIONS;
-  const stored = options.full ? null : openStored(previous, options.reader, extensions);
+  const stored = options.full
+    ? null
+    : openStored(previous, options.reader, extensions, options.check);
   try {
     return build(locations, target, early, commit, previous, options, extensions, stored);
   } finally {
@@ -165,12 +170,13 @@ function build(
   stored: StoredIndex | null,
 ): BuildResult {
   const findings: Finding[] = [...early];
+  const check = options.check ?? "latest";
   const slugs = assignSlugs(locations, findings);
   const parts = locations.map((loc): Part => {
     const slug = slugs.get(loc.directory)!;
     const same = stored?.unchanged(loc.directory, loc.root);
     if (same) return { loc, slug, bundle: null, stored: same };
-    const options = { extensions, readers: [scpReader] };
+    const options = { extensions, readers: [scpReader], check };
     return { loc, slug, bundle: readBundle(loc.root, loc.directory, options), stored: null };
   });
   // The rules of the profile across bundles, before the counts of each bundle.
@@ -271,6 +277,7 @@ function build(
     db.transaction(() => {
       insertMeta.run("schema", String(SCHEMA_VERSION));
       insertMeta.run("extensions", JSON.stringify(extensionList(extensions)));
+      insertMeta.run("check", check);
       // Which state of the application built it; compared at start.
       if (commit) insertMeta.run("commit", commit);
       if (options.origin) insertMeta.run("origin", options.origin);

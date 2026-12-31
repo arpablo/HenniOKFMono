@@ -64,11 +64,13 @@ topic, and its row at the top of the list below.
 
 | Date | Entry | File |
 | --- | --- | --- |
+| 2026-12-31 | checks against other versions of OKF | [application](status/application.md) |
 | 2026-12-30 | the user management as a list that unfolds | [accounts](status/accounts.md) |
 | 2026-12-30 | the sixth layout, Terracotta | [look](status/look.md) |
 | 2026-12-30 | Rhino is called Hippo | [look](status/look.md) |
 | 2026-12-29 | the vocabulary is easier to find | [profile](status/profile.md) |
 | 2026-12-29 | a shared vocabulary for types and tags | [profile](status/profile.md) |
+| 2026-12-31 | the layout of a PDF can be set | [reading](status/reading.md) |
 | 2026-12-31 | the reader for index pages | [reading](status/reading.md) |
 | 2026-12-30 | a map as a PDF | [reading](status/reading.md) |
 | 2026-12-29 | a map as an e-book | [reading](status/reading.md) |

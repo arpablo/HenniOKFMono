@@ -106,6 +106,8 @@ test("a jump and a page turned by the keyboard stop below the head", async ({ pa
   expect(await gap()).toBeLessThan(60);
 
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  // The head takes the key only once it has noticed that it stays, a frame after the jump.
+  await expect(head(page)).toHaveAttribute("data-stuck", /.*/);
   const from = await page.evaluate(() => window.scrollY);
   const seen = await page.evaluate(
     () =>

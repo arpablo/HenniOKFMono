@@ -18,6 +18,7 @@ What an admin does once the viewer runs, from sources and accounts to updates an
 * [Looking after comments](comments.md) - Answering, archiving and reopening the comments of every account.
 * [Extensions](extensions.md) - Switching on and off what the viewer does beyond plain OKF, such as maps, hazards, embeds and plugins, and features such as ratings and related pages.
 * [One vocabulary for all bundles](vocabulary.md) - Choosing the bundle that says what types and tags mean, bringing other names together, and finding what is left to define.
+* [The layout of PDFs](pdf-layout.md) - Choosing the paper, margins, type and parts every map starts with as a PDF.
 * [Switching on the semantic search](semantic-search.md) - How the search finds pages by meaning, what it costs the server, and how to choose the model.
 * [Choosing a layout](layout.md) - The six layouts the viewer ships, and choosing one for everyone.
 * [A layout of your own](own-layout.md) - Making a layout with your colours, fonts and name in the editor, without code.

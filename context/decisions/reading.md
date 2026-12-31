@@ -163,6 +163,11 @@ On 2026-12-06:
      application. After seeing a sample: a finer header and footer, links
      neither blue nor underlined, and as an option left and right pages with
      margins to match. Determination ML.
+196. **The layout of a PDF is set in the interface** (2026-12-31). The user
+     confirmed that the print is right and with it the second step of
+     decision 193: page size, margins, type, header and footer and structure
+     can be set, with a default of the admin and a choice of the reader.
+     Determination MO.
 197. **The reader also for index pages** (2026-12-31). The user wants the
      view of the reader for an ordinary `index.md` too: it resolves the
      index recursively and shows the result as a virtual map. Determination
@@ -482,6 +487,16 @@ On 2026-12-08, confirmed with decision 47:
   over a thin line, below it the page number. The title page shows the image
   the e-book has on its cover. The feature `pdf` is on by default and needs
   `reader`.
+- **MO. Where the layout of a PDF is set and which choice counts** (decision
+  196, 2026-12-31, unconfirmed). The print view has a panel **Layout**, and
+  the settings have the tile **PDF layout** in the area Viewer, with the right
+  `extensions` and pictures of its own in all layouts but Playground. The
+  address comes first, then the cookie `okf-print` of the browser, then
+  `print.json` of the data directory, then the layout of the viewer. Margins
+  are narrow, normal, wide or own values from 5 to 60 mm, the type from 7 to
+  16 pt. An address with any value ignores the cookie, so that a link shows
+  the same to everybody. The admin can carry a layout from a map into the
+  settings, where it counts once saved.
 - **MP. How an index becomes a map for the reader** (decision 197,
   2026-12-31, unconfirmed). `indexTree()` reads the lists of an `index.md` by
   the rules of a map, at the request, and follows every index they link. Each
