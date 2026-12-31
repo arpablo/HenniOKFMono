@@ -2,8 +2,8 @@
 type: Article
 title: "The $450 Million Painting That Hangs in Two Places at Once"
 description: "Part 4 of 7. Why a table of contents finds every page and still tells no story, and how a map lays a new path through the same pages. You can read it in one go or take it along as an e-book or a PDF."
-tags: [okf, maps, reading, e-books, pdf, navigation, series]
-generated: { by: claude-code/2.1.358, at: "2026-12-31T10:45:00Z" }
+tags: [okf, maps, reading, reading-paths, e-books, pdf, navigation, series]
+generated: { by: claude-code/2.1.358, at: "2026-12-31T11:00:00Z" }
 ---
 
 ![A brushed steel board with rows of small walnut tiles, and a thin steel wire that finds its own way from a walnut knob at the lower left to another at the upper right](images/photo-route.jpg)
@@ -69,13 +69,50 @@ page.
 
 ![The start page of My Virtual Gallery with the cards of the maps History of Painting and Paintings as Investments](images/gallery-maps.png)
 
-**History of Painting** walks through 21 styles in order of time. Each
-style is explained first, and then come the paintings that stand for it.
-Baroque now comes right before Caravaggio, where you need it.
+Both use the same pages. Let us walk a little way along each.
 
-**Paintings as Investments** follows the money. It begins with
-popes and patrons and ends with the question of whether a painting is a good
-investment at all. It needs only 35 pages for that and leaves out the rest.
+# The first tour follows the eye
+
+**History of Painting** goes through 21 styles in order of time. Each style
+is explained first, and then come the paintings that stand for it.
+
+The tour has a simple idea. Every style is an answer to the one before.
+
+The High Renaissance wants calm, balance and nature. Raphael and Leonardo
+show how far that can go. And then? When something is perfect, you can only
+repeat it or bend it.
+
+So Mannerism bends it. Necks and fingers grow too long, colours turn cool
+and sharp, and the space no longer adds up. One click further El Greco buries
+a count in Toledo, and half of the picture seems to flicker. In a list
+sorted by date it is an odd painting from 1586. Here you know what it is
+rebelling against.
+
+Then the Baroque comes and has no patience for riddles. It wants to move
+everybody. The next page is Caravaggio, a dim room and a beam of light. You
+have just read about strong contrasts of light, and now you see one.
+
+That is the whole trick. No page was changed. The explanation simply arrives
+one page before you need it.
+
+# The second tour follows the money
+
+**Paintings as Investments** starts at a time when hardly anybody bought a
+finished picture. A pope or a parish ordered one, and the contract named the
+size, the date and often the amount of gold and blue.
+
+Then the market wakes up. In 1987 a Japanese insurance company pays 24.75
+million pounds for Van Gogh's Sunflowers, more than three times the old
+record. Three years later his Portrait of Dr Gachet brings 82.5 million
+dollars. The bubble bursts, and that record stands for fourteen years.
+
+You can guess what follows. The next chapter is called The Monster Prices.
+After it the tour asks what drives a price, and at last whether a painting
+is a good investment at all. I will not spoil the answer.
+
+This tour needs only 35 pages. It has no use for Vermeer's girl with the
+earring or for the Night Watch. They are wonderful, and they are not part of
+this story. Leaving them out is what makes it one.
 
 # One painting, two stories
 
@@ -96,6 +133,11 @@ quarrel over who painted it. Then a swimming pool by Hockney follows, for
 It is one page. It has one text, one address and one place for comments.
 If someone corrects a date on it, both tours are correct.
 
+Compare that with the usual way. You write a history of painting, and later
+somebody asks for something on the art market. So you copy 29 texts into a
+second document. From that day on you have two versions of the truth, and
+sooner or later they disagree.
+
 While you follow a map, the viewer walks with you. The contents on the left
 show the tour, and **Previous** and **Next** follow it. A link in the text
 keeps you on the tour as long as the page it leads to belongs to it. And
@@ -103,6 +145,29 @@ when you have had enough, the name of the bundle leads you back to the
 floor plan.
 
 ![The page Salvator Mundi read along the map Paintings as Investments, with the contents of the map on the left](images/gallery-map-page.png)
+
+# But I already have a search
+
+Fair point. The viewer also has tags, a graph and a search, and
+[part 2](a-library-of-bundles.md) was full of praise for them. Do you need
+one more way through the same pages?
+
+They answer different questions.
+
+| You ask | You use |
+| --- | --- |
+| Where is the page about the Night Watch? | the table of contents or the search |
+| What else is there on this subject? | the tags |
+| What is connected with this page? | the graph |
+| What should I read first, and what next? | a map |
+
+The first three help someone who already knows what to ask. A beginner does
+not. A beginner needs somebody who knows the place and says "Come, we start
+over here."
+
+A search can find you every page of an espresso manual. It cannot tell you
+that the page on rinsing the machine comes before the page on making a cup.
+That knowledge lies in the order, and the map is where you write it down.
 
 # A tour is a list you can type
 
@@ -130,9 +195,73 @@ ordinary page and can say why the tour is worth your time.
 Making another tour costs you one more file. You copy nothing, and you
 move nothing.
 
+# Your first map, step by step
+
+Let us leave the museum and go into the kitchen. Another example bundle, My
+Cookbook, has twenty recipes, 76 ingredients and 26 tools. One of its maps is
+called "Your first carbonara". It is for somebody who has never made one,
+and it shows nicely how such a path comes about.
+
+**Begin with a person and a goal.** Not "everything about pasta", but
+"somebody who has never made carbonara wants to eat it tonight". If you
+cannot say who walks the path and where it ends, it is not a path yet.
+
+**Walk it in your head.** What happens first? You go shopping. So the map
+begins with guanciale, pecorino, eggs, spaghetti and pepper, and not with the
+recipe. Then you look for your tools. Only then do you turn on the stove.
+
+**Give the stretches names.** A heading over a list is enough, and it needs
+no page of its own. Shortened, it looks like this.
+
+```markdown
+# In the shop
+
+* [Guanciale](../ingredients/guanciale.md) - what to take if you cannot get it
+* [Egg](../ingredients/egg.md) - very fresh, the sauce is not cooked through
+
+# At the stove
+
+* [Spaghetti alla carbonara](../recipes/spaghetti-alla-carbonara.md)
+```
+
+**Say in half a sentence why the page is there.** The page about eggs is the
+same for every dish. The remark behind the link says what matters for this
+one. You can write it differently in every map.
+
+**Leave out more than you like.** The cookbook has 26 tools. The path
+names five. Nobody has ever failed at carbonara for lack of a rolling pin.
+
+**End somewhere nice.** The last stretch is called "When it has worked", and
+it leads to an asparagus risotto that gets creamy in a similar way. A good
+tour ends with a door and not with a wall.
+
+![The recipe for carbonara read along the map Your first carbonara, whose contents lead from the shop to the stove](images/cookbook-map-page.png)
+
+Twelve pages, one evening. The recipe itself knows nothing about the path. It
+goes on standing among the other recipes, for all who only want to look up
+the amount of pecorino.
+
+And if you mistype a link, the viewer does not leave you guessing. The page
+Findings of the bundle names the entry that leads nowhere.
+
+# Nine ways through one kitchen
+
+A map does not have to be a path. The cookbook has nine of them, and most
+simply sort the same twenty recipes by another question.
+
+What can I cook in autumn? What is ready in half an hour? What comes from
+Italy? What do I serve to vegetarians? Each question has its map.
+
+The coq au vin stands in five of them. It is a main course, it is French, it
+suits autumn and winter, and it takes more than an hour. And it is the heart
+of a menu for a long Sunday, with the advice to cook it on Saturday.
+
+In which folder would you have put it? With folders you have to decide. With
+maps you do not.
+
 # What a second path is good for
 
-You probably have no paintings to hang. But you may well have readers who
+You may have neither paintings nor pots. But you probably have readers who
 come with different questions.
 
 - **The new colleague and the old hand.** One needs ten pages in the right
@@ -140,12 +269,21 @@ come with different questions.
 - **One text for several audiences.** The documentation of the OKF Viewer
   does this. Its maps for a quick start, for users and for admins run over
   the same pages, and each topic is described only once.
+- **A manual for the first day.** The manual of an espresso machine is
+  sorted by topic. Its map "Your first espresso" leads from unpacking to the
+  first cup.
 - **The same list, sorted by another question.** The software list from
   [part 3](okf-as-a-contract.md) has a map by task and one by owner.
+- **A course.** Your notes are already there. The map says what belongs to
+  the first week and what can wait until the third.
 - **Permission to leave things out.** A table of contents has to be
   complete. A map may skip a hundred pages, and a beginner will thank you.
 - **A path for an AI agent.** An agent that connects to the viewer can ask
   for the maps of a bundle and gets the order a person has thought about.
+
+There is one more use that is easy to miss. A map shows you what you have
+not written. When you lay out the path from the first page to the last and
+have to jump somewhere, you have found the page that is missing.
 
 # Read the whole tour in one go
 
@@ -157,7 +295,14 @@ single page. At first you see only its outline. A click on a title unfolds
 the page right there, and **Open all** turns the outline into one long text.
 Badges, comments and details stay out of the way.
 
+This changes how it feels to read. Page by page, you decide after every
+picture whether to go on. In one text, Mannerism runs straight into the
+Baroque, and you notice only at the end that it has got late.
+
 ![The map History of Painting in the reader, with Mona Lisa unfolded and the buttons Download as e-book and Save as PDF at the top](images/gallery-reader.png)
+
+The outline is useful too. You see the whole tour at a glance, fold open
+only what you do not know yet and skip the rest.
 
 The reader works for the ordinary table of contents too. But then you read
 the floor plan. With a map, you read a story.
@@ -178,6 +323,15 @@ the type. If you want to bind it, you can have left and right pages. The
 money tour fills 91 pages of A4.
 
 ![The map Paintings as Investments laid out in pages for a PDF, with page numbers in its contents](images/gallery-pdf.png)
+
+So one map gives you four ways to read.
+
+| When | How |
+| --- | --- |
+| You want to look around and follow a link here and there | page by page |
+| You want to read in one go at your desk | as one text in the reader |
+| You are on the way, without a network | as an e-book |
+| You want paper, a margin for notes or something to hand out | as a PDF |
 
 Nobody sat down to make these books. Someone wrote pages for a website and
 put some of them in a good order. The [details on maps](details/maps.md)

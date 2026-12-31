@@ -2,7 +2,7 @@
 
 ## 2026-12-31
 
-* **Create**: [The $450 Million Painting That Hangs in Two Places at Once](two-tours-one-gallery.md), the new part 4, on maps as a second path through a bundle, with the bundle My Virtual Gallery as its example, an infographic, four screenshots and a cover photo.
+* **Create**: [The $450 Million Painting That Hangs in Two Places at Once](two-tours-one-gallery.md), the new part 4, on maps as a second path through a bundle, with the bundles My Virtual Gallery and My Cookbook as its examples, an infographic, five screenshots and a cover photo.
 * **Update**: the series has seven articles. The former parts 4, 5 and 6 are [part 5](roles-and-visibility.md), [part 6](agents-and-search.md) and [part 7](beyond-plain-okf.md), also in their infographics, and [part 3](okf-as-a-contract.md) ends with a look at the new part 4.
 * **Update**: [Maps](details/maps.md) describes the PDF and the reader for the table of contents. [Part 7](beyond-plain-okf.md) leaves the e-book to part 4.
 

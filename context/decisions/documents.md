@@ -400,6 +400,9 @@ On 2026-12-08, confirmed with decision 41:
   up by one, with their files unchanged. The Salvator Mundi stands in both
   maps of the gallery and carries the text. Part 3 teases it, and it takes
   over the look at accounts from part 3. Part 7 keeps the reading path as an
-  extension and leaves the reader and the e-book to part 4. The gallery is not
-  in this repository, so `manual-screenshots.mjs` does not take the four
-  screenshots `gallery-*.png`.
+  extension and leaves the reader and the e-book to part 4. The user found the
+  first version too short (2026-12-31). The article now walks along both tours,
+  compares a map with search, tags and graph, and builds a map step by step
+  with My Cookbook. Both bundles are not in this repository, so
+  `manual-screenshots.mjs` does not take `gallery-*.png` and
+  `cookbook-map-page.png`.
