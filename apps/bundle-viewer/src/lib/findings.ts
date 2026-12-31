@@ -6,7 +6,13 @@ import {
   countBySeverity,
   isFindingCode,
 } from "@okfmono/okf/findings";
-import { bundleFindings } from "@okfmono/okf-index/read";
+import { type OlderNote, olderNotes } from "@okfmono/okf/older-versions";
+import {
+  type BundleRow,
+  bundleFindings,
+  listFindings,
+  listPages,
+} from "@okfmono/okf-index/read";
 import type { FindingFilterValue, FindingSummaryRow } from "@okfmono/okf-react/findings";
 import { findingsAddress } from "./addresses";
 import type { LibraryState as Library } from "./library";
@@ -49,6 +55,25 @@ export function findingRows(library: Library, now = new Date()): FindingSummaryR
     href: findingsAddress(b.slug),
     counts: countBySeverity(bundleFindings(b.slug, now)),
   }));
+}
+
+/**
+ * What a reader of an earlier version of OKF would find in a bundle, from
+ * the index: nothing is stored, so switching the feature `older-versions`
+ * reads no bundle again.
+ */
+export function olderNotesOf(bundle: BundleRow): OlderNote[] {
+  return olderNotes({
+    okfVersion: bundle.okfVersion,
+    checked: bundle.checkedVersion,
+    root: bundle.frontMatter,
+    pages: listPages(bundle.slug).map((p) => ({
+      file: p.file,
+      concept: p.kind === "concept",
+      frontMatter: p.frontMatter,
+    })),
+    findings: listFindings(bundle.slug),
+  });
 }
 
 /** The filter of the page of findings from its query; an unknown value chooses nothing. */

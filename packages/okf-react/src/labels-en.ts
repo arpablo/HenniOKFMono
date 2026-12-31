@@ -259,6 +259,8 @@ export const okfEn = {
       "not-a-concept": "Not an OKF concept",
       "index-missing": "Bundle without root index",
       "index-front-matter": "Index with front matter",
+      "type-required": "File without a type",
+      "root-index-keys": "Root index with keys of a later version",
       "log-front-matter": "Log with front matter",
       "log-date": "Log date not readable",
       "log-order": "Log not newest first",
@@ -340,6 +342,38 @@ export const okfEn = {
     filter: "Filter the findings",
     all: "All",
     bundle: "Bundle",
+  },
+  olderVersions: {
+    title: "Earlier versions of OKF",
+    text: "What a reader that knows only OKF 0.1 or 0.2 would find in this bundle. These notes are for information. They do not count among the findings, and what stands there is not repeated here.",
+    version: "OKF {version}",
+    declared: "OKF {version}, which this bundle declares",
+    none: "Nothing stands out beyond the findings above.",
+    breaks: "breaks a rule",
+    differs: "read differently",
+    keys: "Keys:",
+    files: "{n} files",
+    codes: {
+      "root-keys": "Root index with more keys",
+      "no-concept": "File without a type",
+      "date-only": "Timestamp without a time",
+      "earlier-review": "Review before the last change",
+      "last-change": "Last change under another key",
+      "later-keys": "Keys of a later version",
+    },
+    texts: {
+      "root-keys":
+        "This version allows only okf_version in the front matter of the root index.md. A strict check rejects the others.",
+      "no-concept":
+        "This version requires front matter with a type in every Markdown file except index.md and log.md.",
+      "date-only": "This version requires a time with an offset in every timestamp.",
+      "earlier-review":
+        "This version counts every review, also one before the last change. The page can look better confirmed than it is.",
+      "last-change":
+        "This version reads the last change only from timestamp. The page has no date there.",
+      "later-keys":
+        "This version does not know these keys. The page stays readable, but what they say is missing.",
+    },
   },
   sources: {
     title: "Sources",

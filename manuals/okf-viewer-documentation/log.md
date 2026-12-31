@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-31
+* **Update**: an admin can have each bundle checked against the version of OKF it declares, and can switch on notes about what OKF 0.1 and 0.2 would find. [Findings](writing/findings.md#earlier-versions-of-okf), [Extensions](running/extensions.md) and [Settings](reference/settings.md) say so.
+
 ## 2026-12-30
 * **Update**: the reader lays a map out in pages, to print or to save as a PDF, which an admin can switch off. [Maps](reading/maps.md#a-map-as-a-pdf), [Extensions](running/extensions.md) and [Settings](reference/settings.md) say so.
 * **Update**: the user management is a short list, two lines per account, whose details open on a click, and the form for a new account opens with a button. **Show password** shows what is typed, also for the own password, and **Delete** asks first. [Accounts](running/accounts.md), [Your account](taking-part/account.md) and [Access for agents](running/agent-access.md) say so.

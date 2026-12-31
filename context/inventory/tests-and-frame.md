@@ -50,6 +50,8 @@
 | `apps/bundle-viewer/test/contract.test.ts` | the list of routes against the route files, the three descriptions |
 | `packages/okf-react/test/tags.test.tsx` | the tag cloud and the pages of a tag |
 | `packages/okf-react/test/reading.test.tsx` | the components |
+| `packages/okf/test/check-version.test.ts` | the findings under the declared version |
+| `packages/okf/test/older-versions.test.ts` | the notes about OKF 0.1 and 0.2 |
 | `packages/okf/test/findings.test.ts` | codes, severities, conformance |
 | `packages/okf/test/okf-bundle.test.ts` | reading a bundle, the outline |
 | `packages/okf-scp/test/scp.test.ts` | the Structured Concept Profile |

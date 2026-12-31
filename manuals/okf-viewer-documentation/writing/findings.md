@@ -3,12 +3,12 @@ type: Guide
 title: Findings
 description: What the viewer notes when a bundle breaks a rule of OKF, where to read it, and how to check a bundle without the viewer.
 tags: [findings, conformance, check-bundle]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T09:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-31T09:20:00Z" }
 ---
 
 # What a finding is
 
-A **finding** notes what in a bundle does not follow OKF 0.3. It has a
+A **finding** notes what in a bundle does not follow OKF. It has a
 code, a severity (error, warning or info), the file and often the line. The
 viewer never refuses a bundle and never hides a page because of a finding.
 Use the findings as the to-do list for your bundle.
@@ -16,7 +16,7 @@ Use the findings as the to-do list for your bundle.
 # Where to read them
 
 - The page **Findings** of each bundle, from its start page. It says whether
-  the bundle conforms with OKF 0.3 and lists the findings by file. The chips
+  the bundle conforms with OKF, names the version, and lists the findings by file. The chips
   above the list keep one severity or one code.
 - **About this viewer** at the foot of every page. It gives an overview of
   the library with the conformance of every bundle, the sources, the folders
@@ -30,6 +30,53 @@ Use the findings as the to-do list for your bundle.
 Guests can read them too. A bundle without a finding of the kind that
 decides conformance counts as conformant. The file `context/findings.md` in
 the source code of the viewer lists every code.
+
+# The version a bundle is checked against
+
+The viewer checks every bundle against OKF 0.3, also one that declares an
+earlier version. An admin can switch on **Check against the version of the
+bundle** in [Viewer Configuration](../running/extensions.md). Findings and
+conformance then follow the version the bundle declares.
+
+| The bundle declares | With the switch off | With the switch on |
+| --- | --- | --- |
+| 0.3 | OKF 0.3 | OKF 0.3 |
+| 0.1 or 0.2 | OKF 0.3 | the declared version |
+| no version, or one the viewer does not know | OKF 0.3 | OKF 0.3 |
+
+Under 0.1 and 0.2 two rules are added. Every Markdown file except `index.md`
+and `log.md` needs a `type`, and the root `index.md` may have no key beside
+`okf_version`. Three rules that came with 0.3 are left out. They concern the
+prefix `x-` of extension keys, the leading `/` of a path from the bundle
+root, and front matter in a `log.md`.
+
+The pages of the bundle look the same either way. The command below always
+checks against OKF 0.3.
+
+# Earlier versions of OKF
+
+Others may read your bundle with a program that knows only
+OKF 0.1 or 0.2. An admin can switch on **Check against OKF 0.1 and 0.2** in
+[Viewer Configuration](../running/extensions.md). The page **Findings** then
+has a section **Earlier versions of OKF** below the list.
+
+| Note | OKF 0.2 | OKF 0.1 |
+| --- | --- | --- |
+| the root `index.md` has keys beside `okf_version`, such as `title` | breaks a rule | breaks a rule |
+| a Markdown file has no front matter or no `type` | breaks a rule | breaks a rule |
+| a timestamp has no time | breaks a rule | no note |
+| a review is older than the last change | counts anyway | no note |
+| the last change stands in `generated.at` only | no note | the page has no date |
+| a page has keys of a later version | not known, such as `superseded_by` | not known, such as `sources` or `status` |
+
+The notes are for information. They count among no findings and change
+nothing about the conformance. A key that OKF 0.3 allows can
+stay, even when the section names it.
+
+A bundle that declares 0.1 is held against 0.1 only. A version the findings
+are about already is left out. When a bundle declares
+0.2 and the section names keys of OKF 0.3 under that version, raise
+`okf_version` to `"0.3"`.
 
 # After a change
 

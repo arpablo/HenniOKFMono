@@ -35,7 +35,7 @@ the slug of its bundle and its route.
 \`list_findings\` names what a bundle does not follow of OKF or of the OKF
 Structured Concept Profile: per finding the code, the severity, the rule,
 the file with its route, the line and a text. \`conformant\` says whether
-the bundle conforms with OKF. A finding is fixed at the source of the
+the bundle conforms with OKF, and \`checkedAgainst\` with which version. A finding is fixed at the source of the
 bundle, never on this server.
 
 ## Read

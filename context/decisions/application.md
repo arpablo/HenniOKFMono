@@ -85,6 +85,11 @@ The rules for entries and the list of all of them are in
 180. **The welcome page introduces the new features** (2026-12-29). The
     user: the page is out of date and should introduce the new features
     too. Determination LX.
+194. **A check against OKF 0.1 and 0.2** (2026-12-31). The user wants the
+   viewer to hold bundles, those of 0.3 as well, against 0.1 and 0.2 when
+   the admin switches that on, and to name what comes up as information.
+195. **Checked against the version of the bundle or always against 0.3**
+   (2026-12-31). The user wants the admin to choose which.
 
 ## Determined by Claude, confirmed
 
@@ -330,3 +335,25 @@ On 2026-12-08, confirmed with decision 47:
   layouts as well. The search by meaning moved from the agents to "Finding",
   since readers have it too. The pictures were made with Magnific in the
   style of each layout. Playground shows those of OKF, as before.
+- **MM. How a bundle is held against OKF 0.1 and 0.2** (2026-12-31,
+  unconfirmed). Decision 194. One switch, `older-versions`, for both
+  versions, off at first, since most libraries need no such check; the file
+  `extensions.json` names what is off at first in a list `on`.
+  The notes are no findings: they stand in a section of their own on the page
+  of the findings of a bundle and count neither there nor on `/status`, and
+  MCP and `check-bundle` do not name them. They are computed from the index
+  when the page is shown. The rules come from the texts of 0.1 and 0.2, read
+  strictly, one note per rule with all its files. A bundle is not held
+  against a version later than the one it declares. Left out is that the
+  examples of 0.2 wrote bare paths from the bundle root, since its text
+  allows relative paths as well.
+- **MN. What the check against the declared version changes** (2026-12-31,
+  unconfirmed). Decision 195. The switch `declared-version` is off at first,
+  so everything stays as it was. A bundle without a version or with an
+  unknown one is checked against 0.3 either way. The pages are read the same
+  in both cases; only the findings differ, and the index holds them, so a
+  switch builds it anew. 0.1 and 0.2 get two codes of their own and lose the
+  three whose rules came with 0.3 and change nothing a page shows. Findings
+  that say what the viewer ignores, such as an outdated review, stay. The
+  labels and MCP (`checkedAgainst`) name the version. `check-bundle` stays
+  with 0.3.

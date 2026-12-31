@@ -14,6 +14,7 @@ import {
   FindingSummary,
   FindingsByBundle,
   FindingsByFile,
+  OlderVersions,
   filterFindings,
 } from "@okfmono/okf-react/findings";
 import { okfDe as de } from "@okfmono/okf-react/labels-de";
@@ -124,6 +125,44 @@ describe("the findings of one bundle", () => {
       out.indexOf('data-code="stale"'),
     );
     expect(html(<FindingsByFile findings={[]} t={de} />)).toContain("Keine Befunde.");
+  });
+
+  it("have notes about earlier versions of OKF beside them", () => {
+    const out = html(
+      <OlderVersions
+        declared="0.2"
+        notes={[
+          {
+            version: "0.2",
+            code: "root-keys",
+            breaks: true,
+            rule: "§8",
+            keys: ["title"],
+            files: ["index.md"],
+          },
+          {
+            version: "0.2",
+            code: "later-keys",
+            breaks: false,
+            rule: "§4.1",
+            keys: ["superseded_by"],
+            files: ["a.md", "b.md"],
+          },
+        ]}
+        fileHref={(file) => (file === "a.md" ? "/read/a" : null)}
+        t={en}
+      />,
+    );
+    expect(out).toContain("OKF 0.2, which this bundle declares");
+    expect(out).toContain("breaks a rule · §8");
+    expect(out).toContain("<code>title</code>");
+    expect(out).toContain("2 files");
+    expect(out).toContain('<a href="/read/a">a.md</a>');
+    // 0.1 has no note and says so.
+    expect(out).toContain("Nothing stands out");
+    expect(
+      html(<OlderVersions declared="0.1" notes={[]} fileHref={() => null} t={de} />),
+    ).not.toContain("OKF 0.2,");
   });
 
   it("are counted per severity in a line", () => {

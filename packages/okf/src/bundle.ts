@@ -15,6 +15,7 @@ import {
   readVersion,
 } from "./metadata.ts";
 import { type OutlineNode, buildOutline } from "./outline.ts";
+import { type Check, checkedVersion, findingsUnder } from "./check-version.ts";
 import { type ExtensionId, type ExtensionSet, ALL_EXTENSIONS } from "./extensions.ts";
 import { type BundleEmbed, readEmbeds } from "./embeds.ts";
 import { type BundleHazard, readHazards } from "./hazards.ts";
@@ -339,6 +340,8 @@ export type ReadOptions = {
    * its extension is on, after the pages are read, and changes nothing.
    */
   readers?: readonly BundleReader[];
+  /** Against which version it is checked; OKF 0.3 by default. */
+  check?: Check;
 };
 
 /** What a reader of an extension gets of a page. */
@@ -836,7 +839,11 @@ export function readBundle(
     maps: maps.maps,
     hazards: hazards.hazards,
     embeds: embeds.embeds,
-    findings,
+    findings: findingsUnder(
+      checkedVersion(version.okfVersion, options.check ?? "latest"),
+      findings,
+      rootData,
+    ),
   };
 }
 

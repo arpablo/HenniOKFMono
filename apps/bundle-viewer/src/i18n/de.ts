@@ -201,6 +201,8 @@ export const de: Texts = {
       pdf: "Maps als PDF",
       "bundle-layout": "Bundles dürfen ihr Layout mitbringen",
       "page-turn": "Blätter-Effekte",
+      "declared-version": "Gegen die Version des Bundles prüfen",
+      "older-versions": "Prüfung gegen OKF 0.1 und 0.2",
     },
     texts: {
       maps: "Eine Seite vom Typ OKF-Map gibt den Seiten ihres Bundles eine andere Ordnung als die Ordner. Der Viewer bietet sie als Inhaltsverzeichnis an.",
@@ -228,6 +230,10 @@ export const de: Texts = {
         "Ein Bundle kann mit dem Schlüssel x-okf-viewer-layout in seiner obersten index.md das Layout nennen, in dem es erscheinen soll. Es gilt dann vor dem Layout seines Ordners und vor dem, das ein Besucher gewählt hat. Ein Bundle nennt nur eines der Layouts dieses Viewers und bringt selbst keines mit. Eines, das der Viewer nicht hat, wird übergangen. Solange das aus ist, wird jeder solche Schlüssel übergangen.",
       "page-turn":
         "„Zurück“ und „Weiter“ blättern die Seite um wie in einem Buch, und im Reader für Maps faltet sich ein Concept beim Öffnen auf. Solange das aus ist, wechselt beides sofort. Bei Besuchern, deren System weniger Bewegung verlangt, ist das immer so.",
+      "declared-version":
+        "Befunde und Konformität richten sich dann nach der OKF-Version, die ein Bundle angibt, also 0.1, 0.2 oder 0.3. Gibt es keine an oder eine, die der Viewer nicht kennt, gilt 0.3. Solange das aus ist, wird jedes Bundle gegen 0.3 geprüft. Die Seiten sehen in beiden Fällen gleich aus. Nach einer Änderung liest der Viewer die Bundles neu. Anfangs ist das aus.",
+      "older-versions":
+        "Die Seite mit den Befunden eines Bundles nennt zusätzlich, was einem Programm auffiele, das nur OKF 0.1 oder 0.2 kennt. Das hilft, wenn andere deine Bundles mit einem solchen Programm lesen. Die Angaben stehen getrennt von den Befunden und zählen nirgends mit. Anfangs ist das aus.",
     },
   },
   setup: {
@@ -319,7 +325,7 @@ export const de: Texts = {
     onePlugin: "1 Plugin",
     plugins: "{n} Plugins",
     aside: "Zu diesem Bundle",
-    conformant: "Konform mit OKF 0.3",
+    conformant: "Konform mit OKF {version}",
     noFindings: "Keine Befunde",
     pluginsTitle: "Plugins",
     pluginsText: "Skills dieses Bundles als Plugins für Claude Code und Codex.",
@@ -789,8 +795,8 @@ export const de: Texts = {
     back: "Zurück zu {bundle}",
     text: "Was dieses Bundle von OKF oder vom OKF Structured Concept Profile nicht einhält und was der Viewer nicht so zeigen kann, wie es gemeint ist. Nichts davon hindert am Lesen. Der Text eines Befunds ist englisch.",
     conformance: "Konformität",
-    conformant: "Konform mit OKF 0.3",
-    notConformant: "Nicht konform mit OKF 0.3, Befunde, die das entscheiden: {n}",
+    conformant: "Konform mit OKF {version}",
+    notConformant: "Nicht konform mit OKF {version}, Befunde, die das entscheiden: {n}",
     counts: "Befunde",
     onPage: "Befunde auf dieser Seite: {n}",
   },

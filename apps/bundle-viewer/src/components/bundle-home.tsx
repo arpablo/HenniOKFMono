@@ -456,7 +456,7 @@ export async function BundleHome({
               {conforms && (
                 <span className="inline-flex items-center gap-1.5 font-medium text-okf-human">
                   <ConfirmedIcon />
-                  {H.conformant}
+                  {format(H.conformant, { version: bundle.checkedVersion })}
                 </span>
               )}
               {findings.length > 0 && (

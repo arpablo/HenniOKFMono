@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-31
+* **Update**: [Findings, sources and status](interface/findings-and-sources.md) names `OlderVersions`, the notes about earlier versions of OKF.
+
 ## 2026-12-30
 * **Update**: [The components of the viewer](interface/viewer-components.md) says how a map is laid out in pages for a PDF.
 * **Update**: [Accounts and settings](interface/accounts-and-settings.md) says how `UserManager` lists the accounts.
