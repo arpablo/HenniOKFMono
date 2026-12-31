@@ -14,7 +14,7 @@
 | `ratings.tsx` | the stars of a page and the favorites (client) | `starWord`, `averageText`, `summaryText`, `Star`, `StarRow`, `RateAction`, `RatingLine`, `FavoriteView`, `FavoriteList` |
 | `contract-card.tsx` | the card of an Attested Computation | `ContractCard` |
 | `fill.tsx` | placeholders filled with React nodes | `fill` |
-| `findings.tsx` | findings by severity and by bundle; of one bundle by file, with filter, counts and the table of bundles | `FindingItem`, `FindingGroups`, `FindingsByBundle`, `FindingsByFile`, `OlderVersions`, `FindingFilter`, `FindingFilterValue`, `filterFindings`, `FindingCounts`, `FindingSummary`, `FindingSummaryRow`, `findingSectionId`, `WHOLE_BUNDLE` |
+| `findings.tsx` | findings by severity and by bundle; of one bundle by file, with filter, counts and the table of bundles | `FindingItem`, `FindingGroups`, `FindingsByBundle`, `FindingsByFile`, `CoverageBars`, `OlderVersions`, `FindingFilter`, `FindingFilterValue`, `filterFindings`, `FindingCounts`, `FindingSummary`, `FindingSummaryRow`, `findingSectionId`, `WHOLE_BUNDLE` |
 | `front-matter.tsx` | the raw front matter | `AllFrontMatter` |
 | `graph-canvas.tsx` | the drawing with Sigma.js (client) | `GraphCanvasProps`, `LABELS_ALL`, `nodeSize`, `iterations`, `GraphCanvas` |
 | `graph-parts.tsx` | legend and list of a graph | `GraphLegend`, `GraphList` |

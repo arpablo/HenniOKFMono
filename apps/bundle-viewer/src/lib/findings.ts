@@ -6,10 +6,12 @@ import {
   countBySeverity,
   isFindingCode,
 } from "@okfmono/okf/findings";
+import { type Coverage, coverageOf } from "@okfmono/okf/coverage";
 import { type OlderNote, olderNotes } from "@okfmono/okf/older-versions";
 import {
   type BundleRow,
   bundleFindings,
+  conceptFields,
   listFindings,
   listPages,
 } from "@okfmono/okf-index/read";
@@ -74,6 +76,23 @@ export function olderNotesOf(bundle: BundleRow): OlderNote[] {
     })),
     findings: listFindings(bundle.slug),
   });
+}
+
+/**
+ * How complete the optional statements of a bundle are, now, from the index:
+ * nothing is stored, since a review date can pass between two readings.
+ */
+export function coverageOfBundle(slug: string, now = new Date()): Coverage {
+  return coverageOf(
+    listPages(slug, "concept").map((p) => ({
+      ...conceptFields(p),
+      file: p.file,
+      frontMatter: p.frontMatter,
+      lastChanged: p.lastChanged,
+      sources: p.sources,
+    })),
+    now,
+  );
 }
 
 /** The filter of the page of findings from its query; an unknown value chooses nothing. */

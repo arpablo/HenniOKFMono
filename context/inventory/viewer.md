@@ -19,7 +19,7 @@
 | `src/lib/one-bundle.ts` | the library of `OKF_BUNDLE`: `oneBundleLibrary` |
 | `src/lib/check-bundle.ts` | the findings of the bundles at a path without a viewer, through `@okfmono/okf-producer/check`: `checkBundles`, `checkReport` |
 | `src/lib/load.ts` | the state for a page: `Loaded`, `loadLibrary`, `bundleOf`, `onlyBundle` |
-| `src/lib/findings.ts` | the findings as the application shows them: `pathHider`, `findingsOfBundle`, `findingRows`, `olderNotesOf`, `findingFilter` |
+| `src/lib/findings.ts` | the findings as the application shows them: `pathHider`, `findingsOfBundle`, `findingRows`, `olderNotesOf`, `coverageOfBundle`, `findingFilter` |
 | `src/lib/addresses.ts` | `bundleAddress`, `pageAddress`, `findingsAddress`, `conceptAddress`, `mapParam`, `PageGraph`, `pageGraphParam`, `pageGraphAddress`, `graphAddress`, `tagsAddress`, `tagAddress`, `typesAddress`, `typeAddress`, `mediaAddress`, `localGraphAddress`, `folderAddress`, `folderImageAddress`, `FOLDER_PHOTO`, `LIBRARY_PHOTO`, `SOURCES_PATH`, `FOLDERS_PATH`, `folderSettingsAddress` |
 | `src/lib/images.ts` | `imageType` by the first bytes |
 | `src/lib/shell.ts` | the texts of the shell without a custom variant: `shellDefaults` |

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { conformance, countBySeverity } from "@okfmono/okf/findings";
 import { pageByFile } from "@okfmono/okf-index/read";
 import {
+  CoverageBars,
   FindingCounts,
   FindingFilter,
   FindingsByFile,
@@ -15,7 +16,12 @@ import { NotConfiguredNotice } from "../../../../components/notices";
 import { getTexts } from "../../../../i18n/server";
 import { bundleAddress, findingsAddress, pageAddress } from "../../../../lib/addresses";
 import { featureActive } from "../../../../lib/extensions";
-import { findingFilter, findingsOfBundle, olderNotesOf } from "../../../../lib/findings";
+import {
+  findingFilter,
+  coverageOfBundle,
+  findingsOfBundle,
+  olderNotesOf,
+} from "../../../../lib/findings";
 import { bundleOf, loadLibrary } from "../../../../lib/load";
 
 export const dynamic = "force-dynamic";
@@ -83,7 +89,11 @@ export default async function BundleFindingsPage({ params, searchParams }: Props
           </dd>
         </div>
       </dl>
-      <div className="mt-6">
+      <div className="mt-8">
+        <CoverageBars coverage={coverageOfBundle(bundle.slug)} fileHref={fileHref} t={t} />
+      </div>
+      <h2 className="mt-10 font-okf-display text-xl font-medium text-okf-ink">{F.counts}</h2>
+      <div className="mt-4">
         <FindingFilter
           findings={all}
           value={filter}

@@ -1655,6 +1655,92 @@
   .okf-findings__none {
     color: var(--color-okf-muted);
   }
+  .okf-coverage__title {
+    font-family: var(--font-okf-display);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--color-okf-ink);
+  }
+  .okf-coverage__intro {
+    margin-top: 0.5rem;
+    color: var(--color-okf-muted);
+  }
+  .okf-coverage__part {
+    margin-top: 1.25rem;
+    font-size: 0.875rem;
+  }
+  .okf-coverage__summary {
+    display: block;
+    cursor: pointer;
+  }
+  .okf-coverage__summary::-webkit-details-marker {
+    display: none;
+  }
+  .okf-coverage__line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+  }
+  .okf-coverage__name {
+    font-weight: 500;
+    color: var(--color-okf-ink);
+  }
+  .okf-coverage__value {
+    color: var(--color-okf-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .okf-coverage__value strong {
+    font-weight: 500;
+    color: var(--color-okf-ink);
+  }
+  .okf-coverage__track {
+    display: block;
+    height: 0.5rem;
+    margin: 0.375rem 0;
+    overflow: hidden;
+    border-radius: 0.25rem;
+    background: var(--color-okf-line);
+  }
+  .okf-coverage__fill {
+    display: block;
+    height: 100%;
+    border-radius: 0 0.25rem 0.25rem 0;
+    /* Not the accent: where that is red, a full bar would look like an alarm. */
+    background: var(--color-okf-ink);
+    /* Windows drops backgrounds in its high contrast modes. */
+    forced-color-adjust: none;
+  }
+  .okf-coverage__text {
+    color: var(--color-okf-muted);
+  }
+  .okf-coverage__more {
+    margin-left: 0.5rem;
+    color: var(--color-okf-accent);
+  }
+  .okf-coverage__summary:hover .okf-coverage__more {
+    text-decoration: underline;
+  }
+  .okf-coverage__gap {
+    margin-top: 0.75rem;
+    border-left: 2px solid var(--color-okf-line);
+    padding-left: 0.75rem;
+  }
+  .okf-coverage__gap .okf-coverage__value {
+    margin-left: 0.5rem;
+  }
+  .okf-coverage__files {
+    margin-top: 0.25rem;
+    columns: 18rem;
+    column-gap: 1.5rem;
+    overflow-wrap: anywhere;
+  }
+  .okf-coverage__files a {
+    color: var(--color-okf-accent);
+  }
+  .okf-coverage__files a:hover {
+    text-decoration: underline;
+  }
   .okf-older-versions {
     margin-top: 3rem;
     border-top: 1px solid var(--color-okf-line);
