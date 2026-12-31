@@ -7,6 +7,7 @@
 | `packages/okf-index/test/graph.test.ts` | the graph of a bundle and of a page |
 | `packages/okf-index/test/recent.test.ts` | the pages by their last change |
 | `packages/okf-index/test/profile.test.ts` | the Structured Concept Profile in the index |
+| `packages/okf-index/test/index-map.test.ts` | the map an index makes: order, groups, each page once, folders without an index |
 | `packages/okf-index/test/view.test.ts` | the view of a bundle: one read of the outline, position, neighbours and breadcrumb, also with a map |
 | `packages/okf-index/test/page-findings.test.ts` | the number of findings of one page against the list of its bundle |
 | `packages/okf-index/test/tags.test.ts` | the tag cloud and the pages of a tag |
@@ -51,6 +52,7 @@
 | `packages/okf-react/test/tags.test.tsx` | the tag cloud and the pages of a tag |
 | `packages/okf-react/test/reading.test.tsx` | the components |
 | `packages/okf/test/check-version.test.ts` | the findings under the declared version |
+| `packages/okf/test/coverage.test.ts` | the coverage of a bundle and its gaps |
 | `packages/okf/test/older-versions.test.ts` | the notes about OKF 0.1 and 0.2 |
 | `packages/okf/test/findings.test.ts` | codes, severities, conformance |
 | `packages/okf/test/okf-bundle.test.ts` | reading a bundle, the outline |

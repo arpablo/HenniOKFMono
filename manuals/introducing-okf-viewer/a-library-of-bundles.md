@@ -1,9 +1,9 @@
 ---
 type: Article
 title: "One Bundle Was Never Going to Be Enough"
-description: "Part 2 of 6. How the OKF Viewer grew from one bundle into a library, with sources on disk and in Git, folders, a search that knows where you are, and a graph."
+description: "Part 2 of 7. How the OKF Viewer grew from one bundle into a library, with sources on disk and in Git, folders, a search that knows where you are, and a graph."
 tags: [okf, library, sources, git, folders, search, graph, series]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T10:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-31T10:45:00Z" }
 ---
 
 ![A brushed steel shelf with a long row of steel binders with walnut handles, and two binders standing apart as a group of their own](images/photo-library.jpg)
@@ -19,7 +19,7 @@ start, another address, another browser tab.
 This article tells how the OKF Viewer became a library. And how a small
 question about a tag cloud ended up shaping the whole application.
 
-*This is part 2 of a series of six articles on the OKF Viewer. You can
+*This is part 2 of a series of seven articles on the OKF Viewer. You can
 read it on its own. If you want the backstory, [part 1](from-obsidian-to-a-viewer.md)
 tells why I built a viewer for the Open Knowledge Format at all, and how
 it shows whether a page can be trusted.*

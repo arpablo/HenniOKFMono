@@ -19,7 +19,7 @@
 | `src/lib/one-bundle.ts` | the library of `OKF_BUNDLE`: `oneBundleLibrary` |
 | `src/lib/check-bundle.ts` | the findings of the bundles at a path without a viewer, through `@okfmono/okf-producer/check`: `checkBundles`, `checkReport` |
 | `src/lib/load.ts` | the state for a page: `Loaded`, `loadLibrary`, `bundleOf`, `onlyBundle` |
-| `src/lib/findings.ts` | the findings as the application shows them: `pathHider`, `findingsOfBundle`, `findingRows`, `olderNotesOf`, `findingFilter` |
+| `src/lib/findings.ts` | the findings as the application shows them: `pathHider`, `findingsOfBundle`, `findingRows`, `olderNotesOf`, `coverageOfBundle`, `findingFilter` |
 | `src/lib/addresses.ts` | `bundleAddress`, `pageAddress`, `findingsAddress`, `conceptAddress`, `mapParam`, `PageGraph`, `pageGraphParam`, `pageGraphAddress`, `graphAddress`, `tagsAddress`, `tagAddress`, `typesAddress`, `typeAddress`, `mediaAddress`, `localGraphAddress`, `folderAddress`, `folderImageAddress`, `FOLDER_PHOTO`, `LIBRARY_PHOTO`, `SOURCES_PATH`, `FOLDERS_PATH`, `folderSettingsAddress` |
 | `src/lib/images.ts` | `imageType` by the first bytes |
 | `src/lib/shell.ts` | the texts of the shell without a custom variant: `shellDefaults` |
@@ -66,9 +66,9 @@
 | `src/components/feature-toggle.tsx` | `FeatureToggle`, the button of the admin on the start page of a bundle that features it, or one of its maps, on the home page (client) |
 | `src/components/switch-section.tsx` | a section of settings that folds, and a row with its explanation behind "?", with a toggle or a number: `SwitchSection`, `SwitchRow`, `NumberRow` |
 | `src/components/reading-page.tsx` | `ReadingPage` in `ReadingLayout`, with the bar of the bundle (its title leading to its start page, the choice of maps) and its folders above the contents, the type and the tags of a page under its title, one row with every action of the page, and a place for the comments |
-| `src/app/bundles/[slug]/reader/[...route]/{page,actions}.tsx` | the reader of a map and the action that fetches the texts of its concepts: `readConcepts` |
-| `src/app/bundles/[slug]/ebook/[...route]/route.ts` | a map as an e-book to download |
-| `src/app/bundles/[slug]/print/[...route]/route.ts` | a map laid out in pages, to print or to save as a PDF |
+| `src/app/bundles/[slug]/reader/[[...route]]/{page,actions}.tsx` | the reader of a map or an index and the action that fetches the texts of its concepts: `readConcepts` |
+| `src/app/bundles/[slug]/ebook/[[...route]]/route.ts` | a map or an index as an e-book to download |
+| `src/app/bundles/[slug]/print/[[...route]]/route.ts` | a map or an index laid out in pages, to print or to save as a PDF |
 | `src/lib/print-document.ts` | the print view as an HTML document of its own: `printDocument`, `PRINT_CSP`, `PAGED` |
 | `src/lib/print-layout.ts` | paper, margins, type and parts of the pages, read from and written to an address, and their style sheet: `PrintLayout`, `DEFAULT_PRINT_LAYOUT`, `LIMITS`, `readPrintLayout`, `writePrintLayout`, `sheet`, `paperSize`, `printStyles`, `PRINT_FONTS` |
 | `src/lib/print-default.ts` | the layout every PDF starts with, in `print.json`: `readPrintDefault`, `setPrintDefault` |
@@ -81,7 +81,7 @@
 | `src/lib/media-file.ts` | a file of a bundle the visitor may see, for the media route and the books: `mediaFile` |
 | `src/components/map-reader.tsx` | `MapReader`, the outline of a map with concepts to open and close (client) |
 | `src/components/map-concept.tsx`, `src/components/concept-text.tsx` | `MapConcept`, one concept read as the visitor may see it, and `ConceptText`, its text below the heading of its entry |
-| `src/lib/open-map.ts` | a map with its bundle, entries and anchors, once per request: `openMap` |
+| `src/lib/open-map.ts` | a map, or an index as one, with its bundle, entries and anchors, once per request: `openMap` |
 | `src/lib/map-reader.ts`, `src/lib/reader-entries.ts` | the outline of a map with levels and IDs (`readerEntries`), and its type and list for server and browser (`ReaderEntry`, `INSIDE`, `flatEntries`) |
 | `src/components/embeds.tsx` | `embedder`, which sets the embeds of a page in for the renderer |
 | `src/lib/reading.ts` | what the reading view of a page needs, once per request: the views of its bundles, the sources of its pages, the moment, the concepts it takes in (`Reading`, `prepareReading`, `turnTo`, `embeddedText`) |

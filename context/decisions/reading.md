@@ -168,6 +168,10 @@ On 2026-12-06:
      decision 193: page size, margins, type, header and footer and structure
      can be set, with a default of the admin and a choice of the reader.
      Determination MO.
+197. **The reader also for index pages** (2026-12-31). The user wants the
+     view of the reader for an ordinary `index.md` too: it resolves the
+     index recursively and shows the result as a virtual map. Determination
+     MP.
 
 ## Determined by Claude, confirmed
 
@@ -493,6 +497,17 @@ On 2026-12-08, confirmed with decision 47:
   16 pt. An address with any value ignores the cookie, so that a link shows
   the same to everybody. The admin can carry a layout from a map into the
   settings, where it counts once saved.
+- **MP. How an index becomes a map for the reader** (decision 197,
+  2026-12-31, unconfirmed). `indexTree()` reads the lists of an `index.md` by
+  the rules of a map, at the request, and follows every index they link. Each
+  page stands once, at its first place. Left out are the maps, which order the
+  same pages again, `log.md`, and a link up to an index of a folder above. A
+  page that no index lists is missing. A folder without an index gives its
+  pages by the outline. The text of an index is not shown, as in a map
+  (decision 163). The ways in are the start page of a bundle and the
+  page of each index that lists anything, not every concept page. The feature
+  `reader` switches it, without the extension `maps`. Links keep their plain
+  address, since an index is no choice of contents.
 - **MA. Where the focus goes when a link leads into the reader**
   (2026-12-29, unconfirmed). The heading of the entry takes the focus,
   without a frame, and no longer its button, which browsers framed although

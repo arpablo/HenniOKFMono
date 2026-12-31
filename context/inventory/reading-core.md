@@ -8,6 +8,7 @@
 | `addresses.ts` | the default addresses of a reading application | `bundleHref`, `readHref`, `mediaHref`, `decodeSegments` |
 | `bundle.ts` | reading a bundle, finding bundles, addresses of pages | `BUNDLE_LIMITS`, `PageKind`, `pageIdOf`, `fingerprintOf`, `routeOf`, `realFile`, `FileList`, `listFiles`, `bundleDigest`, `readMedia`, `subBundles`, `Citation`, `BundlePage`, `MediaEntry`, `Edge`, `ReadBundle`, `readBundle`, `findBundles` |
 | `check-version.ts` | against which version of OKF a bundle is checked, and its findings under that version | `CHECKS`, `Check`, `CheckedVersion`, `checkedVersion`, `findingsUnder` |
+| `coverage.ts` | how many concepts of a bundle are described, reviewed and sourced, and what the others lack | `COVERAGE_PARTS`, `CoveragePart`, `COVERAGE_GAPS`, `CoverageGap`, `CoverageConcept`, `CoverageOfPart`, `Coverage`, `coverageGaps`, `coverageOf`, `percentOf` |
 | `older-versions.ts` | what a reader of OKF 0.1 or 0.2 would find in a bundle, from its front matter and its findings | `OLDER_VERSIONS`, `OLDER_CODES`, `OlderNote`, `OlderPage`, `olderVersionsFor`, `olderNotes` |
 | `findings.ts` | finding codes with severity and rule; conformance | `SEVERITIES`, `Severity`, `FINDING_CODES`, `FindingCode`, `isFindingCode`, `severityOf`, `CONFORMANCE_CODES`, `Finding`, `LocalFinding`, `countBySeverity`, `conformance`, `compareFindings` |
 | `front-matter.ts` | strict split, YAML 1.2 core schema, limits | `FRONT_MATTER_LIMITS`, `Split`, `splitFrontMatter`, `FrontMatter`, `parseFrontMatter` |
@@ -18,7 +19,7 @@
 | `outline.ts` | the outline | `OutlineNode`, `buildOutline` |
 | `extension-types.ts` | the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin` and `OKF-Hazard` | `EXTENSION_TYPES`, `ExtensionType`, `extensionType` |
 | `extensions.ts` | the register of the extensions and the set that is on | `EXTENSION_IDS`, `ExtensionId`, `Extension`, `EXTENSIONS`, `ExtensionSet`, `ALL_EXTENSIONS`, `isExtensionId`, `extensionSet`, `extensionList`, `extensionOfType`, `activeType` |
-| `maps.ts` | the maps of a bundle, concepts of the type `OKF-Map` | `MapEntry`, `BundleMap`, `MapPageInput`, `readMaps` |
+| `maps.ts` | the maps of a bundle, concepts of the type `OKF-Map` | `MapEntry`, `BundleMap`, `MapPageInput`, `readMaps`, `readListing` |
 | `embeds.ts` | the embeds of a bundle, links with the title `embed` alone in their paragraph, the text an embed sets in and the body with its embeds set in | `EMBED_TITLE`, `EMBED_DEPTH`, `isEmbedTitle`, `bodyEmbeds`, `readEmbeds`, `embedText`, `mayEmbed`, `resolvedBody`, `headingDepthAt`, `topHeadingDepth`, `Embed`, `BrokenEmbed`, `BundleEmbed` |
 | `vocabulary.ts` | the definitions of types and tags of a bundle, their aliases and findings | `ALIASES_KEY`, `TERM_KINDS`, `TermKind`, `definedKind`, `termKey`, `readAliases`, `checkDefinitions` |
 | `hazards.ts` | the hazards of a bundle, concepts of the type `OKF-Hazard`, and the block `warning` of a body | `HAZARD_KEY`, `HAZARD_LEVELS`, `HazardLevel`, `isHazardLevel`, `hazardLevel`, `hazardRank`, `BundleHazard`, `HazardPageInput`, `readHazards`, `WARNING_BLOCK`, `WarningBlock`, `readWarningBlock` |
@@ -78,6 +79,7 @@
 | `schema.ts` | the tables and the FTS5 table | `SCHEMA_VERSION`, `SCHEMA`, `SEARCH_SEPARATOR` |
 | `profile.ts` | the Structured Concept Profile in the index: the places of a concept id, the best place, the relations of a page | `ConceptPlace`, `conceptPlaces`, `bestPlace`, `RelationTarget`, `PageRelation`, `pageRelations`, `ConceptCopies`, `conceptCopies` |
 | `maps.ts` | the maps in the index: the maps of a bundle and the structure of one | `MapRow`, `bundleMaps`, `mapByRoute`, `mapTree` |
+| `index-map.ts` | the map an `index.md` makes, with every index below it | `indexTree` |
 | `hazards.ts` | the hazards in the index: the hazards of a bundle, of a page, and the concepts of a hazard | `HazardRow`, `HazardConcept`, `bundleHazards`, `pageHazards`, `hazardConcepts` |
 | `profile-check.ts` | the rules of the Structured Concept Profile across bundles and readings | `ScpEntry`, `Seen`, `seenKey`, `checkAcrossBundles`, `nextSeen`, `readSeen` |
 | `identity.ts` | the lasting identity of a page apart from its address | `PageIdentity`, `PageAddress`, `bundleIdentity`, `pageIdentity`, `pageAt`, `bundleSlugOf`, `pageAddressOf` |

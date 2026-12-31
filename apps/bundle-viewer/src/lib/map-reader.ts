@@ -1,10 +1,9 @@
-import { type MapRow, mapTree } from "@okfmono/okf-index/maps";
 import type { TreeNode } from "@okfmono/okf-index/read";
 import type { BundleView } from "@okfmono/okf-index/view";
 import type { ReaderEntry } from "./reader-entries";
 
 /**
- * The outline of a map for the reader (`/bundles/<slug>/reader/<map>`): every
+ * The outline of a map, or of the map an index makes, for the reader (`/bundles/<slug>/reader/<map>`): every
  * entry with the level of its heading and an ID of its own. The title of the
  * map is the first level, so its entries begin at the second, and the headings
  * inside a concept follow below the one of its entry.
@@ -13,7 +12,7 @@ import type { ReaderEntry } from "./reader-entries";
  * not open here: with entries below it it is their group, without any it is
  * left out, and so is a group that has nothing left.
  */
-export function readerEntries(view: BundleView, map: MapRow): ReaderEntry[] {
+export function readerEntries(view: BundleView, tree: TreeNode[]): ReaderEntry[] {
   const given = new Set<string>();
   const idOf = (n: TreeNode): string => {
     const page = n.pageId ? view.byId.get(n.pageId) : undefined;
@@ -39,5 +38,5 @@ export function readerEntries(view: BundleView, map: MapRow): ReaderEntry[] {
         children,
       };
     });
-  return build(mapTree(view.bundle.slug, map.pageId));
+  return build(tree);
 }

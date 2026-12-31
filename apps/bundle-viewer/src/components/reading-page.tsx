@@ -24,6 +24,7 @@ import {
   treeSequence,
 } from "@okfmono/okf-index/view";
 import { hazardConcepts } from "@okfmono/okf-index/hazards";
+import { indexTree } from "@okfmono/okf-index/index-map";
 import { bundleMaps, mapTree } from "@okfmono/okf-index/maps";
 import { conceptCopies, pageRelations } from "@okfmono/okf-index/profile";
 import {
@@ -205,7 +206,8 @@ export function ReadingPage({
   // Every link of the page stays in the map as long as the map holds its
   // target. The page of a map leads into that map.
   const own = maps.find((m) => m.pageId === page.pageId);
-  // The same place in the reader of the map; the page of a map opens its whole outline.
+  // The same place in the reader of the map; the page of a map opens its whole
+  // outline, and so does an index that is read along no map, if it lists any page.
   const readerMap = chosen ?? own;
   const inReader =
     readerMap && featureActive("reader")
@@ -213,12 +215,19 @@ export function ReadingPage({
           slug,
           readerMap.route,
           chosen
-            ? flatEntries(readerEntries(prepared.view, chosen)).find(
+            ? flatEntries(readerEntries(prepared.view, namedTree)).find(
                 (e) => e.leadsTo === page.pageId,
               )?.id
             : null,
         )
-      : null;
+      : page.kind === "index" &&
+          featureActive("reader") &&
+          readerEntries(
+            prepared.view,
+            indexTree(prepared.view, page, (p) => prepared.sourceOf(p)?.body ?? null),
+          ).length > 0
+        ? readerAddress(slug, page.route)
+        : null;
   const view = chosen
     ? readAlong(prepared.view, tree, query)
     : own

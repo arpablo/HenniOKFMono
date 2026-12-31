@@ -683,6 +683,20 @@ test.describe("the findings of a bundle", () => {
     await expect(page).toHaveURL(/\/bundles\/faulty-okf\/read\/trust\/stale$/);
   });
 
+  test("stand below the completeness of the bundle, whose bars open", async ({ page }) => {
+    await page.goto(F);
+    const bars = page.locator("#coverage [data-coverage]");
+    await expect(bars).toHaveCount(3);
+    const sourced = page.locator('[data-coverage="sourced"]');
+    const link = sourced.locator('[data-coverage-gap="no-source"] a').first();
+    await expect(link).toBeHidden();
+    await sourced.locator("summary").click();
+    await expect(link).toBeVisible();
+    await accessible(page);
+    await link.click();
+    await expect(page).toHaveURL(/\/bundles\/faulty-okf\/read\//);
+  });
+
   test("says so for a bundle without any, and knows only bundles and filters that exist", async ({
     page,
   }) => {

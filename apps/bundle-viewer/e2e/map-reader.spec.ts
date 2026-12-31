@@ -196,3 +196,75 @@ test("lays the map out in pages to print, with left and right pages", async ({ p
   const missing = await page.request.get("/bundles/garden-guide/print/mowing");
   expect(missing.status()).toBe(404);
 });
+
+test("no line of a PDF falls out of its page when concepts follow one another", async ({
+  page,
+}) => {
+  // Large type on small paper, so that lists and concepts break across pages.
+  await page.goto("/bundles/garden-guide/print/first-spring?paper=a5&breaks=0&size=16");
+  await expect(page.getByRole("button", { name: "Print or save as PDF" })).toBeEnabled();
+  const pages = await page.locator("paged-page").evaluateAll((all) =>
+    all.map((sheet) => {
+      sheet.scrollIntoView();
+      const area = sheet.shadowRoot!.querySelector(".page-area")!.getBoundingClientRect();
+      const lines: DOMRect[] = [];
+      const texts = document.createTreeWalker(sheet, NodeFilter.SHOW_TEXT);
+      while (texts.nextNode()) {
+        const text = texts.currentNode as Text;
+        const range = document.createRange();
+        range.setStart(text, 0);
+        range.setEnd(text, text.data.trimEnd().length);
+        if (text.parentElement!.closest(".book")) lines.push(...range.getClientRects());
+      }
+      return {
+        below: Math.max(...lines.map((line) => line.bottom)) - area.bottom,
+        margins: [
+          ...sheet.querySelectorAll<HTMLElement>(".book, .book > .chapter:first-child"),
+        ].map((element) => element.style.marginTop),
+      };
+    }),
+  );
+  expect(pages.length).toBeGreaterThan(4);
+  expect(pages.filter(({ below }) => below > 1.5)).toEqual([]);
+  // WebKit would draw such a margin at the top of a page, below which the lines were not counted.
+  expect(pages.flatMap(({ margins }) => margins).filter((margin) => margin !== "0px")).toEqual(
+    [],
+  );
+});
+
+test("opens the contents of a bundle as one text, with every index below", async ({ page }) => {
+  await page.goto("/bundles/garden-guide");
+  await page.getByRole("link", { name: "Read as one text: Contents" }).click();
+  await expect(page).toHaveURL(/\/bundles\/garden-guide\/reader$/);
+  // The map is left out, and the index of the hazards is the heading of its page.
+  expect(await outline(page)).toEqual([
+    "1 Garden Guide",
+    "2 Water the beds",
+    "2 Prune the roses",
+    "2 Mow the lawn",
+    "2 Hazards",
+    "3 Cuts from sharp blades",
+  ]);
+  await page.getByRole("button", { name: "Open all" }).click();
+  await expect(page.locator("article button[aria-expanded=true]")).toHaveCount(4);
+  await expect(page.getByText("Cut each shoot above a bud")).toBeVisible();
+  await expect
+    .poll(() =>
+      page.locator("article").evaluate((el) => el.getAnimations({ subtree: true }).length),
+    )
+    .toBe(0);
+  await accessible(page);
+
+  const book = await page.request.get("/bundles/garden-guide/ebook");
+  expect(book.headers()["content-type"]).toBe("application/epub+zip");
+  await page.getByRole("link", { name: "Save as PDF" }).click();
+  await expect(page).toHaveURL(/\/bundles\/garden-guide\/print$/);
+  await expect(page.getByRole("button", { name: "Print or save as PDF" })).toBeEnabled();
+
+  // The page of an index leads to its own reader, and from there to its first page.
+  await page.goto("/bundles/garden-guide/read/hazards");
+  await page.getByRole("link", { name: "Read as one text" }).click();
+  await expect(page).toHaveURL(/\/reader\/hazards$/);
+  await page.getByRole("link", { name: "Page by page" }).click();
+  await expect(page).toHaveURL(/\/read\/hazards\/sharp-blades$/);
+});

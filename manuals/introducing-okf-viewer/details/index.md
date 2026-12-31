@@ -1,6 +1,6 @@
 # Details
 
-Every feature the six articles of the series name, one page each, with screenshots of
+Every feature the seven articles of the series name, one page each, with screenshots of
 the OKF Viewer.
 
 # Pages
@@ -25,6 +25,6 @@ the OKF Viewer.
 * [Comments](comments.md) - How signed-in readers and agents comment on a paragraph, a list item, a table, a heading or an image, and how comments stay beside a bundle and never inside it.
 * [Skills as plugins](plugins.md) - How the OKF Viewer turns the skills of a bundle into plugins for Claude Code and Codex, and why an admin approves every version first.
 * [Hazards](hazards.md) - How a safety message is written once as a page of the type OKF-Hazard and shown as a box on every page it belongs to.
-* [Maps](maps.md) - How a page of the type OKF-Map offers another order through a bundle, and how you read it page by page, as one text or as an e-book.
+* [Maps](maps.md) - How a page of the type OKF-Map offers another order through a bundle, and how you read it page by page, as one text, as an e-book or as a PDF.
 * [Embeds](embeds.md) - How a page takes in the text of another page of its bundle, so that a text is written once and shown wherever it is needed.
 * [Concepts with a lasting id](concepts.md) - How the OKF Structured Concept Profile gives a page a concept id with revision and language, and what the OKF Viewer shows of it in the page details.

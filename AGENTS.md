@@ -24,7 +24,7 @@ variants an admin chooses at `/settings/styles` and the extensions the admin
 switches at `/settings/viewer`; `examples/`
 holds eight example bundles, a selection of those in the repository HenniOKFExamples, `faulty-examples/` five that break the
 rules on purpose.
-`manuals/` holds the documentation of the viewer, a series of six articles that
+`manuals/` holds the documentation of the viewer, a series of seven articles that
 introduce it, two specifications and a handbook for developers. Details in
 `context/status.md`, open points below.
 
@@ -67,7 +67,7 @@ compiles them along with its own code.
 | `tests/` | tests across packages, the test of `examples/` and of the bundles of `manuals/` |
 | `test-support/` | helpers shared by the tests |
 | `tutorial/` | the code of the tutorial `manuals/developer-handbook/tutorial`: one application in five steps and a second one that a coding agent built and changed in two more, each step a workspace of its own, and the bundle `handbook/` |
-| `manuals/` | five OKF bundles: `okf-viewer-documentation` (three maps over the same pages, Up and Running, User Manual and Admin Handbook with the installation and the converters for Obsidian and CSV files, in folders by topic, each topic described once), `developer-handbook` (four maps over the same pages, Make a Layout, Change the Viewer, Build Your Own App with the tutorial and a page per package, and Write a Converter), `introducing-okf-viewer` (a series of six articles in the style of Medium on how the viewer came about, with detail pages), `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile) and `okf-viewer-extensions` (the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin`, `OKF-Hazard`, `OKF-Typedef` and `OKF-Tagdef`) |
+| `manuals/` | five OKF bundles: `okf-viewer-documentation` (three maps over the same pages, Up and Running, User Manual and Admin Handbook with the installation and the converters for Obsidian and CSV files, in folders by topic, each topic described once), `developer-handbook` (four maps over the same pages, Make a Layout, Change the Viewer, Build Your Own App with the tutorial and a page per package, and Write a Converter), `introducing-okf-viewer` (a series of seven articles in the style of Medium on how the viewer came about, with detail pages), `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile) and `okf-viewer-extensions` (the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin`, `OKF-Hazard`, `OKF-Typedef` and `OKF-Tagdef`) |
 | `context/` | status, decisions, learnings, inventory, writing rules, the consumer rules of OKF, the finding codes, the package graph |
 | `docker/` | the image of the bundle viewer and the one of the converters, Compose for a VPS and for Traefik, the backup; `INSTALL.md` at the root leads to the installation pages of the documentation |
 | `.github/workflows/` | the check on every push and pull request, the image after a green check of `main`, and the release with the tests on Windows and the long tests (`manuals/developer-handbook/viewer/releases.md`) |

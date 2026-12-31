@@ -18,7 +18,7 @@ import { readPrintLayout } from "../../../../../lib/print-layout";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-type Params = { params: Promise<{ slug: string; route: string[] }> };
+type Params = { params: Promise<{ slug: string; route?: string[] }> };
 
 /**
  * GET /bundles/<slug>/print/<map>: the map laid out in pages, to print or to
@@ -30,7 +30,7 @@ type Params = { params: Promise<{ slug: string; route: string[] }> };
 async function get(request: Request, { params }: Params): Promise<Response> {
   const { slug, route } = await params;
   const open = featureActive("pdf")
-    ? await openMap(decodeURIComponent(slug), decodeSegments(route))
+    ? await openMap(decodeURIComponent(slug), decodeSegments(route ?? []))
     : null;
   if (!open) {
     return new Response("Not found.", {

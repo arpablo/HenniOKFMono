@@ -3,7 +3,7 @@ type: Guide
 title: Roles and accounts
 description: The four roles of the OKF Viewer, every right of each, the first admin, the user management and the ways to get an account.
 tags: [roles, accounts, users, admin, passkeys]
-generated: { by: claude-code/2.1.358, at: "2026-12-30T12:25:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-31T10:45:00Z" }
 ---
 
 # Four roles
@@ -87,4 +87,4 @@ an agent uses it.
 
 ![The account of an agent with a new key, its text covered](../images/api-key.png)
 
-Back to [part 4](../roles-and-visibility.md).
+Back to [part 5](../roles-and-visibility.md).

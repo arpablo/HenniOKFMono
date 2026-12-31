@@ -41,7 +41,7 @@ itself.
 | Ratings | shows five stars below every page, and the list **Favorites** to a signed-in account ([Ratings and favorites](../taking-part/ratings-and-favorites.md)) |
 | Related pages | names up to three pages close in meaning below the text of a page, and to agents. It needs the [semantic search](semantic-search.md) |
 | Pictures inside SVG files | shows a photo that an SVG file holds also when a reader opens the file on its own |
-| Reader for maps | shows a whole map as one text whose pages open and close in place ([Maps](../reading/maps.md)). It needs the extension Maps |
+| Reader for maps and index pages | shows a whole map, or an index page with every index below it, as one text whose pages open and close in place ([Maps](../reading/maps.md)). For maps it needs the extension Maps |
 | Maps as e-books | offers a whole map as an EPUB file at the top of the reader ([Maps](../reading/maps.md#a-map-as-an-e-book)). It needs the reader for maps |
 | Maps as PDF | lays a whole map out in pages, to print or to save as a PDF ([Maps](../reading/maps.md#a-map-as-a-pdf)). It needs the reader for maps. **Set up** beside it leads to the [layout of the pages](pdf-layout.md) |
 | Bundles bring their layout | shows a bundle in the layout it names with the key `x-okf-viewer-layout` ([Preparing a bundle](../writing/preparing-a-bundle.md#a-layout-for-the-bundle)) |
@@ -116,7 +116,7 @@ extension are not reported.
 * **Pictures inside SVG files off.** An SVG file that is opened on its own
   shows its lines and texts, but no photo it holds. The pages of a bundle
   show the photo as before.
-* **Reader for maps off.** The link **Read as one text** is gone from the
+* **Reader for maps and index pages off.** The link **Read as one text** is gone from the
   start page of a bundle and from its pages, and the address of the reader
   answers "not found". The maps stay as contents. The e-books and PDFs are gone as well.
 * **Maps as e-books off.** The button **Download as e-book** is gone from the

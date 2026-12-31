@@ -235,6 +235,9 @@ repository is looked up here.
 | 194 | A check against OKF 0.1 and 0.2 | [application](decisions/application.md) |
 | 195 | Checked against the version of the bundle or always against 0.3 | [application](decisions/application.md) |
 | 196 | The layout of a PDF is set in the interface | [reading](decisions/reading.md) |
+| 197 | The reader also for index pages | [reading](decisions/reading.md) |
+| 198 | An article on maps, the new part 4 of the series | [documents](decisions/documents.md) |
+| 199 | How complete a bundle is, only from fields of OKF | [application](decisions/application.md) |
 
 ## Determined by Claude, confirmed
 
@@ -574,6 +577,9 @@ withdrawn by decision 21, AT to BG by decision 17.
 | MM | How a bundle is held against OKF 0.1 and 0.2 | [application](decisions/application.md) |
 | MN | What the check against the declared version changes | [application](decisions/application.md) |
 | MO | Where the layout of a PDF is set and which choice counts | [reading](decisions/reading.md) |
+| MP | How an index becomes a map for the reader | [reading](decisions/reading.md) |
+| MQ | How the article on maps is laid out | [documents](decisions/documents.md) |
+| MR | How the completeness of a bundle is counted | [application](decisions/application.md) |
 | MA | Where the focus goes when a link leads into the reader | [reading](decisions/reading.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |

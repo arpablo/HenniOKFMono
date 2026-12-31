@@ -11,7 +11,7 @@ import { openMap } from "../../../../../lib/open-map";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-type Params = { params: Promise<{ slug: string; route: string[] }> };
+type Params = { params: Promise<{ slug: string; route?: string[] }> };
 
 /**
  * GET /bundles/<slug>/ebook/<map>: the map as an e-book (EPUB), made at the
@@ -21,7 +21,7 @@ type Params = { params: Promise<{ slug: string; route: string[] }> };
 async function get(request: Request, { params }: Params): Promise<Response> {
   const { slug, route } = await params;
   const open = featureActive("ebook")
-    ? await openMap(decodeURIComponent(slug), decodeSegments(route))
+    ? await openMap(decodeURIComponent(slug), decodeSegments(route ?? []))
     : null;
   if (!open) {
     return new Response("Not found.", {
