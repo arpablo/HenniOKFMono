@@ -3,7 +3,7 @@ type: Guide
 title: Concepts with a lasting id
 description: How the OKF Structured Concept Profile gives a page a concept id with revision and language, and what the OKF Viewer shows of it in the page details.
 tags: [concepts, scp, translations, revisions, extensions]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T09:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-31T10:45:00Z" }
 ---
 
 # A name that survives a move
@@ -39,4 +39,4 @@ page of a concept id.
 
 When the admin switches the profile off, no page shows these rows.
 
-Back to [part 6](../beyond-plain-okf.md).
+Back to [part 7](../beyond-plain-okf.md).

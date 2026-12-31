@@ -1,9 +1,9 @@
 ---
 type: Article
 title: "My AI Agent Asked Whole Questions. My Search Expected Keywords."
-description: "Part 5 of 6. How the OKF Viewer opened its library to AI agents over the Model Context Protocol, why that pushed its search from keywords toward meaning, and how a bundle can teach an agent new skills."
+description: "Part 6 of 7. How the OKF Viewer opened its library to AI agents over the Model Context Protocol, why that pushed its search from keywords toward meaning, and how a bundle can teach an agent new skills."
 tags: [okf, mcp, agents, search, embeddings, rag, plugins, skills, series]
-generated: { by: claude-code/2.1.358, at: "2026-12-30T12:25:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-31T10:45:00Z" }
 ---
 
 ![A steel tray with a stack of index cards, one card lifted, a magnifying glass with a walnut handle beside it](images/photo-tray.jpg)
@@ -22,7 +22,7 @@ library. This article tells how that door works, why agents showed me
 that my search was built for the wrong kind of question, and how a bundle
 can even teach an agent new skills.
 
-*This is part 5 of a series of six articles on the OKF Viewer. You can
+*This is part 6 of a series of seven articles on the OKF Viewer. You can
 read it on its own. The earlier parts tell why the viewer
 [exists](from-obsidian-to-a-viewer.md), how it became a
 [library](a-library-of-bundles.md), how it takes in knowledge
@@ -70,7 +70,7 @@ comments.
 I did not want an anonymous door. An agent connects with an
 [API key](glossary.md#api-key), and every key belongs to an account with
 the role agent. The admin creates that account in the user management,
-like an account for a person, as [part 4](roles-and-visibility.md) shows.
+like an account for a person, as [part 5](roles-and-visibility.md) shows.
 
 ![An agent account in the user management, with a new key whose text is covered](images/api-key.png)
 
@@ -246,7 +246,7 @@ mysterious.
 
 There is one problem no search can fix. The espresso manuals repeat the same safety warning on page after page, and the German
 translation repeats it again. Every copy is one more chance to drift
-apart. In [part 6](beyond-plain-okf.md), the last of the series, a warning
+apart. In [part 7](beyond-plain-okf.md), the last of the series, a warning
 is written once and shows up wherever it matters. And I share the ideas I
 am thinking about next, including one where an agent reads your comments
 and drafts the next version of a bundle.

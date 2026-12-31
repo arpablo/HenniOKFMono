@@ -1,9 +1,9 @@
 ---
 type: Article
 title: "My Library Was Open to Everyone. Then It Needed Doors."
-description: "Part 4 of 6. How the OKF Viewer learned who is reading, with four roles, a user management, comments right at the paragraph they mean, and a level of visibility for every bundle."
+description: "Part 5 of 7. How the OKF Viewer learned who is reading, with four roles, a user management, comments right at the paragraph they mean, and a level of visibility for every bundle."
 tags: [okf, accounts, roles, users, comments, visibility, access, series]
-generated: { by: claude-code/2.1.358, at: "2026-12-30T12:25:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-31T10:45:00Z" }
 ---
 
 ![A brushed steel key cabinet with its door open, three keys with walnut tags hanging inside and a fourth lying in front of it](images/photo-keys.jpg)
@@ -26,11 +26,12 @@ to know who is there. This article tells how the OKF Viewer answers that,
 with roles, a user management, comments and a visibility for every
 bundle.
 
-*This is part 4 of a series of six articles on the OKF Viewer. You can
+*This is part 5 of a series of seven articles on the OKF Viewer. You can
 read it on its own. [Part 1](from-obsidian-to-a-viewer.md) tells why the
 viewer exists, [part 2](a-library-of-bundles.md) how it grew into a
-library of many bundles, and [part 3](okf-as-a-contract.md) how tables and
-notes find their way into it.*
+library of many bundles, [part 3](okf-as-a-contract.md) how tables and
+notes find their way into it, and [part 4](two-tours-one-gallery.md) how maps
+lead a reader through it.*
 
 # Four roles, one table
 
@@ -105,7 +106,7 @@ gets a new one.
 
 Treating agents as accounts keeps the rules simple. An agent is banned
 like a person, and its comments carry the name of its account. What an
-agent does with its key is the story of [part 5](agents-and-search.md).
+agent does with its key is the story of [part 6](agents-and-search.md).
 
 # Talking back, right where it matters
 
@@ -207,12 +208,12 @@ lists every right in one table.
 
 # Thank you for reading
 
-Thank you for reading part 4. The library now knew who was reading. It let
+Thank you for reading part 5. The library now knew who was reading. It let
 people talk back at the paragraph they meant, and it kept a bundle hidden
 from everyone who should not see it.
 
 You may have noticed one role I passed over quickly. The agent. It has an
 account and a key, but what does it actually do behind its door? In
-[part 5](agents-and-search.md) an AI agent connects to the library, asks
+[part 6](agents-and-search.md) an AI agent connects to the library, asks
 its first question, and finds nothing at all, although the answer is right
 there. Finding out why changed the search for good.

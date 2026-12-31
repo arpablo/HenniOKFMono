@@ -3,7 +3,7 @@ type: Guide
 title: Skills as plugins
 description: How the OKF Viewer turns the skills of a bundle into plugins for Claude Code and Codex, and why an admin approves every version first.
 tags: [plugins, skills, agents, claude-code, codex]
-generated: { by: claude-code/2.1.358, at: "2026-12-27T15:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-31T10:45:00Z" }
 ---
 
 # Skills and plugins in a bundle
@@ -49,4 +49,4 @@ A plugin gives an agent instructions. It holds no key and connects to
 nothing. To read the bundles as well, the agent connects over
 [MCP](mcp.md).
 
-Back to [part 5](../agents-and-search.md).
+Back to [part 6](../agents-and-search.md).

@@ -85,7 +85,7 @@ The folder [`manuals/`](manuals/) holds five OKF bundles.
   packages and write a converter.
 - Introducing the OKF Viewer
   ([`introducing-okf-viewer`](manuals/introducing-okf-viewer/index.md)) is a
-  series of six articles on how the viewer came about.
+  series of seven articles on how the viewer came about.
 - Two specifications, the draft of the
   [OKF Structured Concept Profile](manuals/okf-structured-concept-profile/index.md)
   and the types of the [extensions of the viewer](manuals/okf-viewer-extensions/index.md),

@@ -1,9 +1,9 @@
 ---
 type: Glossary
 title: Glossary
-description: The terms of the six articles and their detail pages, each in a few words.
+description: The terms of the seven articles and their detail pages, each in a few words.
 tags: [glossary, okf, terms]
-generated: { by: claude-code/2.1.358, at: "2026-12-29T11:50:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-31T10:45:00Z" }
 ---
 
 # Agent
@@ -94,7 +94,7 @@ Everything one OKF Viewer shows, its sources and its folders.
 
 A page of the type `OKF-Map` with a list of links that offers another
 order through a bundle, such as a reading path for beginners. The viewer
-shows it page by page, as one text or as an e-book.
+shows it page by page, as one text, as an e-book or as a PDF.
 
 # MCP
 
