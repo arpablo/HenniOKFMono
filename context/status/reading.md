@@ -7,7 +7,7 @@ The newest state stands first. The list of all entries is in
 ## 2026-12-31: the reader for index pages
 
 An `index.md` opens in the reader like a map, with every index below it, also
-as an e-book and a PDF (decision 194, determination MM). In the 25 bundles of
+as an e-book and a PDF (decision 197, determination MP). In the 25 bundles of
 `manuals/`, `examples/` and HenniOKFExamples the root index reaches every
 concept that is no map. Tested in `packages/okf-index/test/index-map.test.ts`,
 `apps/bundle-viewer/test/reading.test.tsx` and `e2e/map-reader.spec.ts`, looked at

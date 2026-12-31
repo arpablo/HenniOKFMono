@@ -163,10 +163,10 @@ On 2026-12-06:
      application. After seeing a sample: a finer header and footer, links
      neither blue nor underlined, and as an option left and right pages with
      margins to match. Determination ML.
-194. **The reader also for index pages** (2026-12-31). The user wants the
+197. **The reader also for index pages** (2026-12-31). The user wants the
      view of the reader for an ordinary `index.md` too: it resolves the
      index recursively and shows the result as a virtual map. Determination
-     MM.
+     MP.
 
 ## Determined by Claude, confirmed
 
@@ -482,7 +482,7 @@ On 2026-12-08, confirmed with decision 47:
   over a thin line, below it the page number. The title page shows the image
   the e-book has on its cover. The feature `pdf` is on by default and needs
   `reader`.
-- **MM. How an index becomes a map for the reader** (decision 194,
+- **MP. How an index becomes a map for the reader** (decision 197,
   2026-12-31, unconfirmed). `indexTree()` reads the lists of an `index.md` by
   the rules of a map, at the request, and follows every index they link. Each
   page stands once, at its first place. Left out are the maps, which order the
