@@ -4,6 +4,12 @@ What exists and since when, on the one application, its name and start, addresse
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-31: how complete a bundle is
+
+The page of the findings of a bundle has a section "Completeness": three
+bars, described, reviewed and sourced, each of which opens the pages with
+gaps (decision 196, determination MO). Looked at in Chromium only.
+
 ## 2026-12-31: checks against other versions of OKF
 
 The switch "Check against OKF 0.1 and 0.2" of `/settings/viewer`, off at

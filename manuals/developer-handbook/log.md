@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-31
+* **Update**: [Findings, sources and status](interface/findings-and-sources.md) names `CoverageBars`, how complete a bundle is.
 * **Update**: [Findings, sources and status](interface/findings-and-sources.md) names `OlderVersions`, the notes about earlier versions of OKF.
 
 ## 2026-12-30

@@ -47,6 +47,7 @@ describe("the style sheet of the components", () => {
       ".okf-finding",
       ".okf-findings-by-file__title",
       ".okf-older-versions__title",
+      ".okf-coverage__fill",
       ".okf-finding-counts__item",
       ".okf-finding-filter__link",
       ".okf-finding-summary",

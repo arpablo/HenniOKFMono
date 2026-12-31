@@ -8,6 +8,7 @@
 | `addresses.ts` | the default addresses of a reading application | `bundleHref`, `readHref`, `mediaHref`, `decodeSegments` |
 | `bundle.ts` | reading a bundle, finding bundles, addresses of pages | `BUNDLE_LIMITS`, `PageKind`, `pageIdOf`, `fingerprintOf`, `routeOf`, `realFile`, `FileList`, `listFiles`, `bundleDigest`, `readMedia`, `subBundles`, `Citation`, `BundlePage`, `MediaEntry`, `Edge`, `ReadBundle`, `readBundle`, `findBundles` |
 | `check-version.ts` | against which version of OKF a bundle is checked, and its findings under that version | `CHECKS`, `Check`, `CheckedVersion`, `checkedVersion`, `findingsUnder` |
+| `coverage.ts` | how many concepts of a bundle are described, reviewed and sourced, and what the others lack | `COVERAGE_PARTS`, `CoveragePart`, `COVERAGE_GAPS`, `CoverageGap`, `CoverageConcept`, `CoverageOfPart`, `Coverage`, `coverageGaps`, `coverageOf`, `percentOf` |
 | `older-versions.ts` | what a reader of OKF 0.1 or 0.2 would find in a bundle, from its front matter and its findings | `OLDER_VERSIONS`, `OLDER_CODES`, `OlderNote`, `OlderPage`, `olderVersionsFor`, `olderNotes` |
 | `findings.ts` | finding codes with severity and rule; conformance | `SEVERITIES`, `Severity`, `FINDING_CODES`, `FindingCode`, `isFindingCode`, `severityOf`, `CONFORMANCE_CODES`, `Finding`, `LocalFinding`, `countBySeverity`, `conformance`, `compareFindings` |
 | `front-matter.ts` | strict split, YAML 1.2 core schema, limits | `FRONT_MATTER_LIMITS`, `Split`, `splitFrontMatter`, `FrontMatter`, `parseFrontMatter` |

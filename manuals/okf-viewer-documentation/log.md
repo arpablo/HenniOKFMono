@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-31
+* **Update**: the page of the findings of a bundle shows how many concepts are described, reviewed and sourced, and which are not. [Findings](writing/findings.md#how-complete-a-bundle-is) says how they count.
 * **Update**: an admin can have each bundle checked against the version of OKF it declares, and can switch on notes about what OKF 0.1 and 0.2 would find. [Findings](writing/findings.md#earlier-versions-of-okf), [Extensions](running/extensions.md) and [Settings](reference/settings.md) say so.
 
 ## 2026-12-30

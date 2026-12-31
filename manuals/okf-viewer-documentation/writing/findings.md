@@ -2,8 +2,8 @@
 type: Guide
 title: Findings
 description: What the viewer notes when a bundle breaks a rule of OKF, where to read it, and how to check a bundle without the viewer.
-tags: [findings, conformance, check-bundle]
-generated: { by: claude-code/2.1.358, at: "2026-12-31T09:20:00Z" }
+tags: [findings, conformance, completeness, check-bundle]
+generated: { by: claude-code/2.1.358, at: "2026-12-31T09:45:00Z" }
 ---
 
 # What a finding is
@@ -30,6 +30,34 @@ Use the findings as the to-do list for your bundle.
 Guests can read them too. A bundle without a finding of the kind that
 decides conformance counts as conformant. The file `context/findings.md` in
 the source code of the viewer lists every code.
+
+# How complete a bundle is
+
+OKF requires little of a page. Who wrote it, who reviewed it and which
+sources it has may stay open. The section **Completeness** on the page
+**Findings** shows how many concepts state this all the same.
+
+| Bar | A concept counts when |
+| --- | --- |
+| **Described** | it has `title`, `description` and `generated` with `by` and `at` |
+| **Reviewed** | `verified` names a review since the last change, and the date in `stale_after` has not passed |
+| **Sourced** | `sources` names at least one source |
+
+Click a bar to see the pages with gaps, sorted by the key that is missing.
+The viewer reads only keys that OKF 0.3 defines. A gap is no
+finding and changes nothing about the conformance.
+
+- A concept without `stale_after` can be complete. OKF asks for no
+  review date when none is known.
+- A review by a program counts too. The badge on the page tells who
+  reviewed it.
+- A missing `status` is no gap, because OKF then reads `stable`.
+- Concepts with the status `deprecated` are left out.
+- The percentage is rounded down. Only a bundle without a gap reaches 100.
+
+The three bars stand side by side and give no grade. Enter only reviews
+that took place and only sources that were used. The viewer never
+fills a gap itself.
 
 # The version a bundle is checked against
 

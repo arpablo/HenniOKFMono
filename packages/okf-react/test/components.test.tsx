@@ -1,3 +1,4 @@
+import type { Coverage } from "@okfmono/okf/coverage";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -14,6 +15,7 @@ import {
   FindingSummary,
   FindingsByBundle,
   FindingsByFile,
+  CoverageBars,
   OlderVersions,
   filterFindings,
 } from "@okfmono/okf-react/findings";
@@ -163,6 +165,38 @@ describe("the findings of one bundle", () => {
     expect(
       html(<OlderVersions declared="0.1" notes={[]} fileHref={() => null} t={de} />),
     ).not.toContain("OKF 0.2,");
+  });
+
+  it("stand apart from the coverage, one bar per part with its gaps", () => {
+    const coverage: Coverage = {
+      concepts: 3,
+      deprecated: 1,
+      parts: [
+        { part: "described", complete: 3, gaps: [] },
+        { part: "reviewed", complete: 2, gaps: [{ gap: "review-due", files: ["a.md"] }] },
+        { part: "sourced", complete: 0, gaps: [{ gap: "no-source", files: ["a.md", "b.md"] }] },
+      ],
+    };
+    const out = html(
+      <CoverageBars
+        coverage={coverage}
+        fileHref={(f) => (f === "a.md" ? "/read/a" : null)}
+        t={en}
+      />,
+    );
+    expect(out).toContain("3 of 3 · <strong>100 %</strong>");
+    expect(out).toContain('style="width:66%"');
+    expect(out).toContain("Deprecated concepts are left out (1).");
+    // Only a part with gaps opens.
+    expect(out.match(/<details/g)).toHaveLength(2);
+    expect(out).toContain("stale_after · §5.5");
+    expect(out).toContain('<a href="/read/a">a.md</a>');
+    expect(out).toContain("<li>b.md</li>");
+    expect(
+      html(
+        <CoverageBars coverage={{ ...coverage, concepts: 0 }} fileHref={() => null} t={en} />,
+      ),
+    ).toBe("");
   });
 
   it("are counted per severity in a line", () => {
