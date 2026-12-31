@@ -3,7 +3,7 @@ type: Reference
 title: Components of the viewer
 description: "The components that belong to the OKF Viewer alone and live in its own folder. The tiles and heads of the start page, the start page of a bundle, the reading page, the search of the header, the plugins and the pictures of Playground and Hippo."
 tags: [components, bundle-viewer, reference]
-generated: { by: claude-code/2.1.358, at: "2026-12-30T12:45:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-31T09:30:00Z" }
 ---
 
 # Where they live
@@ -78,7 +78,10 @@ Around it stand a few helpers.
 # A map as one text
 
 The page `/bundles/<slug>/reader/<map>` shows the outline of a map with its
-concepts to open in place.
+concepts to open in place. An index page has the same address with its own route,
+and the root index the address without one. `openMap` of `src/lib/open-map.ts`
+answers for both. It takes the outline of an index from `indexTree()` of
+[okf-index](../packages/okf-index.md), so the e-book and the PDF work for it too.
 
 | Component | Module | What it does |
 | --- | --- | --- |
@@ -100,6 +103,13 @@ the viewer, and `printStyles` of `src/lib/print-layout.ts` writes the size of
 the paper, the margins and the type as a style sheet. In the browser
 `public/print/print.js` waits for the fonts and images and lets Paged.js fill
 the pages. Paged.js lies beside it as a file with its version in the name.
+
+A `PrintLayout` holds the choices for these pages. `readPrintLayout` takes them
+from the address, else from the cookie `okf-print` that `print.js` writes, else
+from the default of the admin in `print.json` (`src/lib/print-default.ts`).
+`writePrintLayout` turns a layout back into an address. The page
+`/settings/print` shows `PrintLayoutForm`, whose sketch of two pages takes its
+numbers from `sheet`, the function that also feeds the style sheet.
 
 # Search, graph and tags
 

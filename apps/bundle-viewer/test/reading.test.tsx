@@ -468,6 +468,23 @@ describe("a page in the reading view", () => {
       );
     });
 
+    it("reads an index as the map it makes, with plain addresses", async () => {
+      const root = (await openMap("shop", ""))!;
+      expect(root.isIndex).toBe(true);
+      expect(root.map).toMatchObject({ route: "", title: "Shop" });
+      expect(flatEntries(root.entries).map((e) => [e.level, e.title])).toEqual([[2, "Plain"]]);
+      const chapter = (await openMap("shop", "chapter"))!;
+      expect(chapter.entries.map((e) => e.id)).toEqual(["entry-chapter/page"]);
+      expect(chapter.reading.view.along).toBeUndefined();
+      expect((await openMap("shop", "deep"))!.isIndex).toBe(false);
+    });
+
+    it("offers the reader on an index that lists a page", () => {
+      expect(render("")).toContain('href="/bundles/shop/reader"');
+      expect(render("chapter")).toContain('href="/bundles/shop/reader/chapter"');
+      expect(render("empty")).not.toContain("/reader");
+    });
+
     it("knows no reader for a page that is no map, or a bundle that is hidden", async () => {
       expect(await openMap("shop", "one")).toBeNull();
       expect(await openMap("nowhere", "deep")).toBeNull();

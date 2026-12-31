@@ -90,7 +90,7 @@ The rules for entries and the list of all of them are in
    the admin switches that on, and to name what comes up as information.
 195. **Checked against the version of the bundle or always against 0.3**
    (2026-12-31). The user wants the admin to choose which.
-196. **How complete a bundle is, only from fields of OKF** (2026-12-31).
+199. **How complete a bundle is, only from fields of OKF** (2026-12-31).
    After a test of a bundle with a certification service the user wants the
    viewer to show such levels, but only for the fields OKF names. Accepted
    with it: three bars in place of grades, and no automatic fix, since the
@@ -362,8 +362,8 @@ On 2026-12-08, confirmed with decision 47:
   that say what the viewer ignores, such as an outdated review, stay. The
   labels and MCP (`checkedAgainst`) name the version. `check-bundle` stays
   with 0.3.
-- **MO. How the completeness of a bundle is counted** (2026-12-31,
-  unconfirmed). Decision 196. Always shown on the page of the findings,
+- **MR. How the completeness of a bundle is counted** (2026-12-31,
+  unconfirmed). Decision 199. Always shown on the page of the findings,
   without a switch, and apart from the findings, since OKF lets every one of
   these keys be absent. Not in MCP, on `/status` or in `check-bundle`.
   Every concept counts, maps and other extension types too, except

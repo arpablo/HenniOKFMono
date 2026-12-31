@@ -60,6 +60,8 @@ export const de: Texts = {
       "Den Titel der Bibliothek setzen und die Bundles in Ordner und Unterordner sortieren, mit Titelbildern.",
     vocabularyArea:
       "Für alle Bundles einmal festlegen, was ein Typ oder ein Tag bedeutet und wie er noch heißt.",
+    printArea:
+      "Wie eine Map als PDF aussieht: Papier, Ränder, Schrift und was auf jeder Seite steht.",
     viewerArea:
       "Was Gäste ohne Anmeldung dürfen, und die Erweiterungen über reines OKF hinaus.",
     releasesArea: "Plugins aus den Skills der Bundles prüfen und freigeben.",
@@ -196,7 +198,7 @@ export const de: Texts = {
       ratings: "Bewertungen",
       related: "Verwandte Seiten",
       "svg-images": "Bilder in SVG-Dateien",
-      reader: "Reader für Maps",
+      reader: "Reader für Maps und Index-Seiten",
       ebook: "Maps als eBook",
       pdf: "Maps als PDF",
       "bundle-layout": "Bundles dürfen ihr Layout mitbringen",
@@ -222,7 +224,7 @@ export const de: Texts = {
       "svg-images":
         "Eine SVG-Datei kann ein Foto enthalten, über dem Linien und Nummern liegen. Damit erscheint das Foto auch, wenn jemand die Datei einzeln öffnet. Auf den Seiten eines Bundles ist es immer zu sehen. Ausschalten ist strenger und sinnvoll, wenn Bundles von Unbekannten kommen: Die Datei öffnet sich unter der Adresse dieses Viewers, ein Bild darin könnte also wie eine seiner Seiten wirken. Skripte und fremde Server bleiben in beiden Fällen gesperrt.",
       reader:
-        "Zeigt eine ganze Map als einen Text, dessen Concepts sich an Ort und Stelle auf- und zuklappen lassen, zu öffnen über „Im Reader lesen“. Er braucht die Erweiterung Maps.",
+        "Zeigt eine ganze Map als einen Text, dessen Concepts sich an Ort und Stelle auf- und zuklappen lassen, zu öffnen über „Im Reader lesen“. Eine Index-Seite öffnet sich genauso, mit jedem Index darunter. Für Maps braucht er die Erweiterung Maps.",
       ebook:
         "Zeigt oben im Reader die Schaltfläche „Als eBook laden“. Sie macht aus der ganzen Map eine EPUB-Datei mit Bildern und Gefahrenhinweisen. Hinein kommt nur, was der Leser sehen darf. Ein geladenes Buch bleibt bei dem, der es hat, auch wenn ein Bundle später verborgen wird. Die Funktion braucht den Reader für Maps.",
       pdf: "Zeigt oben im Reader die Schaltfläche „Als PDF ausgeben“. Sie öffnet die ganze Map in Seiten aufgeteilt, mit Inhaltsverzeichnis und Seitenzahlen, in einer Papiergröße, die der Leser wählt. Der Browser druckt sie oder sichert sie als PDF. Hinein kommt nur, was der Leser sehen darf. Ein gesichertes PDF bleibt bei dem, der es hat, auch wenn ein Bundle später verborgen wird. Die Funktion braucht den Reader für Maps.",
@@ -341,17 +343,36 @@ export const de: Texts = {
     download: "Als eBook laden",
     hint: "EPUB-Datei, für Apple Bücher, die meisten E-Reader und „Send to Kindle“",
     contents: "Inhalt",
-    state: "Stand: {date}. Dieses Buch ändert sich nicht mit der Map.",
-    current: "Aktuelle Map öffnen",
+    state: "Stand: {date}. Spätere Änderungen stehen nicht in diesem Buch.",
+    current: "Aktuellen Text öffnen",
   },
 
   print: {
     open: "Als PDF ausgeben",
-    hint: "Die ganze Map in Seiten aufgeteilt, zum Drucken oder Sichern als PDF",
+    hint: "Der ganze Text in Seiten aufgeteilt, zum Drucken oder Sichern als PDF",
     back: "Zurück zum Reader",
     paper: "Papier",
     facing: "Linke und rechte Seiten",
     facingHint: "Für beidseitigen Druck: mehr Rand an der Bindung, Seitenzahlen außen",
+    more: "Layout",
+    margins: "Ränder",
+    marginNames: { narrow: "Schmal", normal: "Normal", wide: "Breit", own: "Eigene Werte" },
+    sides: "Eigene Ränder",
+    singleSides: { top: "Oben", bottom: "Unten", inner: "Links", outer: "Rechts" },
+    facingSides: { top: "Oben", bottom: "Unten", inner: "Innen", outer: "Außen" },
+    size: "Schriftgröße",
+    leading: "Zeilenabstand",
+    leadingNames: { tight: "Eng", normal: "Normal", loose: "Weit" },
+    parts: "Anzeigen",
+    partNames: {
+      head: "Titel in der Kopfzeile",
+      number: "Seitenzahl",
+      cover: "Titelseite",
+      contents: "Inhaltsverzeichnis",
+    },
+    breaks: "Jedes Concept auf einer neuen Seite beginnen",
+    reset: "Zurück zur Vorgabe",
+    makeDefault: "Als Vorgabe für alle übernehmen …",
     apply: "Anwenden",
     save: "Drucken oder als PDF sichern",
     working: "Die Seiten werden gesetzt …",
@@ -364,6 +385,7 @@ export const de: Texts = {
     open: "Im Reader lesen",
     pages: "Seite für Seite",
     label: "Map im Reader",
+    indexLabel: "Inhalt im Reader",
     hint: "Klappe ein Concept auf, um es hier zu lesen.",
     expandAll: "Alle aufklappen",
     collapseAll: "Alle zuklappen",
@@ -397,6 +419,20 @@ export const de: Texts = {
     open: "Seite der Definition öffnen",
     unused: "Keine Seite hier verwendet das.",
   },
+  printSettings: {
+    title: "PDF-Layout",
+    text: "Mit diesem Layout beginnt jede Map als PDF. Wer liest, kann es neben den Seiten für sich ändern, und der Browser merkt sich die Wahl.",
+    saved: "Gespeichert. Es gilt ab dem nächsten PDF.",
+    resetDone: "Es gilt wieder das Layout des Viewers.",
+    error: "Das ließ sich nicht speichern. Es wurde nichts geändert.",
+    proposed: "Diese Werte kommen aus der Druckansicht. Sie gelten, sobald du sie speicherst.",
+    off: "Die Ausgabe als PDF ist ausgeschaltet. Einschalten kannst du sie unter",
+    sizeHint: "Leer lassen für die Größe, die zum Papier passt, {n} pt.",
+    sketch: "Zwei Seiten mit diesen Rändern",
+    save: "Speichern",
+    reset: "Zurück zum Layout des Viewers",
+  },
+
   vocabularySettings: {
     setUp: "Einrichten",
     title: "Vokabular",
@@ -620,7 +656,7 @@ export const de: Texts = {
         title: "Erweiterungen",
         note: "Der Admin schaltet jede einzeln ein oder aus.",
         items:
-          "Maps: eigene Lesewege durch ein Bundle|Reader für Maps: eine ganze Map als ein Text, dessen Seiten an Ort und Stelle auf- und zuklappen|eBooks: eine ganze Map als EPUB-Datei zum Mitnehmen, mit Titelbild, Inhalt, Bildern und Gefahrenhinweisen|Skills und Plugins: Skills aus einem Bundle für Claude Code und Codex, sobald ein Admin sie freigegeben hat|Gefahrenhinweise: Warnungen als Box auf jeder Seite, zu der sie gehören, und bei jedem Text, der anderswo gezeigt wird|Einbettungen: ein Text, einmal geschrieben und auf mehreren Seiten gezeigt|Vokabular: was ein Typ oder ein Tag bedeutet, und eine Liste für alle seine Namen über die Bundles hinweg|Konzepte mit Kennung: Kopien, Übersetzungen und neuere Fassungen einer Seite",
+          "Maps: eigene Lesewege durch ein Bundle|Reader: eine ganze Map oder der ganze Inhalt eines Bundles als ein Text, dessen Seiten an Ort und Stelle auf- und zuklappen|eBooks: eine ganze Map als EPUB-Datei zum Mitnehmen, mit Titelbild, Inhalt, Bildern und Gefahrenhinweisen|Skills und Plugins: Skills aus einem Bundle für Claude Code und Codex, sobald ein Admin sie freigegeben hat|Gefahrenhinweise: Warnungen als Box auf jeder Seite, zu der sie gehören, und bei jedem Text, der anderswo gezeigt wird|Einbettungen: ein Text, einmal geschrieben und auf mehreren Seiten gezeigt|Vokabular: was ein Typ oder ein Tag bedeutet, und eine Liste für alle seine Namen über die Bundles hinweg|Konzepte mit Kennung: Kopien, Übersetzungen und neuere Fassungen einer Seite",
       },
       agents: {
         title: "KI-Agenten",

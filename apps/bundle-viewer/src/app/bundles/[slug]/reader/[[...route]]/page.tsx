@@ -2,12 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { decodeSegments } from "@okfmono/okf/addresses";
-import { pageNavigation } from "@okfmono/okf-index/view";
+import { pageNavigation, treeSequence } from "@okfmono/okf-index/view";
 import { Breadcrumbs } from "@okfmono/okf-react/navigation";
 import { MapReader } from "../../../../../components/map-reader";
 import { NotConfiguredNotice } from "../../../../../components/notices";
 import { getTexts } from "../../../../../i18n/server";
-import { ebookAddress, folderAddress, printAddress } from "../../../../../lib/addresses";
+import {
+  ebookAddress,
+  folderAddress,
+  pageAddress,
+  printAddress,
+} from "../../../../../lib/addresses";
 import { featureActive } from "../../../../../lib/extensions";
 import { loadLibrary } from "../../../../../lib/load";
 import { mapEntry } from "../../../../../lib/map-entry";
@@ -16,11 +21,11 @@ import { readConcepts } from "./actions";
 
 export const dynamic = "force-dynamic";
 
-type Props = { params: Promise<{ slug: string; route: string[] }> };
+type Props = { params: Promise<{ slug: string; route?: string[] }> };
 
 async function find(params: Props["params"]) {
   const { slug, route } = await params;
-  return openMap(decodeURIComponent(slug), decodeSegments(route));
+  return openMap(decodeURIComponent(slug), decodeSegments(route ?? []));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -29,11 +34,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * The reader of a map (a concept of the type `OKF-Map`): its outline fills the
+ * The reader of a map (a concept of the type `OKF-Map`), or of an `index.md` as
+ * the map it makes with every index below it: its outline fills the
  * page, and each concept opens and closes in its place. The title of the map
  * is the first heading, the entries and the headings inside the concepts
- * follow by their depth. The head stays while the text scrolls. 404 while the extension `maps` or the feature
- * `reader` is off.
+ * follow by their depth. The head stays while the text scrolls. 404 while
+ * the feature `reader` is off, for a map also while the extension `maps` is.
  */
 export default async function MapReaderPage({ params }: Props) {
   const { locale, t } = await getTexts();
@@ -41,8 +47,15 @@ export default async function MapReaderPage({ params }: Props) {
   if (loaded.state === "not-configured") return <NotConfiguredNotice t={t} />;
   const open = await find(params);
   if (!open) notFound();
-  const { bundle, map, page, reading, entries } = open;
+  const { bundle, map, isIndex, tree, page, reading, entries } = open;
   const slug = bundle.slug;
+  // The way to read the same page by page: an index begins at its first concept.
+  const start = treeSequence(tree)
+    .map((id) => reading.view.byId.get(id))
+    .find((p) => p !== undefined && p.kind !== "index");
+  const pages = isIndex
+    ? pageAddress(slug, (start ?? page).route)
+    : mapEntry(reading.view, map).href;
   const folders = loaded.tree.of(slug)[0];
   const place = folders ? loaded.tree.path(folders.id) : [];
   return (
@@ -72,7 +85,9 @@ export default async function MapReaderPage({ params }: Props) {
                   ]}
                   t={t}
                 />
-                <p className="okf-eyebrow mt-5">{t.reader.label}</p>
+                <p className="okf-eyebrow mt-5">
+                  {isIndex ? t.reader.indexLabel : t.reader.label}
+                </p>
               </>
             ),
             about: (
@@ -88,7 +103,7 @@ export default async function MapReaderPage({ params }: Props) {
             actions: (
               <>
                 <span>{t.reader.hint}</span>
-                <Link href={mapEntry(reading.view, map).href} className="okf-link">
+                <Link href={pages} className="okf-link">
                   {t.reader.pages} <span aria-hidden>→</span>
                 </Link>
                 {featureActive("ebook") && entries.length > 0 && (

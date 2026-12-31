@@ -59,6 +59,7 @@ export const en = {
       "Set the title of the library and sort the bundles into folders and subfolders, with cover images.",
     vocabularyArea:
       "Say once for all bundles what a type or a tag means and which other names it has.",
+    printArea: "How a map looks as a PDF: paper, margins, type, and what stands on each page.",
     viewerArea: "What guests may do without signing in, and the extensions beyond plain OKF.",
     releasesArea: "Review and approve plugins made from the skills of the bundles.",
     visibilityArea: "Which bundles guests and signed-in accounts see.",
@@ -195,7 +196,7 @@ export const en = {
       ratings: "Ratings",
       related: "Related pages",
       "svg-images": "Pictures inside SVG files",
-      reader: "Reader for maps",
+      reader: "Reader for maps and index pages",
       ebook: "Maps as e-books",
       pdf: "Maps as PDF",
       "bundle-layout": "Bundles bring their layout",
@@ -221,7 +222,7 @@ export const en = {
       "svg-images":
         "An SVG file can hold a photo with lines and numbers over it. This shows the photo also when a reader opens the file on its own. In the pages of a bundle it shows either way. Switching it off is the stricter choice, and makes sense when bundles come from people you do not know: such a file opens under the address of this viewer, so a picture in it could pass for one of its pages. Scripts and other servers stay blocked in both cases.",
       reader:
-        'Shows a whole map as one text whose concepts open and close in place, opened with the link "Read as one text". It needs the extension Maps.',
+        'Shows a whole map as one text whose concepts open and close in place, opened with the link "Read as one text". An index page opens the same way, with every index below it. For maps it needs the extension Maps.',
       ebook:
         'Puts the button "Download as e-book" at the top of the reader. It makes an EPUB file of the whole map with its pictures and safety messages, holding only what the reader may see. A downloaded book stays with whoever has it, also when a bundle is hidden later. It needs the reader for maps.',
       pdf: 'Puts the button "Save as PDF" at the top of the reader. It opens the whole map laid out in pages, with a table of contents and page numbers, in a size of paper the reader chooses. The browser prints it or saves it as a PDF. It holds only what the reader may see. A saved PDF stays with whoever has it, also when a bundle is hidden later. It needs the reader for maps.',
@@ -341,19 +342,38 @@ export const en = {
     download: "Download as e-book",
     hint: "EPUB file, for Apple Books, most e-readers and Send to Kindle",
     contents: "Contents",
-    state: "As of {date}. This book does not change when the map does.",
-    current: "Open the current map",
+    state: "As of {date}. This book does not follow later changes.",
+    current: "Open the current text",
   },
 
   /** A map laid out in pages, to print or to save as a PDF. */
   print: {
     open: "Save as PDF",
-    hint: "The whole map laid out in pages, to print or to save as a PDF",
+    hint: "The whole text laid out in pages, to print or to save as a PDF",
     back: "Back to the reader",
     paper: "Paper",
     facing: "Left and right pages",
     facingHint:
       "For printing on both sides: a wider margin at the binding, page numbers outside",
+    more: "Layout",
+    margins: "Margins",
+    marginNames: { narrow: "Narrow", normal: "Normal", wide: "Wide", own: "Own values" },
+    sides: "Own margins",
+    singleSides: { top: "Top", bottom: "Bottom", inner: "Left", outer: "Right" },
+    facingSides: { top: "Top", bottom: "Bottom", inner: "Inside", outer: "Outside" },
+    size: "Type size",
+    leading: "Line spacing",
+    leadingNames: { tight: "Tight", normal: "Normal", loose: "Loose" },
+    parts: "Show",
+    partNames: {
+      head: "Titles at the top",
+      number: "Page number",
+      cover: "Title page",
+      contents: "Contents",
+    },
+    breaks: "Begin each concept on a new page",
+    reset: "Back to the default",
+    makeDefault: "Make it the default for everybody …",
     apply: "Apply",
     save: "Print or save as PDF",
     working: "Laying out the pages …",
@@ -362,11 +382,12 @@ export const en = {
     noScript: "This page needs JavaScript to lay out the pages.",
   },
 
-  /** The reader of a map: its outline with the concepts to open in place. */
+  /** The reader of a map or an index: its outline with the concepts to open in place. */
   reader: {
     open: "Read as one text",
     pages: "Page by page",
     label: "Map as one text",
+    indexLabel: "Contents as one text",
     hint: "Open a concept to read it here.",
     expandAll: "Open all",
     collapseAll: "Close all",
@@ -400,6 +421,20 @@ export const en = {
     open: "Open the page of the definition",
     unused: "No page here uses it.",
   },
+  printSettings: {
+    title: "PDF layout",
+    text: "The layout every map starts with as a PDF. Readers can change it for themselves beside the pages, and their browser keeps their choice.",
+    saved: "Saved. It counts for the next PDF.",
+    resetDone: "The layout of the viewer counts again.",
+    error: "That could not be saved. Nothing was changed.",
+    proposed: "These values come from the print view. They count once you save them.",
+    off: "PDFs are switched off. Switch them on at",
+    sizeHint: "Leave it empty for the size that suits the paper, {n} pt.",
+    sketch: "Two pages with these margins",
+    save: "Save",
+    reset: "Back to the layout of the viewer",
+  },
+
   vocabularySettings: {
     setUp: "Set up",
     title: "Vocabulary",
@@ -620,7 +655,7 @@ export const en = {
         title: "Extensions",
         note: "The admin switches each one on or off.",
         items:
-          "Maps: reading paths of their own through a bundle|Reader for maps: a whole map as one text whose pages open and close in place|E-books: a whole map as an EPUB file to take along, with cover, contents, pictures and safety messages|Skills and plugins: skills from a bundle for Claude Code and Codex, once an admin approved them|Hazards: safety messages as boxes on every page they belong to, and with every text that is shown elsewhere|Embeds: a text written once and shown on several pages|Vocabulary: what a type or a tag means, and one list for all its names across the bundles|Concepts with an id: copies, translations and newer revisions of a page",
+          "Maps: reading paths of their own through a bundle|Reader: a whole map or the whole contents of a bundle as one text whose pages open and close in place|E-books: a whole map as an EPUB file to take along, with cover, contents, pictures and safety messages|Skills and plugins: skills from a bundle for Claude Code and Codex, once an admin approved them|Hazards: safety messages as boxes on every page they belong to, and with every text that is shown elsewhere|Embeds: a text written once and shown on several pages|Vocabulary: what a type or a tag means, and one list for all its names across the bundles|Concepts with an id: copies, translations and newer revisions of a page",
       },
       agents: {
         title: "AI agents",

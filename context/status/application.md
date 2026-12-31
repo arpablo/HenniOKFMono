@@ -8,7 +8,7 @@ The newest state stands first. The list of all entries is in
 
 The page of the findings of a bundle has a section "Completeness": three
 bars, described, reviewed and sourced, each of which opens the pages with
-gaps (decision 196, determination MO). Looked at in Chromium only.
+gaps (decision 199, determination MR). Looked at in Chromium only.
 
 ## 2026-12-31: checks against other versions of OKF
 

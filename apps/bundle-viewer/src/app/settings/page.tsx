@@ -11,6 +11,7 @@ import { LayoutImage } from "../../components/layout-image";
 import { getTexts } from "../../i18n/server";
 import {
   FOLDERS_PATH,
+  PRINT_LAYOUT_PATH,
   SETTINGS_PATH,
   SOURCES_PATH,
   VIEWER_PATH,
@@ -19,6 +20,7 @@ import {
 } from "../../lib/addresses";
 import { readBackupState } from "../../lib/backup";
 import { dataDirectory } from "../../lib/config";
+import { featureActive } from "../../lib/extensions";
 import { ensureInstance } from "../../lib/instance";
 import type { LayoutPlace } from "../../lib/layouts";
 import { loadLibrary } from "../../lib/load";
@@ -61,8 +63,9 @@ function SettingsTile({ title, text, href, place }: Tile) {
   );
 }
 
-/** Two tiles of one area side by side. */
+/** Two or three tiles of one area side by side. */
 const PAIR = "grid gap-3 md:grid-cols-2 md:gap-6";
+const TRIPLE = `${PAIR} lg:grid-cols-3`;
 
 /** An area of the settings: its name and its tiles, addressed by its id. */
 function Area({
@@ -70,6 +73,7 @@ function Area({
   title,
   narrow = false,
   double = false,
+  triple = false,
   children,
 }: {
   id: string;
@@ -78,13 +82,15 @@ function Area({
   narrow?: boolean;
   /** Narrow, but two tiles wide from md. */
   double?: boolean;
+  /** Narrow, but the whole row from md. */
+  triple?: boolean;
   children: ReactNode;
 }) {
   return (
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={`scroll-mt-32 ${narrow ? `flex min-w-0 flex-col ${double ? "md:col-span-2" : ""}` : "mt-10 md:mt-14"}`}
+      className={`scroll-mt-32 ${narrow ? `flex min-w-0 flex-col ${triple ? "md:col-span-full" : double ? "md:col-span-2" : ""}` : "mt-10 md:mt-14"}`}
     >
       <h2 id={`${id}-title`} className="text-2xl font-medium text-okf-ink">
         {title}
@@ -119,6 +125,9 @@ export default async function SettingsPage({
   const semantic = await semanticStatus();
   const releases = releaseOrigin() !== null;
   const vocabulary = extensionOn("vocabulary");
+  const print = featureActive("pdf");
+  // One to three tiles stand in the area of the viewer.
+  const viewerTiles = 1 + Number(print) + Number(releases);
   return (
     <main className="mx-auto max-w-okf-page px-4 py-6 md:px-6 md:py-12">
       <p className="text-xs font-semibold tracking-wider text-okf-muted uppercase">{S.label}</p>
@@ -163,7 +172,7 @@ export default async function SettingsPage({
           <FeatureSettings t={t} locale={locale} query={await searchParams} row={vocabulary} />
         </div>
       </Area>
-      {/* Rows of two tiles and one from lg, so that none stands half empty with the releases. */}
+      {/* Rows of two tiles and one from lg; three tiles take a row of their own. */}
       <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 md:mt-14 md:grid-flow-dense md:grid-cols-2 lg:grid-cols-3">
         <Area id="people" title={S.groups.people} narrow double>
           <div className={PAIR}>
@@ -189,14 +198,28 @@ export default async function SettingsPage({
             place="settings-styles"
           />
         </Area>
-        <Area id="viewer" title={S.groups.viewer} narrow double={releases}>
-          <div className={releases ? PAIR : undefined}>
+        <Area
+          id="viewer"
+          title={S.groups.viewer}
+          narrow
+          double={viewerTiles === 2}
+          triple={viewerTiles === 3}
+        >
+          <div className={[undefined, PAIR, TRIPLE][viewerTiles - 1]}>
             <SettingsTile
               title={t.viewerSettings.title}
               text={S.viewerArea}
               href={VIEWER_PATH}
               place="settings-viewer"
             />
+            {print && (
+              <SettingsTile
+                title={t.printSettings.title}
+                text={S.printArea}
+                href={PRINT_LAYOUT_PATH}
+                place="settings-print"
+              />
+            )}
             {releases && (
               <SettingsTile
                 title={t.releases.title}

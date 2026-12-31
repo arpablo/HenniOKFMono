@@ -66,6 +66,18 @@ export function readMaps(
   return { maps, findings };
 }
 
+/**
+ * What a page that lists others, such as an `index.md`, links, in the
+ * structure a map on the same text would have. It reports nothing, since no
+ * rule asks such a page for a structure.
+ */
+export function readListing(
+  page: Pick<MapPageInput, "file" | "body">,
+  files: BundleFiles,
+): MapEntry[] {
+  return readMap({ ...page, kind: "other", type: null, bodyLine: 1 }, files, () => {});
+}
+
 /** The links within a node, in the order in which they stand in the text. */
 function linksIn(node: Nodes): Link[] {
   if (node.type === "link") return [node];

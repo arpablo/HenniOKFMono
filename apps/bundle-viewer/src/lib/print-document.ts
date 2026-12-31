@@ -3,16 +3,27 @@ import type { Texts } from "../i18n/en";
 import { type Markup, element, elements, writeMarkup } from "./ebook-markup";
 import type { BookEntry } from "./epub";
 import {
+  LEADING_IDS,
+  LIMITS,
+  MARGIN_IDS,
   PAPER_IDS,
+  PARTS,
   PRINT_FONTS,
   type PrintLayout,
   SANS,
+  SIDES,
   paperName,
+  paperSize,
   printStyles,
+  sheet,
+  writePrintLayout,
 } from "./print-layout";
 
 /** The library that lays out the pages. Only this file and `public/print/print.js` know it. */
 export const PAGED = "/print/paged-1.0.0-alpha.4.js";
+
+/** The cookie with the layout this browser chose last; `print.js` writes it. */
+export const PRINT_CHOICE = "okf-print";
 
 /** What the page may load: the fonts, scripts and media of this viewer, nothing else. */
 export const PRINT_CSP =
@@ -26,7 +37,23 @@ export const PRINT_CSP =
  */
 export function printDocument(
   book: MapBook,
-  { layout, back, locale, t }: { layout: PrintLayout; back: string; locale: string; t: Texts },
+  {
+    layout,
+    usual,
+    settings,
+    back,
+    locale,
+    t,
+  }: {
+    layout: PrintLayout;
+    /** The default of this viewer, to which a button leads back. */
+    usual: PrintLayout;
+    /** The page on which the admin sets that default; null for everybody else. */
+    settings: string | null;
+    back: string;
+    locale: string;
+    t: Texts;
+  },
 ): string {
   // The chapters are files of a book; here all is one page, so the file becomes part of the ID.
   const place = (href: string) => href.replace(/^([\w-]+)\.xhtml#(.+)$/, "#$1-$2");
@@ -67,15 +94,22 @@ export function printDocument(
   const pages = element(
     "div",
     { class: "book", lang: book.language },
-    element(
-      "div",
-      { class: cover ? "front title" : "front title plain", lang: book.titlePage.language },
-      ...(cover
-        ? [element("p", { class: "cover" }, element("img", { src: cover, alt: "" }))]
-        : []),
-      ...title,
-    ),
-    ...(book.entries.length > 0
+    ...(layout.cover
+      ? [
+          element(
+            "div",
+            {
+              class: cover ? "front title" : "front title plain",
+              lang: book.titlePage.language,
+            },
+            ...(cover
+              ? [element("p", { class: "cover" }, element("img", { src: cover, alt: "" }))]
+              : []),
+            ...title,
+          ),
+        ]
+      : []),
+    ...(layout.contents && book.entries.length > 0
       ? [
           element(
             "div",
@@ -94,38 +128,7 @@ export function printDocument(
     "header",
     { class: "bar" },
     element("a", { href: back, class: "back" }, `← ${p.back}`),
-    element(
-      "form",
-      { method: "get" },
-      element(
-        "label",
-        {},
-        `${p.paper} `,
-        element(
-          "select",
-          { name: "paper" },
-          ...PAPER_IDS.map((id) =>
-            element(
-              "option",
-              { value: id, selected: id === layout.paper ? "" : null },
-              paperName(id),
-            ),
-          ),
-        ),
-      ),
-      element(
-        "label",
-        { title: p.facingHint },
-        element("input", {
-          type: "checkbox",
-          name: "facing",
-          value: "1",
-          checked: layout.facing ? "" : null,
-        }),
-        ` ${p.facing}`,
-      ),
-      element("noscript", {}, element("button", { type: "submit" }, p.apply)),
-    ),
+    form(layout, usual, settings, locale, t),
     element(
       "span",
       { id: "state", role: "status", "data-pages": p.pages, "data-failed": p.failed },
@@ -149,12 +152,141 @@ ${html([bar])}
 <noscript><p class="note">${html([p.noScript])}</p></noscript>
 <main id="pages"${layout.facing ? ' class="facing"' : ""}></main>
 <template id="book">${html([pages])}</template>
-<script type="text/css" id="book-styles">${printStyles(layout)}</script>
+<script type="text/css" id="book-styles">${printStyles(layout, book.title)}</script>
 <script src="/print/print.js" defer></script>
 <script src="${PAGED}" defer></script>
 </body>
 </html>
 `;
+}
+
+/** The choice of the layout: the paper in the bar, the rest in a panel below it. */
+function form(
+  layout: PrintLayout,
+  usual: PrintLayout,
+  settings: string | null,
+  locale: string,
+  t: Texts,
+): Markup {
+  const p = t.print;
+  const now = sheet(layout);
+  const select = (label: string, name: string, options: [string, string][], value: string) =>
+    element(
+      "label",
+      {},
+      element("span", {}, label),
+      element(
+        "select",
+        { name },
+        ...options.map(([id, text]) =>
+          element("option", { value: id, selected: id === value ? "" : null }, text),
+        ),
+      ),
+    );
+  // Without a tick a form says nothing, so a `0` stands before it.
+  const check = (name: "facing" | "breaks" | (typeof PARTS)[number], label: string) =>
+    element(
+      "label",
+      { class: "check", title: name === "facing" ? p.facingHint : null },
+      element("input", { type: "hidden", name, value: "0" }),
+      element("input", {
+        type: "checkbox",
+        name,
+        value: "1",
+        checked: layout[name] ? "" : null,
+      }),
+      element("span", {}, label),
+    );
+  const number = (
+    label: string,
+    name: string,
+    unit: string,
+    limits: { min: number; max: number; step: number },
+    value: number | null,
+    placeholder: string | null = null,
+  ) =>
+    element(
+      "label",
+      {},
+      element("span", {}, `${label} (${unit})`),
+      element("input", {
+        type: "number",
+        name,
+        min: String(limits.min),
+        max: String(limits.max),
+        step: "any",
+        value: value === null ? "" : String(value),
+        placeholder,
+      }),
+    );
+  const query = String(writePrintLayout(layout));
+  const changed = query !== String(writePrintLayout(usual));
+  return element(
+    "form",
+    { method: "get" },
+    select(
+      p.paper,
+      "paper",
+      PAPER_IDS.map((id) => [id, paperName(id)]),
+      layout.paper,
+    ),
+    check("facing", p.facing),
+    element(
+      "details",
+      { id: "more" },
+      element("summary", {}, p.more),
+      element(
+        "div",
+        { class: "panel" },
+        select(
+          p.margins,
+          "margins",
+          MARGIN_IDS.map((id) => [id, p.marginNames[id]]),
+          layout.margins,
+        ),
+        element(
+          "fieldset",
+          { class: "sides", hidden: layout.margins === "own" ? null : "" },
+          element("legend", {}, p.sides),
+          ...SIDES.map((side) =>
+            number(
+              layout.facing ? p.facingSides[side] : p.singleSides[side],
+              side,
+              "mm",
+              LIMITS.margin,
+              now[side],
+            ),
+          ),
+        ),
+        number(
+          p.size,
+          "size",
+          "pt",
+          LIMITS.size,
+          layout.size,
+          paperSize(layout.paper).toLocaleString(locale),
+        ),
+        select(
+          p.leading,
+          "leading",
+          LEADING_IDS.map((id) => [id, p.leadingNames[id]]),
+          layout.leading,
+        ),
+        element(
+          "fieldset",
+          {},
+          element("legend", {}, p.parts),
+          ...PARTS.map((part) => check(part, p.partNames[part])),
+          check("breaks", p.breaks),
+        ),
+        ...(changed ? [element("button", { id: "reset", type: "button" }, p.reset)] : []),
+        ...(settings && changed
+          ? [element("a", { href: `${settings}?${query}` }, p.makeDefault)]
+          : []),
+      ),
+    ),
+    element("noscript", {}, element("button", { type: "submit" }, p.apply)),
+  );
 }
 
 /** HTML knows `input` as an element without content, which the markup of a book never holds. */
@@ -179,8 +311,19 @@ body{margin:0;background:#8d8a85}
 .bar form{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:0}
 .bar .back{color:inherit}
 .bar label{display:inline-flex;align-items:center;gap:.4rem}
+.bar [hidden]{display:none}
+.bar details{position:relative}
+.bar summary{cursor:pointer;padding:.35rem .6rem;border:1px solid #77726a;border-radius:.35rem}
+.panel{position:absolute;top:calc(100% + .6rem);left:0;z-index:2;display:grid;gap:.75rem;width:min(20rem,calc(100vw - 2rem));max-height:calc(100vh - 6rem);overflow-y:auto;box-sizing:border-box;padding:1rem;background:#fff;border:1px solid #cfcbc4;border-radius:.5rem;box-shadow:0 6px 24px rgb(0 0 0/.25)}
+.panel>label,.sides label{display:flex;justify-content:space-between}
+.panel fieldset{display:grid;gap:.5rem;min-width:0;margin:0;padding:0;border:0}
+.panel fieldset[hidden]{display:none}
+.panel legend{padding:0 0 .35rem;color:#5a564f}
+.panel a{color:inherit}
+.bar input[type=number]{box-sizing:border-box;width:5.5rem;height:auto;font:inherit;padding:.35rem .5rem;border:1px solid #77726a;border-radius:.35rem;background:#fff;color:inherit}
+@media(max-width:40rem){.bar details{position:static}.panel{left:1rem}}
 .bar select,.bar button{font:inherit;padding:.35rem .6rem;border:1px solid #77726a;border-radius:.35rem;background:#fff;color:inherit}
-.bar input{width:1.1rem;height:1.1rem;margin:0}
+.bar input{flex:none;width:1.1rem;height:1.1rem;margin:0}
 .bar #state{margin-left:auto;color:#5a564f;font-weight:400}
 .bar #save{background:#1f1d1a;border-color:#1f1d1a;color:#fff;padding:.45rem .9rem}
 .bar #save:disabled{opacity:.5}

@@ -144,6 +144,9 @@ export const VIEWER_PATH = "/settings/viewer";
 /** The shared vocabulary of types and tags and what it lacks, for the admin. */
 export const VOCABULARY_PATH = "/settings/vocabulary";
 
+/** How a map is laid out for a PDF, for the admin. */
+export const PRINT_LAYOUT_PATH = "/settings/print";
+
 /** Which bundles guests and signed-in accounts see, for the admin. */
 export const VISIBILITY_PATH = "/settings/visibility";
 
@@ -152,18 +155,23 @@ export function folderSettingsAddress(id: string): string {
   return `${FOLDERS_PATH}/${encodeURIComponent(id)}`;
 }
 
-/** A map with its concepts as one text to open and close, or with `anchor` one place in it. */
+/** A view of a map or an index; the root `index.md` has the empty route. */
+function viewAddress(view: "reader" | "ebook" | "print", slug: string, route: string): string {
+  return `${bundleAddress(slug)}/${view}${route ? `/${encodePath(route)}` : ""}`;
+}
+
+/** A map or an index with its concepts as one text to open and close, or with `anchor` one place in it. */
 export function readerAddress(slug: string, map: string, anchor?: string | null): string {
-  const base = `${bundleAddress(slug)}/reader/${encodePath(map)}`;
+  const base = viewAddress("reader", slug, map);
   return anchor ? `${base}#${encodeURIComponent(anchor)}` : base;
 }
 
-/** A map as an e-book to download. */
+/** A map or an index as an e-book to download. */
 export function ebookAddress(slug: string, map: string): string {
-  return `${bundleAddress(slug)}/ebook/${encodePath(map)}`;
+  return viewAddress("ebook", slug, map);
 }
 
-/** A map laid out in pages, to print or to save as a PDF. */
+/** A map or an index laid out in pages, to print or to save as a PDF. */
 export function printAddress(slug: string, map: string): string {
-  return `${bundleAddress(slug)}/print/${encodePath(map)}`;
+  return viewAddress("print", slug, map);
 }
