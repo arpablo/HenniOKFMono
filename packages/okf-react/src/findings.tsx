@@ -8,6 +8,7 @@ import {
   countBySeverity,
 } from "@okfmono/okf/findings";
 import type { CheckedVersion } from "@okfmono/okf/check-version";
+import { COVERAGE_GAPS, type Coverage, percentOf } from "@okfmono/okf/coverage";
 import { type OlderNote, olderVersionsFor } from "@okfmono/okf/older-versions";
 import { format } from "./i18n";
 import type { OkfLabels } from "./labels-en";
@@ -295,6 +296,90 @@ export function FindingsByFile({
         );
       })}
     </div>
+  );
+}
+
+/**
+ * How complete the optional statements of a bundle are, one bar per part:
+ * described, reviewed, sourced. A bar with gaps opens and lists them, each
+ * with its key and its files. These are no findings, so no count and no
+ * filter names them. Nothing stands here for a bundle without a concept
+ * that counts.
+ */
+export function CoverageBars({
+  coverage,
+  fileHref = () => null,
+  t,
+}: {
+  /** From `coverageOf()` of `@okfmono/okf/coverage`. */
+  coverage: Coverage;
+  fileHref?: (file: string) => string | null;
+  t: OkfLabels;
+}) {
+  const C = t.coverage;
+  const all = coverage.concepts;
+  if (all === 0) return null;
+  const head = (p: Coverage["parts"][number]) => {
+    const percent = percentOf(p.complete, all);
+    return (
+      <>
+        <span className="okf-coverage__line">
+          <span className="okf-coverage__name">{C.parts[p.part]}</span>
+          <span className="okf-coverage__value">
+            {format(C.count, { n: p.complete, all })} · <strong>{percent} %</strong>
+          </span>
+        </span>
+        {/* The line above says it in words; the bar is for the eye. */}
+        <span className="okf-coverage__track" aria-hidden="true">
+          <span className="okf-coverage__fill" style={{ width: `${percent}%` }} />
+        </span>
+        <span className="okf-coverage__text">{C.texts[p.part]}</span>
+      </>
+    );
+  };
+  return (
+    <section id="coverage" className="okf-coverage" aria-labelledby="coverage-title">
+      <h2 id="coverage-title" className="okf-coverage__title">
+        {C.title}
+      </h2>
+      <p className="okf-coverage__intro">
+        {C.text}
+        {coverage.deprecated > 0 && ` ${format(C.deprecated, { n: coverage.deprecated })}`}
+      </p>
+      {coverage.parts.map((p) =>
+        p.gaps.length === 0 ? (
+          <div key={p.part} className="okf-coverage__part" data-coverage={p.part}>
+            {head(p)}
+          </div>
+        ) : (
+          <details key={p.part} className="okf-coverage__part" data-coverage={p.part}>
+            <summary className="okf-coverage__summary">
+              {head(p)}
+              <span className="okf-coverage__more">{C.show}</span>
+            </summary>
+            {p.gaps.map(({ gap, files }) => (
+              <div key={gap} className="okf-coverage__gap" data-coverage-gap={gap}>
+                <p>
+                  <span className="okf-finding__label">{C.gaps[gap]}</span>{" "}
+                  <code className="okf-finding__code">
+                    {COVERAGE_GAPS[gap].key} · {COVERAGE_GAPS[gap].rule}
+                  </code>{" "}
+                  <span className="okf-coverage__value">
+                    {files.length === 1 ? C.onePage : format(C.pages, { n: files.length })}
+                  </span>
+                </p>
+                <ul className="okf-coverage__files">
+                  {files.map((file) => {
+                    const to = fileHref(file);
+                    return <li key={file}>{to ? <a href={to}>{file}</a> : file}</li>;
+                  })}
+                </ul>
+              </div>
+            ))}
+          </details>
+        ),
+      )}
+    </section>
   );
 }
 
