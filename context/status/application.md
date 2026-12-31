@@ -4,6 +4,15 @@ What exists and since when, on the one application, its name and start, addresse
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-31: checks against other versions of OKF
+
+The switch "Check against OKF 0.1 and 0.2" of `/settings/viewer`, off at
+first, adds a section to the page of the findings of a bundle: what a reader
+of an earlier version would find (decision 194, determination MM). The switch
+"Check against the version of the bundle", off as well, has findings and
+conformance follow the declared version (decision 195, MN). Looked at
+in Chromium only.
+
 ## 2026-12-29: the welcome page with the features since 2026-12-22
 
 `/welcome` has eight chapters in place of six. The new ones introduce maps

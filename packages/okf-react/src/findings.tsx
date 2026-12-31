@@ -7,6 +7,8 @@ import {
   compareFindings,
   countBySeverity,
 } from "@okfmono/okf/findings";
+import type { CheckedVersion } from "@okfmono/okf/check-version";
+import { type OlderNote, olderVersionsFor } from "@okfmono/okf/older-versions";
 import { format } from "./i18n";
 import type { OkfLabels } from "./labels-en";
 
@@ -293,6 +295,97 @@ export function FindingsByFile({
         );
       })}
     </div>
+  );
+}
+
+/**
+ * What a reader of an earlier version of OKF would find in a bundle, one
+ * group per version: each note with its label, what it means, its keys and
+ * its files, which fold when there are several. These are no findings, so no
+ * count and no filter names them. A version without a note says so. Nothing
+ * stands here for a bundle that is checked against 0.1 itself.
+ */
+export function OlderVersions({
+  declared,
+  checked = "0.3",
+  notes,
+  fileHref = () => null,
+  t,
+}: {
+  /** The version the bundle declares, or null. */
+  declared: string | null;
+  /** The version its findings are about; only earlier ones have a group. */
+  checked?: CheckedVersion;
+  notes: OlderNote[];
+  fileHref?: (file: string) => string | null;
+  t: OkfLabels;
+}) {
+  const O = t.olderVersions;
+  const versions = olderVersionsFor(declared, checked);
+  if (versions.length === 0) return null;
+  const fileLink = (file: string) => {
+    const to = fileHref(file);
+    return to ? <a href={to}>{file}</a> : file;
+  };
+  return (
+    <section
+      id="older-versions"
+      className="okf-older-versions"
+      aria-labelledby="older-versions-title"
+    >
+      <h2 id="older-versions-title" className="okf-older-versions__title">
+        {O.title}
+      </h2>
+      <p className="okf-older-versions__text">{O.text}</p>
+      {versions.map((version) => {
+        const list = notes.filter((n) => n.version === version);
+        return (
+          <div key={version} className="okf-findings__group" data-older-version={version}>
+            <h3 className="okf-findings-by-file__title">
+              {format(version === declared ? O.declared : O.version, { version })}
+            </h3>
+            {list.length === 0 ? (
+              <p className="okf-findings__none">{O.none}</p>
+            ) : (
+              <ul className="okf-findings__list">
+                {list.map((n) => (
+                  <li key={n.code} className="okf-finding" data-older-code={n.code}>
+                    <span className="okf-finding__label">{O.codes[n.code]}</span>{" "}
+                    <code className="okf-finding__code">
+                      {n.breaks ? O.breaks : O.differs} · {n.rule}
+                    </code>
+                    <span className="okf-finding__text">
+                      {O.texts[n.code]}
+                      {n.keys.length > 0 && ` ${O.keys} `}
+                      {n.keys.map((k, i) => (
+                        <span key={k}>
+                          {i > 0 && ", "}
+                          <code>{k}</code>
+                        </span>
+                      ))}
+                    </span>
+                    {n.files.length === 1 ? (
+                      <span className="okf-finding__place">{fileLink(n.files[0])}</span>
+                    ) : (
+                      <details className="okf-finding__place">
+                        <summary className="okf-findings__summary">
+                          {format(O.files, { n: n.files.length })}
+                        </summary>
+                        <ul>
+                          {n.files.map((f) => (
+                            <li key={f}>{fileLink(f)}</li>
+                          ))}
+                        </ul>
+                      </details>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        );
+      })}
+    </section>
   );
 }
 
