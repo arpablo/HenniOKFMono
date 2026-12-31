@@ -1,9 +1,9 @@
 ---
 type: Article
 title: "OKF Is a Contract. You Don't Have to Write in It."
-description: "Part 3 of 6. Why knowledge can stay in a table or in Obsidian and still show up in the OKF Viewer, how a few lines set up the two converters, and what they cannot do yet."
+description: "Part 3 of 7. Why knowledge can stay in a table or in Obsidian and still show up in the OKF Viewer, how a few lines set up the two converters, and what they cannot do yet."
 tags: [okf, contract, converters, csv, obsidian, sources, series]
-generated: { by: claude-code/2.1.358, at: "2026-12-30T09:15:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-31T10:45:00Z" }
 ---
 
 ![A brushed steel rail with three different steel containers, a tray with a grid, a tall holder and a round tin, each hanging on the same walnut connector](images/photo-contract.jpg)
@@ -23,7 +23,7 @@ owns what.
 This article is about having both. The knowledge stays where it is
 written, and readers still get everything the OKF Viewer can do.
 
-*This is part 3 of a series of six articles on the OKF Viewer. You can
+*This is part 3 of a series of seven articles on the OKF Viewer. You can
 read it on its own. [Part 1](from-obsidian-to-a-viewer.md) tells why the
 viewer exists, and [part 2](a-library-of-bundles.md) how it grew into a
 library with many sources.*
@@ -312,9 +312,8 @@ Thank you for reading part 3. I hope you now look at that one table in
 your company with slightly different eyes. It may be closer to a small
 library than you thought.
 
-But think about what just happened. A list that sat on one person's
-drive now stands in a viewer with an address. So do the notes from a
-private vault. Who is allowed to see them? And where does a reader write
-"Zoom is not ours anymore"? In [part 4](roles-and-visibility.md) the
-library gets doors, keys and a way for readers to talk back, right at the
-paragraph they mean.
+One detail went by quickly. The software list came with two maps, one by
+task and one by owner. The same 26 tools, in two different orders. Why
+would anyone want that? In [part 4](two-tours-one-gallery.md) a painting
+for 450 million dollars hangs in two places at once, and the answer turns
+your pages into guided tours, and the tours into books.

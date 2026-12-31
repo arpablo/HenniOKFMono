@@ -1,9 +1,9 @@
 ---
 type: Article
 title: "A Warning I Wrote Once Now Shows Up Wherever It Matters"
-description: "Part 6 of 6. How the OKF Viewer goes beyond plain OKF with safety messages, reading paths, embedded texts and pages with a lasting name, and the three ideas I am thinking about next."
+description: "Part 7 of 7. How the OKF Viewer goes beyond plain OKF with safety messages, reading paths, embedded texts and pages with a lasting name, and the three ideas I am thinking about next."
 tags: [okf, hazards, maps, embeds, concepts, translations, extensions, outlook, series]
-generated: { by: claude-code/2.1.358, at: "2026-12-29T11:50:00Z" }
+generated: { by: claude-code/2.1.358, at: "2026-12-31T10:45:00Z" }
 ---
 
 ![A brushed steel card drawer with a walnut handle, pulled open, one blank card standing above the others, a steel fountain pen with a walnut grip beside it](images/photo-drawer.jpg)
@@ -22,11 +22,12 @@ that lives in one place and shows up in many. A page that keeps its name
 when it moves or appears in another language. And at the end, the ideas I
 am thinking about next.
 
-*This is part 6 of a series of six articles on the OKF Viewer. You can
+*This is part 7 of a series of seven articles on the OKF Viewer. You can
 read it on its own. The earlier parts tell why the viewer
 [exists](from-obsidian-to-a-viewer.md), how it became a
 [library](a-library-of-bundles.md), how it takes in knowledge
-[written elsewhere](okf-as-a-contract.md), how it learned
+[written elsewhere](okf-as-a-contract.md), how [maps](two-tours-one-gallery.md)
+lead through it, how it learned
 [who is reading](roles-and-visibility.md), and how
 [AI agents](agents-and-search.md) got their own door.*
 
@@ -88,18 +89,10 @@ the path through them changes.
 
 ![A page read along the map, with the contents of the map on the left](images/map-reading.png)
 
-Sometimes you want the whole path in one go. **Read as one text** opens the
-map as a single page, with every step folding open in its place.
-
-And sometimes the machine stands in a kitchen without a computer. **Download
-as e-book** turns the map into an EPUB file with its pictures and safety
-messages. You read it in Apple Books, on most e-readers or on a Kindle,
-without the viewer and without a network.
-
-![The reader of the map Your first espresso, with the button Download as e-book at the top](images/map-ebook.png)
-
-The book is a copy and does not follow later changes. So its first page
-names the day it was made and links back to the current map.
+The whole path also opens as one text, and it can leave the viewer as an
+e-book or a PDF, with its safety messages. That helps when the machine
+stands in a kitchen without a computer. [Part 4](two-tours-one-gallery.md)
+takes such paths through a gallery of paintings.
 
 # Write once, show everywhere
 
@@ -179,7 +172,7 @@ stay in step with a library on a server? I do not have the answers yet.
 
 # Thank you for reading
 
-Thank you for coming along on the whole journey. Six parts ago, all I
+Thank you for coming along on the whole journey. Seven parts ago, all I
 had was a folder of Markdown files in Obsidian and a question I could not
 answer at a glance. Can I trust this page? Since then the viewer has
 become a library with folders, doors, comments, a door for agents and

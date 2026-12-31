@@ -4,6 +4,12 @@ What exists and since when, on the bundles of `manuals/`, articles, screenshots,
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2026-12-31: a series of seven articles
+
+`manuals/introducing-okf-viewer` has a new part 4, `two-tours-one-gallery.md`,
+on maps with My Virtual Gallery as its example (decision 198, determination
+MQ). The former parts 4 to 6 are parts 5 to 7.
+
 ## 2026-12-28: the handbook for developers
 
 `manuals/developer-handbook` has 54 pages in folders by topic and four maps

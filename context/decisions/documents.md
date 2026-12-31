@@ -118,6 +118,12 @@ The rules for entries and the list of all of them are in
    and their pages have new addresses without a redirect. The specifications
    and the series of articles stay bundles of their own. Replaces the
    separate bundles of the decisions 141 and 153. Determination LV.
+198. **An article on maps** (2026-12-31). The user: after "OKF Is a
+    Contract. You Don't Have to Write in It." comes a chapter that explains
+    the map with My Virtual Gallery as its example. The index reaches every
+    concept, a map adds another order of reading. It names the advantages,
+    the reader, the e-book and the PDF, reads well and has a title that
+    draws readers. Determination MQ.
 
 ## Determined by Claude, confirmed
 
@@ -388,3 +394,12 @@ On 2026-12-08, confirmed with decision 41:
   `publishing` is dissolved. `INSTALL.md` only leads to the pages. The
   comparison with Obsidian moved to `introducing-okf-viewer`, and the
   list of every feature is gone, since the welcome page has it.
+- **MQ. How the article on maps is laid out** (2026-12-31, unconfirmed).
+  Decision 198. It is part 4 of seven, `two-tours-one-gallery.md`, "The $450 Million
+  Painting That Hangs in Two Places at Once", and the former parts 4 to 6 move
+  up by one, with their files unchanged. The Salvator Mundi stands in both
+  maps of the gallery and carries the text. Part 3 teases it, and it takes
+  over the look at accounts from part 3. Part 7 keeps the reading path as an
+  extension and leaves the reader and the e-book to part 4. The gallery is not
+  in this repository, so `manual-screenshots.mjs` does not take the four
+  screenshots `gallery-*.png`.
