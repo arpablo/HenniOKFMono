@@ -8,7 +8,7 @@ The newest state stands first. The list of all entries is in
 
 Margins, type, line spacing, the parts of the book and the page breaks can be
 set beside the pages and, as the start for everybody, at `/settings/print`
-(decision 195, determination MN), step two of three. The backup holds
+(decision 196, determination MO), step two of three. The backup holds
 `print.json`. Printed in WebKitGTK in A5 and A4 with own, narrow and wide
 margins, without a white page. The user confirmed the print of step one. Open:
 a PDF without the dialog in the desktop application.

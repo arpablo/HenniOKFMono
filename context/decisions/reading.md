@@ -163,11 +163,11 @@ On 2026-12-06:
      application. After seeing a sample: a finer header and footer, links
      neither blue nor underlined, and as an option left and right pages with
      margins to match. Determination ML.
-195. **The layout of a PDF is set in the interface** (2026-12-31). The user
+196. **The layout of a PDF is set in the interface** (2026-12-31). The user
      confirmed that the print is right and with it the second step of
      decision 193: page size, margins, type, header and footer and structure
      can be set, with a default of the admin and a choice of the reader.
-     Determination MN.
+     Determination MO.
 
 ## Determined by Claude, confirmed
 
@@ -483,8 +483,8 @@ On 2026-12-08, confirmed with decision 47:
   over a thin line, below it the page number. The title page shows the image
   the e-book has on its cover. The feature `pdf` is on by default and needs
   `reader`.
-- **MN. Where the layout of a PDF is set and which choice counts** (decision
-  195, 2026-12-31, unconfirmed). The print view has a panel **Layout**, and
+- **MO. Where the layout of a PDF is set and which choice counts** (decision
+  196, 2026-12-31, unconfirmed). The print view has a panel **Layout**, and
   the settings have the tile **PDF layout** in the area Viewer, with the right
   `extensions` and pictures of its own in all layouts but Playground. The
   address comes first, then the cookie `okf-print` of the browser, then
