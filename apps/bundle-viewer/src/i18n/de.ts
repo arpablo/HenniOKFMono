@@ -556,6 +556,8 @@ export const de: Texts = {
     band: "OKF-Bundles|Vertrauensstufen|Herkunft|Volltextsuche|Ordner|Git-Quellen|Tag-Wolke|Graph|Maps|eBooks|Obsidian|CSV|Kommentare|MCP|Passkeys|Layouts",
     rolesTitle: "Wo fängst du an?",
     rolesText: "Wähl, was zu dir passt. Du siehst, was du tun kannst und wo es losgeht.",
+    toIntroduction: "Neu bei OKF? Hier stehen die Grundlagen in einfachen Worten",
+    toNews: "Grundlagen und Neues",
     rolesLegend: "Ich bin",
     rolesGuide: "Hier geht's los",
     roles: {

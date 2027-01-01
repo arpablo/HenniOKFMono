@@ -897,7 +897,7 @@ describe("the folders in the data directory", () => {
 
 // Reading every example bundle takes seconds on a slow machine.
 describe("the examples", { timeout: 30_000 }, () => {
-  it("are one library of eighteen bundles in five folders, the bundles of the repository among them", async () => {
+  it("are one library of nineteen bundles in five folders, the bundles of the repository among them", async () => {
     process.env.OKF_LIBRARY = path.join(__dirname, "../../../examples/library.json");
     process.env.OKF_DATA = tempDir("bundle-viewer-examples");
     const state = await currentLibrary();
@@ -921,6 +921,7 @@ describe("the examples", { timeout: 30_000 }, () => {
       "okf-structured-concept-profile",
       "okf-viewer-documentation",
       "okf-viewer-extensions",
+      "welcome-to-the-okf-viewer",
     ]);
     const tree = new FolderTree(state.folders, new Set(state.bundles.map((b) => b.slug)));
     expect(tree.orphans()).toEqual([]);

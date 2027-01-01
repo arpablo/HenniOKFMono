@@ -9,6 +9,8 @@ import { WelcomeMotion } from "../../components/welcome-motion";
 import { getTexts } from "../../i18n/server";
 import { CONNECT_PATH, connectPrompt } from "../../lib/connect-guide";
 import { INSTALL_PATH, installPrompt } from "../../lib/install-guide";
+import { bundleAddress } from "../../lib/addresses";
+import { loadLibrary } from "../../lib/load";
 import { SHIPPED_LAYOUTS } from "../../lib/shipped-layouts";
 import {
   CHAPTERS,
@@ -16,6 +18,7 @@ import {
   FIGURES,
   GROUPS,
   INSTALL_SECTION,
+  INTRODUCTION,
   ROLES,
   TIERS,
   named,
@@ -50,6 +53,10 @@ export default async function Welcome() {
   const looks = new Intl.ListFormat(locale === "en" ? "en-GB" : locale).format(
     SHIPPED_LAYOUTS.map((s) => s.name),
   );
+  // Only when this library holds the bundle and shows it to the visitor.
+  const loaded = await loadLibrary(locale);
+  const introduced =
+    loaded.state === "ready" && loaded.library.bundles.some((b) => b.slug === INTRODUCTION);
   const sent = await headers();
   const base = baseAddress(
     new Request(`http://${sent.get("host") ?? "localhost"}`, { headers: new Headers(sent) }),
@@ -199,6 +206,12 @@ export default async function Welcome() {
             {w.rolesTitle}
           </h2>
           <p className="welcome-sentence">{w.rolesText}</p>
+          {introduced && (
+            <Link href={bundleAddress(INTRODUCTION)} className="welcome-role-panel__guide">
+              {w.toIntroduction}
+              <span aria-hidden="true">→</span>
+            </Link>
+          )}
         </header>
         <fieldset className="welcome-roles__choice" data-welcome-appear>
           <legend className="sr-only">{w.rolesLegend}</legend>
@@ -353,6 +366,14 @@ export default async function Welcome() {
               {w.toApp}
               <span aria-hidden="true">→</span>
             </Link>
+            {introduced && (
+              <Link
+                href={bundleAddress(INTRODUCTION)}
+                className="welcome-button welcome-button--quiet"
+              >
+                {w.toNews}
+              </Link>
+            )}
             <Link href="/about" className="welcome-button welcome-button--quiet">
               {w.about}
             </Link>

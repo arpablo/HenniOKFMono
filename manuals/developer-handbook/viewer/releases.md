@@ -3,7 +3,7 @@ type: Guide
 title: Releases and images
 description: How a release is made, what it holds, how the images are built and which check runs when.
 tags: [releases, docker, workflows]
-generated: { by: claude-code/2.1.358, at: "2026-12-29T18:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-01T12:30:00Z" }
 ---
 
 # Two kinds of versions
@@ -14,6 +14,15 @@ generated: { by: claude-code/2.1.358, at: "2026-12-29T18:00:00Z" }
 | Tested | on Linux, in Chromium | also on Windows, in Firefox and WebKit, and with up to 50,000 pages |
 | Image for | `amd64` | `amd64` and `arm64` |
 | Suits | a server that follows the development | everyone else |
+
+# Before a release
+
+Write what is new for the people who use the viewer. The page `whats-new.md` of the
+bundle `manuals/welcome-to-the-okf-viewer` gets an entry at the top, with the
+version, the date, one sentence and three to five features, each with a link to its
+page in the documentation. The `index.md` of that bundle names the newest release, and
+a test compares the two. Merge this together with the last change before the release,
+so that the release holds it.
 
 # Making a release
 

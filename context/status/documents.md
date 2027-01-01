@@ -4,6 +4,14 @@ What exists and since when, on the bundles of `manuals/`, articles, screenshots,
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2027-01-01: an entry point with what is new
+
+`manuals/welcome-to-the-okf-viewer` explains OKF and SCP in plain words, leads
+to the documentation and tells what is new in each release (decision 201,
+determination MT). The welcome page links to it. An admin of a library that
+already exists sorts it into a folder at `/settings/folders` and puts it in
+focus.
+
 ## 2026-12-31: a series of seven articles
 
 `manuals/introducing-okf-viewer` has a new part 4, `two-tours-one-gallery.md`,

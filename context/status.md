@@ -65,6 +65,7 @@ topic, and its row at the top of the list below.
 | Date | Entry | File |
 | --- | --- | --- |
 | 2027-01-01 | a slider for the size of the tiles | [look](status/look.md) |
+| 2027-01-01 | an entry point with what is new | [documents](status/documents.md) |
 | 2026-12-31 | a series of seven articles | [documents](status/documents.md) |
 | 2026-12-31 | how complete a bundle is | [application](status/application.md) |
 | 2026-12-31 | checks against other versions of OKF | [application](status/application.md) |
