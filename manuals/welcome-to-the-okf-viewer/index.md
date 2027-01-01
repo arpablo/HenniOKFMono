@@ -5,10 +5,6 @@ description: Start here. What OKF and SCP are in plain words, the way to the rig
 license: Apache-2.0
 ---
 
-# Welcome to the OKF Viewer
-
-![A steel signpost with three blank signs on a walnut base, a steel desk bell beside it](images/photo-signpost.jpg)
-
 The OKF Viewer is a website for knowledge. It shows pages that say who wrote
 them and who checked them, and it lets people and AI assistants read the same
 pages. You need no account to look around.
@@ -20,6 +16,8 @@ pages. You need no account to look around.
 | **read, search and comment** | [What is OKF?](what-is-okf.md) | the [User Manual](https://okfviewer.henrietteeinstein.cloud/bundles/okf-viewer-documentation/read/user-manual) |
 | **run a viewer** for yourself or your team | [Up and Running](https://okfviewer.henrietteeinstein.cloud/bundles/okf-viewer-documentation/read/up-and-running) | the [Admin Handbook](https://okfviewer.henrietteeinstein.cloud/bundles/okf-viewer-documentation/read/admin-handbook) |
 | **build or change something** | [What is OKF?](what-is-okf.md) and [What is SCP?](what-is-scp.md) | the [Developer Handbook](https://okfviewer.henrietteeinstein.cloud/bundles/developer-handbook) |
+
+![A steel signpost with three blank signs on a walnut base, a steel desk bell beside it](images/photo-signpost.jpg)
 
 # Pages
 
