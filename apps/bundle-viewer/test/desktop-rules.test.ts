@@ -1,7 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { closeUsers } from "@okfmono/okf-accounts/users";
 import { asVisitor } from "@okfmono/okf-next/bundle-visibility";
+import { resetInstanceSetup } from "@okfmono/okf-next/instance";
 import { search } from "@okfmono/okf-index/search";
 import { ownFindings } from "@okfmono/okf-index/rule-pages";
 import { cleanUp, tempDir, writeFiles } from "../../../test-support/helpers";
@@ -40,6 +42,9 @@ beforeEach(async () => {
 
 afterEach(() => {
   resetLibrary();
+  // Windows removes no file that is open.
+  closeUsers();
+  resetInstanceSetup();
   vi.unstubAllEnvs();
   cleanUp();
 });
