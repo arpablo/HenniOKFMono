@@ -688,7 +688,7 @@ export const en = {
       reading: {
         title: "Reading",
         items:
-          "Bundles as a website: contents, breadcrumb, Previous and Next|A head that stays: title, trust badge and tools remain in view while the text scrolls, or fold to one line|Folders: up to three levels, each with a cover image and a description|In focus: one bundle or one map at the top of the start page|Page details: sources, provenance, front matter and the pages that link here, unchanged as you turn the pages|Related pages: up to three pages close in meaning below a text, with the search by meaning turned on|Large images: a click opens them|On the phone: contents and details slide in from the sides|Two languages: the interface in English and German",
+          "Bundles as a website: contents, breadcrumb, Previous and Next|A head that stays: title, trust badge and tools remain in view while the text scrolls, or fold to one line|Folders: up to three levels, each with a cover image and a description|Size of the tiles: a slider puts more of them into a row|In focus: one bundle or one map at the top of the start page|Page details: sources, provenance, front matter and the pages that link here, unchanged as you turn the pages|Related pages: up to three pages close in meaning below a text, with the search by meaning turned on|Large images: a click opens them|On the phone: contents and details slide in from the sides|Two languages: the interface in English and German",
       },
       finding: {
         title: "Finding",
@@ -698,7 +698,7 @@ export const en = {
       trust: {
         title: "Trust",
         items:
-          "Trust badge: human-reviewed, machine-confirmed or unverified|Lifecycle: draft, deprecated with its replacement, due for review|Findings: what in a bundle does not follow OKF 0.3, file by file",
+          "Trust badge: human-reviewed, machine-confirmed or unverified|Lifecycle: draft, deprecated with its replacement, due for review|Findings: what in a bundle does not follow OKF 0.3, file by file|Changed sources: a notice when a page it is based on changed after the check",
       },
       together: {
         title: "Working together",
@@ -709,7 +709,7 @@ export const en = {
         title: "Extensions",
         note: "The admin switches each one on or off.",
         items:
-          "Maps: reading paths of their own through a bundle|Reader: a whole map or the whole contents of a bundle as one text whose pages open and close in place|E-books: a whole map as an EPUB file to take along, with cover, contents, pictures and safety messages|PDFs: a whole map laid out in pages to print or save, in a layout you can set|Skills and plugins: skills from a bundle for Claude Code and Codex, once an admin approved them|Hazards: safety messages as boxes on every page they belong to, and with every text that is shown elsewhere|Embeds: a text written once and shown on several pages|Vocabulary: what a type or a tag means, and one list for all its names across the bundles|Concepts with an id: copies, translations and newer revisions of a page",
+          "Maps: reading paths of their own through a bundle|Reader: a whole map or the whole contents of a bundle as one text whose pages open and close in place|E-books: a whole map as an EPUB file to take along, with cover, contents, pictures and safety messages|PDFs: a whole map laid out in pages to print or save, in a layout you can set|Skills and plugins: skills from a bundle for Claude Code and Codex, once an admin approved them|Hazards: safety messages as boxes on every page they belong to, and with every text that is shown elsewhere|Embeds: a text written once and shown on several pages|Vocabulary: what a type or a tag means, and one list for all its names across the bundles|Rules: what the pages of a bundle need, such as a source on every recipe, for one bundle or for all|Concepts with an id: copies, translations and newer revisions of a page",
       },
       agents: {
         title: "AI agents",
@@ -724,7 +724,7 @@ export const en = {
       look: {
         title: "Look and operation",
         items:
-          "Looks to choose from: {looks}|Editor: colours, fonts, corners, badges, buttons and safety messages of your own|Own choice: everyone with an account picks a look for themselves|Per folder and bundle: a layout of its own, such as one made for recipes|Layouts in code: a folder with colours, rules and pictures, with a guide for developers|Runs anywhere: on your computer with Node.js, or on a server with Docker|Daily backup: with every setting, part of the Docker setup for a server",
+          "Looks to choose from: {looks}|Editor: colours, fonts, corners, badges, buttons and safety messages of your own|Own choice: everyone with an account picks a look for themselves|Per folder and bundle: a layout of its own, such as one made for recipes|Layouts in code: a folder with colours, rules and pictures, with a guide for developers|Runs anywhere: on your computer with Node.js, or on a server with Docker|Desktop app: one bundle on macOS, Windows or Linux, without an account or a server|Daily backup: with every setting, part of the Docker setup for a server",
       },
     },
     connect: {

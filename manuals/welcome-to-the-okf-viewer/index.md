@@ -28,8 +28,8 @@ pages. You need no account to look around.
 
 # The newest release
 
-It is **0.6.0** of December 31, 2026. It saves a map as a PDF
-and shows how complete a bundle is. [What's new](whats-new.md) tells more, and
+It is **0.7.0** of January 1, 2027. It brings the viewer to your computer
+as an app and checks a bundle against rules of your own. [What's new](whats-new.md) tells more, and
 what came before.
 
 # About this bundle
