@@ -594,6 +594,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | MX | How a rule page is read and what it finds | [profile](decisions/profile.md) |
 | MY | How shared rules count | [profile](decisions/profile.md) |
 | MZ | Where rules are described | [documents](decisions/documents.md) |
+| NB | The desktop app carries the version of the release | [operation](decisions/operation.md) |
 | NA | How the desktop app loads a rule bundle | [operation](decisions/operation.md) |
 | MA | Where the focus goes when a link leads into the reader | [reading](decisions/reading.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |

@@ -692,7 +692,7 @@ export const de: Texts = {
       reading: {
         title: "Lesen",
         items:
-          "Bundles als Website: Inhalt, Pfad zur Seite, Zurück und Weiter|Fester Seitenkopf: Titel, Vertrauensabzeichen und Werkzeuge bleiben beim Scrollen im Blick oder klappen auf eine Zeile ein|Ordner: bis zu drei Ebenen, jeder mit Titelbild und Beschreibung|Im Fokus: ein Bundle oder eine Map oben auf der Startseite|Seitendetails: Quellen, Herkunft, Front Matter und die Seiten, die hierher verweisen, beim Blättern unverändert|Verwandte Seiten: bis zu drei Seiten mit ähnlichem Inhalt unter dem Text, wenn die Suche nach Bedeutung eingeschaltet ist|Große Bilder: ein Klick öffnet sie|Auf dem Handy: Inhalt und Angaben schieben sich von der Seite herein|Zwei Sprachen: die Oberfläche auf Deutsch und Englisch",
+          "Bundles als Website: Inhalt, Pfad zur Seite, Zurück und Weiter|Fester Seitenkopf: Titel, Vertrauensabzeichen und Werkzeuge bleiben beim Scrollen im Blick oder klappen auf eine Zeile ein|Ordner: bis zu drei Ebenen, jeder mit Titelbild und Beschreibung|Größe der Kacheln: ein Schieberegler bringt mehr davon in eine Reihe|Im Fokus: ein Bundle oder eine Map oben auf der Startseite|Seitendetails: Quellen, Herkunft, Front Matter und die Seiten, die hierher verweisen, beim Blättern unverändert|Verwandte Seiten: bis zu drei Seiten mit ähnlichem Inhalt unter dem Text, wenn die Suche nach Bedeutung eingeschaltet ist|Große Bilder: ein Klick öffnet sie|Auf dem Handy: Inhalt und Angaben schieben sich von der Seite herein|Zwei Sprachen: die Oberfläche auf Deutsch und Englisch",
       },
       finding: {
         title: "Finden",
@@ -702,7 +702,7 @@ export const de: Texts = {
       trust: {
         title: "Vertrauen",
         items:
-          "Vertrauensabzeichen: von Menschen geprüft, maschinell bestätigt oder ungeprüft|Lebenszyklus: Entwurf, veraltet mit Nachfolger, Prüfung fällig|Befunde: was in einem Bundle nicht OKF 0.3 folgt, Datei für Datei",
+          "Vertrauensabzeichen: von Menschen geprüft, maschinell bestätigt oder ungeprüft|Lebenszyklus: Entwurf, veraltet mit Nachfolger, Prüfung fällig|Befunde: was in einem Bundle nicht OKF 0.3 folgt, Datei für Datei|Geänderte Quellen: ein Hinweis, wenn sich eine Seite, auf die sich der Text stützt, nach der Prüfung geändert hat",
       },
       together: {
         title: "Zusammenarbeiten",
@@ -713,7 +713,7 @@ export const de: Texts = {
         title: "Erweiterungen",
         note: "Der Admin schaltet jede einzeln ein oder aus.",
         items:
-          "Maps: eigene Lesewege durch ein Bundle|Reader: eine ganze Map oder der ganze Inhalt eines Bundles als ein Text, dessen Seiten an Ort und Stelle auf- und zuklappen|eBooks: eine ganze Map als EPUB-Datei zum Mitnehmen, mit Titelbild, Inhalt, Bildern und Gefahrenhinweisen|PDFs: eine ganze Map in Seiten gesetzt, zum Drucken oder Speichern, in einem einstellbaren Layout|Skills und Plugins: Skills aus einem Bundle für Claude Code und Codex, sobald ein Admin sie freigegeben hat|Gefahrenhinweise: Warnungen als Box auf jeder Seite, zu der sie gehören, und bei jedem Text, der anderswo gezeigt wird|Einbettungen: ein Text, einmal geschrieben und auf mehreren Seiten gezeigt|Vokabular: was ein Typ oder ein Tag bedeutet, und eine Liste für alle seine Namen über die Bundles hinweg|Konzepte mit Kennung: Kopien, Übersetzungen und neuere Fassungen einer Seite",
+          "Maps: eigene Lesewege durch ein Bundle|Reader: eine ganze Map oder der ganze Inhalt eines Bundles als ein Text, dessen Seiten an Ort und Stelle auf- und zuklappen|eBooks: eine ganze Map als EPUB-Datei zum Mitnehmen, mit Titelbild, Inhalt, Bildern und Gefahrenhinweisen|PDFs: eine ganze Map in Seiten gesetzt, zum Drucken oder Speichern, in einem einstellbaren Layout|Skills und Plugins: Skills aus einem Bundle für Claude Code und Codex, sobald ein Admin sie freigegeben hat|Gefahrenhinweise: Warnungen als Box auf jeder Seite, zu der sie gehören, und bei jedem Text, der anderswo gezeigt wird|Einbettungen: ein Text, einmal geschrieben und auf mehreren Seiten gezeigt|Vokabular: was ein Typ oder ein Tag bedeutet, und eine Liste für alle seine Namen über die Bundles hinweg|Regeln: was die Seiten eines Bundles brauchen, etwa eine Quelle bei jedem Rezept, für ein Bundle oder für alle|Konzepte mit Kennung: Kopien, Übersetzungen und neuere Fassungen einer Seite",
       },
       agents: {
         title: "KI-Agenten",
@@ -728,7 +728,7 @@ export const de: Texts = {
       look: {
         title: "Aussehen und Betrieb",
         items:
-          "Layouts zur Wahl: {looks}|Editor: eigene Farben, Schriften, Ecken, Abzeichen, Knöpfe und Sicherheitshinweise|Eigene Wahl: wer ein Konto hat, wählt ein Layout für sich|Je Ordner und Bundle: ein eigenes Layout, etwa ein Kochbuch für Rezepte|Layouts im Code: ein Ordner mit Farben, Regeln und Bildern, dazu eine Anleitung für Entwickler|Läuft überall: auf deinem Rechner mit Node.js oder auf einem Server mit Docker|Tägliche Sicherung: mit allen Einstellungen, Teil der Docker-Einrichtung für einen Server",
+          "Layouts zur Wahl: {looks}|Editor: eigene Farben, Schriften, Ecken, Abzeichen, Knöpfe und Sicherheitshinweise|Eigene Wahl: wer ein Konto hat, wählt ein Layout für sich|Je Ordner und Bundle: ein eigenes Layout, etwa ein Kochbuch für Rezepte|Layouts im Code: ein Ordner mit Farben, Regeln und Bildern, dazu eine Anleitung für Entwickler|Läuft überall: auf deinem Rechner mit Node.js oder auf einem Server mit Docker|Desktop-App: ein Bundle unter macOS, Windows oder Linux, ohne Konto und ohne Server|Tägliche Sicherung: mit allen Einstellungen, Teil der Docker-Einrichtung für einen Server",
       },
     },
     connect: {

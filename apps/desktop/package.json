@@ -1,7 +1,7 @@
 {
   "name": "@okfmono/desktop",
   "productName": "OKF Viewer",
-  "version": "0.1.0",
+  "version": "0.7.0",
   "private": true,
   "description": "The OKF Viewer as a desktop application: Electron runs the bundle viewer without a network port",
   "license": "Apache-2.0",

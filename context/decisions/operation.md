@@ -95,6 +95,11 @@ On 2026-12-08, confirmed with decision 47:
 
 ## Determined by Claude, unconfirmed
 
+- **NB. The desktop app carries the version of the release** (2027-01-01,
+  unconfirmed). `apps/desktop/package.json` and its lock file name the version of
+  the newest entry of `whats-new.md`, and `tests/manuals.test.ts` compares them.
+  The MCP server of the app names it too. Until then both said 0.1.0. The
+  viewer itself still takes its version from the tag in Git.
 - **NA. How the desktop app loads a rule bundle** (2027-01-01, unconfirmed).
   Decision 205. One rule bundle, a folder or a zip file, counts for every bundle
   that is opened and is kept across starts, also when the open bundle is closed.

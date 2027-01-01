@@ -3,12 +3,25 @@ type: Guide
 title: What's new
 description: Every release of the OKF Viewer and its new features, the newest first.
 tags: [releases, features]
-generated: { by: claude-code/2.1.358, at: "2027-01-01T12:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-01T18:15:00Z" }
 ---
 
 Each release stands here with its most important features. The page of a release
 on GitHub holds the full list, the files to install and what to know before an
 update.
+
+# 0.7.0, January 1, 2027
+
+The viewer becomes an app for your computer, and you decide what a good page
+needs.
+
+- [The desktop app](https://okfviewer.henrietteeinstein.cloud/bundles/okf-viewer-documentation/read/installing/desktop-app). Open a folder or a zip file on macOS, Windows or Linux, without an account or a server.
+- [Rules of your own](https://okfviewer.henrietteeinstein.cloud/bundles/okf-viewer-documentation/read/writing/findings#rules-of-your-own). A page says what others need, such as a source on every recipe, and the findings name what is missing. They can count [for all bundles](https://okfviewer.henrietteeinstein.cloud/bundles/okf-viewer-documentation/read/running/rules).
+- [Write a Rule](https://okfviewer.henrietteeinstein.cloud/bundles/developer-handbook/read/write-a-rule). A new part of the Developer Handbook, with examples to copy.
+- [A changed source](https://okfviewer.henrietteeinstein.cloud/bundles/okf-viewer-documentation/read/reading/trust-and-lifecycle#when-a-source-has-changed). A page says when a page it is based on changed after the check.
+- [Smaller tiles](https://okfviewer.henrietteeinstein.cloud/bundles/okf-viewer-documentation/read/reading/start-page). A slider puts more tiles into a row.
+
+[Release 0.7.0 on GitHub](https://github.com/arpablo/HenniOKFMono/releases/tag/v0.7.0)
 
 # 0.6.0, December 31, 2026
 

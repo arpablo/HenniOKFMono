@@ -22,6 +22,7 @@ import { configureInstance } from "@okfmono/okf-next/instance";
 import { serveMcpOverStdio } from "@okfmono/okf-next/mcp-stdio";
 import { bundleRootOf } from "@okfmono/okf-sources/load";
 import { parseLibraryFile } from "../../bundle-viewer/src/lib/library-file";
+import app from "../package.json" with { type: "json" };
 import { DESKTOP_RULES } from "../../bundle-viewer/src/lib/desktop-rules";
 
 const NAME = "OKF Viewer";
@@ -68,7 +69,7 @@ async function main(): Promise<void> {
   configureLibrary(data);
   await serveMcpOverStdio({
     name: "okf-viewer",
-    version: "0.1.0",
+    version: app.version,
     instructions: fs.existsSync(path.join(data, "index.sqlite"))
       ? undefined
       : "The OKF Viewer has not built its index yet: open the application once.",

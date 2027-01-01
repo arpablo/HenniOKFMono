@@ -141,4 +141,12 @@ describe("manuals/welcome-to-the-okf-viewer", () => {
       `**${newest![1]}** of ${newest![2]}.`,
     );
   });
+
+  it("gives the desktop app the version of the newest release", () => {
+    const newest = /^# (\d+\.\d+\.\d+), /m.exec(read("whats-new.md"))?.[1];
+    for (const file of ["package.json", "package-lock.json"]) {
+      const text = fs.readFileSync(path.join(MANUALS, "../apps/desktop", file), "utf8");
+      expect((JSON.parse(text) as { version: string }).version, file).toBe(newest);
+    }
+  });
 });
