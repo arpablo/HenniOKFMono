@@ -554,6 +554,8 @@ export const en = {
     band: "OKF bundles|Trust tiers|Provenance|Full-text search|Folders|Git sources|Tag cloud|Graph|Maps|E-books|Obsidian|CSV|Comments|MCP|Passkeys|Layouts",
     rolesTitle: "Where do you start?",
     rolesText: "Pick what fits you. You see what you can do and where it begins.",
+    toIntroduction: "New to OKF? Start with the basics in plain words",
+    toNews: "Basics and what's new",
     rolesLegend: "I am",
     rolesGuide: "Start here",
     roles: {

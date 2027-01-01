@@ -9,7 +9,7 @@ import { scpReader } from "@okfmono/okf-scp/scp";
 
 /**
  * The bundles of the repository under manuals/, read with its reading core:
- * the documentation of the OKF Viewer, the articles that introduce it,
+ * the entry point for newcomers, the documentation of the OKF Viewer, the articles that introduce it,
  * the draft of the Structured Concept Profile, the extension types of the
  * viewer and the handbook for developers. Each is a conformant OKF 0.3 bundle
  * without any finding, in which every page is listed in the index.md of its
@@ -17,6 +17,12 @@ import { scpReader } from "@okfmono/okf-scp/scp";
  */
 
 const BUNDLES = [
+  {
+    dir: "manuals/welcome-to-the-okf-viewer",
+    title: "Welcome to the OKF Viewer",
+    pages: 5,
+    license: "Apache-2.0",
+  },
   {
     dir: "manuals/okf-viewer-documentation",
     title: "OKF Viewer Documentation",
@@ -89,5 +95,50 @@ describe.each(BUNDLES)("$dir as OKF 0.3 bundle", ({ dir, title, pages, license }
       const index = fs.readFileSync(path.join(ROOT, dir, "index.md"), "utf8");
       expect(index, page.file).toContain(`(${path.posix.basename(page.file)})`);
     }
+  });
+});
+
+/**
+ * The entry point links to the documentation on the public viewer, not within
+ * the bundle, so the reading core cannot check these links: a page that moves
+ * in `manuals/` must move there too.
+ */
+describe("manuals/welcome-to-the-okf-viewer", () => {
+  const MANUALS = fileURLToPath(new URL("../manuals", import.meta.url));
+  const ENTRY = path.join(MANUALS, "welcome-to-the-okf-viewer");
+  const read = (file: string) => fs.readFileSync(path.join(ENTRY, file), "utf8");
+
+  it("links only to pages and sections of the documentation that exist", () => {
+    // Bundles of the public viewer that lie in the repository of the examples.
+    const elsewhere = new Set(["fina-scp-combined"]);
+    const address =
+      /https:\/\/okfviewer\.henrietteeinstein\.cloud\/bundles\/([^/)#\s]+)(?:\/read\/([^)#\s]+))?(?:#([^)\s]+))?\)/g;
+    let links = 0;
+    for (const file of fs.readdirSync(ENTRY).filter((f) => f.endsWith(".md"))) {
+      for (const [link, slug, route, section] of read(file).matchAll(address)) {
+        links++;
+        if (elsewhere.has(slug)) continue;
+        const target = path.join(MANUALS, slug, `${route ?? "index"}.md`);
+        expect(fs.existsSync(target), `${file}: ${link}`).toBe(true);
+        if (!section) continue;
+        const sections = [...fs.readFileSync(target, "utf8").matchAll(/^#+ (.+)$/gm)].map(
+          ([, title]) =>
+            title
+              .toLowerCase()
+              .replace(/[^a-z0-9 -]/g, "")
+              .replaceAll(" ", "-"),
+        );
+        expect(sections, `${file}: ${link}`).toContain(section);
+      }
+    }
+    expect(links).toBeGreaterThan(30);
+  });
+
+  it("names the newest release of What's new on its start page", () => {
+    const newest = /^# (\d+\.\d+\.\d+), (.+)$/m.exec(read("whats-new.md"));
+    expect(newest).not.toBeNull();
+    expect(read("index.md").replace(/\s+/g, " ")).toContain(
+      `**${newest![1]}** of ${newest![2]}.`,
+    );
   });
 });

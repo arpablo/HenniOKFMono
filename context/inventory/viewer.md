@@ -23,7 +23,7 @@
 | `src/lib/addresses.ts` | `bundleAddress`, `pageAddress`, `findingsAddress`, `conceptAddress`, `mapParam`, `PageGraph`, `pageGraphParam`, `pageGraphAddress`, `graphAddress`, `tagsAddress`, `tagAddress`, `typesAddress`, `typeAddress`, `mediaAddress`, `localGraphAddress`, `folderAddress`, `folderImageAddress`, `FOLDER_PHOTO`, `LIBRARY_PHOTO`, `SOURCES_PATH`, `FOLDERS_PATH`, `folderSettingsAddress` |
 | `src/lib/images.ts` | `imageType` by the first bytes |
 | `src/lib/shell.ts` | the texts of the shell without a custom variant: `shellDefaults` |
-| `src/lib/welcome.ts` | the fixed parts of the welcome page: `WELCOME_PATH`, `WELCOME_COOKIE`, `WELCOME_COOKIE_VALUE`, `WELCOME_COOKIE_MAX_AGE`, `END_IMAGE`, `TIERS`, `CHAPTERS`, `ROLES`, `FIGURES`, `GROUPS`, `INSTALL_SECTION`, `named`, `parts` |
+| `src/lib/welcome.ts` | the fixed parts of the welcome page: `WELCOME_PATH`, `WELCOME_COOKIE`, `WELCOME_COOKIE_VALUE`, `WELCOME_COOKIE_MAX_AGE`, `END_IMAGE`, `TIERS`, `CHAPTERS`, `ROLES`, `FIGURES`, `GROUPS`, `INSTALL_SECTION`, `INTRODUCTION`, `named`, `parts` |
 | `src/lib/visits.ts`, `src/lib/visit-page.ts`, `src/app/api/visit/route.ts` | the daily counter in `visits.json`: `countVisit`, `visitSummary`, `isBot`, `VISITS_FILE`, `KEPT_DAYS`; `VISIT_PAGES`, `VISIT_PATH`, `FIRST_COOKIE` |
 | `src/components/count-visit.tsx`, `src/components/visit-table.tsx` | `CountVisit` reports an opened page, `VisitTable` shows the days on `/status` |
 | `test/visits.test.ts`, `e2e/visits.spec.ts` | the counter, its days and limits; the reports of a guest, an account and a new browser |

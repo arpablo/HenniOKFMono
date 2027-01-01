@@ -71,6 +71,7 @@
       "id": "documentation",
       "name": "Documentation",
       "bundles": [
+        "welcome-to-the-okf-viewer",
         "introducing-okf-viewer",
         "okf-viewer-documentation",
         "developer-handbook",

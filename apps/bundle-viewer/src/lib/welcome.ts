@@ -73,6 +73,12 @@ export const GROUPS = [
   "look",
 ] as const;
 
+/**
+ * The bundle of `manuals/` that explains OKF in plain words and tells what is
+ * new. The page links to it when the library shows it to the visitor.
+ */
+export const INTRODUCTION = "welcome-to-the-okf-viewer";
+
 /** The place of the section about connecting an agent on the page. */
 export const CONNECT_SECTION = "welcome-connect";
 

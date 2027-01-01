@@ -1,5 +1,8 @@
 # Update Log
 
+## 2027-01-01
+* **Update**: [Releases and images](viewer/releases.md#before-a-release) says that each release gets an entry on the page What's new of the bundle Welcome to the OKF Viewer.
+
 ## 2026-12-31
 * **Update**: [The components of the viewer](interface/viewer-components.md) says where the layout of a PDF comes from, and a layout has one more place for a picture, `settings-print`, in [All keys, places and rules](layouts/reference.md).
 * **Update**: [Findings, sources and status](interface/findings-and-sources.md) names `CoverageBars`, how complete a bundle is.

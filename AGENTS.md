@@ -7,7 +7,7 @@ rest of the knowledge is. What is not needed for every task lies under
 
 ## Status
 
-Status 2026-12-31: **one application with accounts, the comment mode, MCP, style variants, plugins from the skills of bundles, hazards, embeds and a shared vocabulary for types and tags.** The packages
+Status 2027-01-01: **one application with accounts, the comment mode, MCP, style variants, plugins from the skills of bundles, hazards, embeds and a shared vocabulary for types and tags.** The packages
 `@okfmono/okf`, `@okfmono/okf-scp`, `@okfmono/okf-sources`, `@okfmono/okf-index` and
 `@okfmono/okf-react` (with the shared components and a style sheet for
 Tailwind CSS 4), `@okfmono/okf-styles` (the style variants and fonts), `@okfmono/okf-plugins` (plugins for Claude Code and Codex from the skills of a bundle), `@okfmono/okf-embeddings` (a semantic search with a local embedding model, off without `OKF_EMBEDDING_MODEL`), and `@okfmono/okf-accounts`, `@okfmono/okf-comments`,
@@ -24,7 +24,7 @@ variants an admin chooses at `/settings/styles` and the extensions the admin
 switches at `/settings/viewer`; `examples/`
 holds eight example bundles, a selection of those in the repository HenniOKFExamples, `faulty-examples/` five that break the
 rules on purpose.
-`manuals/` holds the documentation of the viewer, a series of seven articles that
+`manuals/` holds an entry point for newcomers, the documentation of the viewer, a series of seven articles that
 introduce it, two specifications and a handbook for developers. Details in
 `context/status.md`, open points below.
 
@@ -67,7 +67,7 @@ compiles them along with its own code.
 | `tests/` | tests across packages, the test of `examples/` and of the bundles of `manuals/` |
 | `test-support/` | helpers shared by the tests |
 | `tutorial/` | the code of the tutorial `manuals/developer-handbook/tutorial`: one application in five steps and a second one that a coding agent built and changed in two more, each step a workspace of its own, and the bundle `handbook/` |
-| `manuals/` | five OKF bundles: `okf-viewer-documentation` (three maps over the same pages, Up and Running, User Manual and Admin Handbook with the installation and the converters for Obsidian and CSV files, in folders by topic, each topic described once), `developer-handbook` (four maps over the same pages, Make a Layout, Change the Viewer, Build Your Own App with the tutorial and a page per package, and Write a Converter), `introducing-okf-viewer` (a series of seven articles in the style of Medium on how the viewer came about, with detail pages), `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile) and `okf-viewer-extensions` (the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin`, `OKF-Hazard`, `OKF-Typedef` and `OKF-Tagdef`) |
+| `manuals/` | six OKF bundles: `welcome-to-the-okf-viewer` (the entry point for users, admins and developers: OKF and SCP in plain words, links to the documentation on the public viewer, and `whats-new.md` with every release), `okf-viewer-documentation` (three maps over the same pages, Up and Running, User Manual and Admin Handbook with the installation and the converters for Obsidian and CSV files, in folders by topic, each topic described once), `developer-handbook` (four maps over the same pages, Make a Layout, Change the Viewer, Build Your Own App with the tutorial and a page per package, and Write a Converter), `introducing-okf-viewer` (a series of seven articles in the style of Medium on how the viewer came about, with detail pages), `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile) and `okf-viewer-extensions` (the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin`, `OKF-Hazard`, `OKF-Typedef` and `OKF-Tagdef`) |
 | `context/` | status, decisions, learnings, inventory, writing rules, the consumer rules of OKF, the finding codes, the package graph |
 | `docker/` | the image of the bundle viewer and the one of the converters, Compose for a VPS and for Traefik, the backup; `INSTALL.md` at the root leads to the installation pages of the documentation |
 | `.github/workflows/` | the check on every push and pull request, the image after a green check of `main`, and the release with the tests on Windows and the long tests (`manuals/developer-handbook/viewer/releases.md`) |
@@ -118,7 +118,9 @@ except `index.md` and `log.md` has front matter with `type`, `title`,
 its folder. `tests/manuals.test.ts` reads every bundle there and fails on
 any finding. A finding code that is added gets its row in
 `context/findings.md`. Names of a network, domains and paths of a single
-computer stand only as placeholders (`<subdomain>.<domain>`).
+computer stand only as placeholders (`<subdomain>.<domain>`). Only
+`welcome-to-the-okf-viewer` names the public viewer, to link to its
+documentation (decision 200). A release adds its entry to `whats-new.md` there.
 
 ## Way of working
 

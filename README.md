@@ -71,8 +71,12 @@ release is made.
 [`INSTALL.md`](INSTALL.md) leads to the page for every way to install the OKF
 Viewer, on your own computer or on a VPS with Docker and Traefik.
 
-The folder [`manuals/`](manuals/) holds five OKF bundles.
+The folder [`manuals/`](manuals/) holds six OKF bundles.
 
+- Welcome to the OKF Viewer
+  ([`welcome-to-the-okf-viewer`](manuals/welcome-to-the-okf-viewer/index.md))
+  is the place to start. It explains OKF and the profile SCP in plain words,
+  leads to the right manual and says what is new in each release.
 - The OKF Viewer Documentation
   ([`okf-viewer-documentation`](manuals/okf-viewer-documentation/index.md))
   holds three manuals over the same pages. Up and Running is the shortest way
