@@ -3,7 +3,7 @@ type: OKF-Map
 title: Change the Viewer
 description: For everyone who changes the code of the viewer, from the first start to the pull request.
 tags: [map, development]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T17:15:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-01T17:45:00Z" }
 ---
 
 For everyone who changes the code of the viewer. You know TypeScript and React.
@@ -19,6 +19,7 @@ shows.
 ## Change something
 
 * [Add a feature](viewer/add-a-feature.md)
+* [Write a rule in code](rules/write-a-rule-in-code.md)
 * [How the interface is built](interface/overview.md)
 * [Style sheet and tokens](interface/styling.md)
 * [Style variants](interface/style-variants.md)

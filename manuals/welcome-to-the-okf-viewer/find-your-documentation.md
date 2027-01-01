@@ -3,7 +3,7 @@ type: Guide
 title: Find your documentation
 description: Every manual with a short description, for users, admins and developers.
 tags: [documentation, overview]
-generated: { by: claude-code/2.1.358, at: "2027-01-01T12:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-01T17:45:00Z" }
 ---
 
 The links on this page lead to the public OKF Viewer at
@@ -40,7 +40,7 @@ It always shows the newest state of the documentation.
 
 | Documentation | What you find there |
 | --- | --- |
-| [Developer Handbook](https://okfviewer.henrietteeinstein.cloud/bundles/developer-handbook) | Making a layout, changing the viewer, building your own app and writing a converter. |
+| [Developer Handbook](https://okfviewer.henrietteeinstein.cloud/bundles/developer-handbook) | Making a layout, writing a rule, changing the viewer, building your own app and writing a converter. |
 | [Structured Concept Profile](https://okfviewer.henrietteeinstein.cloud/bundles/okf-structured-concept-profile) | The rules of SCP. |
 | [Extension types](https://okfviewer.henrietteeinstein.cloud/bundles/okf-viewer-extensions) | The special pages the viewer knows, such as maps, safety messages and skills. |
 | [Source code](https://github.com/arpablo/HenniOKFMono) | The repository of the viewer on GitHub. |

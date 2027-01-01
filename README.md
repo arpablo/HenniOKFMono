@@ -85,7 +85,7 @@ The folder [`manuals/`](manuals/) holds six OKF bundles.
   for Obsidian and CSV files.
 - The OKF Viewer Developer Handbook
   ([`developer-handbook`](manuals/developer-handbook/index.md)) shows how to
-  make a layout, change the viewer, build an application of your own on the
+  make a layout, write a rule, change the viewer, build an application of your own on the
   packages and write a converter.
 - Introducing the OKF Viewer
   ([`introducing-okf-viewer`](manuals/introducing-okf-viewer/index.md)) is a

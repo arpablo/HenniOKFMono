@@ -4,6 +4,12 @@ What exists and since when, on the bundles of `manuals/`, articles, screenshots,
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2027-01-01: a chapter on rules in the handbook
+
+`manuals/developer-handbook` has a folder `rules/` with eight pages and a fifth
+map, Write a Rule (decision 204, determination MZ). Rule pages come with nine
+examples, rules in code with five. `tests/rules-guide.test.ts` runs all of them.
+
 ## 2027-01-01: an entry point with what is new
 
 `manuals/welcome-to-the-okf-viewer` explains OKF and SCP in plain words, leads

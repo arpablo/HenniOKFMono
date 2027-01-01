@@ -3,7 +3,7 @@ type: Guide
 title: Adding maps, hazards and embeds
 description: Maps, hazards, embeds, definitions, rules, skills, plugins and the OKF Structured Concept Profile, with the few lines each needs in a bundle.
 tags: [extensions, maps, hazards, embeds, vocabulary, rules, skills, profile]
-generated: { by: claude-code/2.1.358, at: "2027-01-01T16:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-01T17:45:00Z" }
 ---
 
 # A few lines more
@@ -135,7 +135,8 @@ x-okf-rule:
 ```
 
 The title is the name of the finding, the description its text.
-[Rules of your own](findings.md#rules-of-your-own) shows what a rule can ask for.
+[Rules of your own](findings.md#rules-of-your-own) says where the result stands and
+where more examples are.
 
 # Skills and plugins
 
