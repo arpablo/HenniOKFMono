@@ -316,7 +316,10 @@ export function SourcesPanel({
         const cred = credibility?.get(s.n);
         if (cred && (cred.tier || cred.stale || cred.changed)) {
           details.push(
-            <span key="credibility" className="okf-source__credibility inline-flex gap-2">
+            <span
+              key="credibility"
+              className="okf-source__credibility inline-flex flex-wrap items-center gap-x-2 gap-y-1"
+            >
               {cred.tier && (
                 <span className={`okf-badge okf-badge--tier okf-badge--${cred.tier}`}>
                   <TierIcon tier={cred.tier} />
