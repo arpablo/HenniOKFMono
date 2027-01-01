@@ -8,9 +8,13 @@ bundle is read anyway, and an application shows the findings (a status page,
 an agent tool) so that they can be fixed at the source. The reading core
 never guesses in their place.
 
-The codes live in `FINDING_CODES` of `@okfmono/okf/findings`; the labels in
-`okfEn.findings.codes` and `okfDe.findings.codes` of `@okfmono/okf-react`.
-A test checks that both label sets name every code. The severities are
+Every code is a rule in the register `@okfmono/okf/rules`. A module of
+`packages/okf/src/rules/` holds the rules of one topic, each with its code,
+severity, source, labels in English and German and the versions of OKF that
+have it, and says when they are checked (`at`). `FINDING_CODES` of
+`@okfmono/okf/findings` and the label sets of `@okfmono/okf-react` are
+derived from it. A new rule is an entry in a module, or a new module with its
+line in `RULE_MODULES`, and its row below. The severities are
 `error`, `warning` and `info`. A bundle is **conformant** with the version it is checked against, OKF 0.3 by default, when
 it has no finding whose code is marked "decides conformance"
 (`conformance()`); other errors, such as `bundle-size`, concern what the

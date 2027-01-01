@@ -4,6 +4,14 @@ What exists and since when, on the one application, its name and start, addresse
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2027-01-01: the register of the rules
+
+Every finding code is a rule in a module of `packages/okf/src/rules/`, with
+its severity, source, labels and versions of OKF (decision 203, step 1 of 4,
+determination MV). No finding changed: the 36 bundles of this repository, its
+fixtures and HenniOKFExamples gave the same ones before and after, under both
+settings of the version and with each extension off once.
+
 ## 2026-12-31: how complete a bundle is
 
 The page of the findings of a bundle has a section "Completeness": three

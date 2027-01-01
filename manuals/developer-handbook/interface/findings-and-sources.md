@@ -3,14 +3,15 @@ type: Reference
 title: Findings, sources and status
 description: "The components that show what the reading core found in a bundle, which sources an application reads and the state of an instance, with the button that reads the bundles anew."
 tags: [components, findings, sources, status, reference]
-generated: { by: claude-code/2.1.358, at: "2026-12-31T09:45:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-01T15:20:00Z" }
 ---
 
 # Findings
 
 The findings come from the reading core, `@okfmono/okf/findings`. Their
-text is English and stays so. The labels of their codes stand in both
-label sets. All components come from `findings.tsx` and render on the
+text is English and stays so. Every code is a rule in the register
+`@okfmono/okf/rules`, which also holds its labels in English and German.
+Both label sets take them from there. All components come from `findings.tsx` and render on the
 server.
 
 | Component | What it shows | Main props |

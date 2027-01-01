@@ -241,6 +241,7 @@ repository is looked up here.
 | 200 | A slider for the size of the tiles | [look](decisions/look.md) |
 | 201 | An entry point with what is new | [documents](decisions/documents.md) |
 | 202 | A notice when a source changed after the check | [reading](decisions/reading.md) |
+| 203 | Rules as building blocks, in code and as pages | [application](decisions/application.md) |
 
 ## Determined by Claude, confirmed
 
@@ -586,6 +587,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | MS | How the size of the tiles is chosen | [look](decisions/look.md) |
 | MT | How the entry point is laid out | [documents](decisions/documents.md) |
 | MU | When a source counts as changed after the check | [reading](decisions/reading.md) |
+| MV | How the register of the rules is cut | [application](decisions/application.md) |
 | MA | Where the focus goes when a link leads into the reader | [reading](decisions/reading.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
