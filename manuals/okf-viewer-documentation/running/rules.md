@@ -3,7 +3,7 @@ type: Guide
 title: Rules for all bundles
 description: Choosing the bundle whose rules count for the whole library, leaving bundles out, and seeing every rule the viewer checks.
 tags: [rules, findings, quality, settings]
-generated: { by: claude-code/2.1.358, at: "2027-01-01T17:45:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-01T17:42:00Z" }
 ---
 
 # One set of rules for the library
@@ -33,6 +33,9 @@ rule. The rules a bundle states for itself still count beside them.
 
 A shared rule never decides whether a bundle conforms with OKF. That holds
 for the severity `error` too.
+
+In [the desktop app](../installing/desktop-app.md#rules-for-the-bundle) you
+load such a bundle from your computer instead.
 
 # When the rules do not fit a bundle
 

@@ -10,6 +10,9 @@ The rules for entries and the list of all of them are in
     (2026-12-08): the backup runs on the VPS, a push brings a new state at
     once, and a page shows all types and leads to their concepts.
     Determinations DR, DS and DT.
+205. **Rules in the desktop app** (2027-01-01): the rules work in the
+     desktop app too. One can load a bundle with rules there, and the rules the
+     open bundle states itself count as well. Determination NA.
 188. **A website for the desktop app** (2026-12-30): a page with the
      commands that install the app on Windows, Linux and macOS, a short
      description of it and a link to the welcome page of the viewer, in the
@@ -92,6 +95,16 @@ On 2026-12-08, confirmed with decision 47:
 
 ## Determined by Claude, unconfirmed
 
+- **NA. How the desktop app loads a rule bundle** (2027-01-01, unconfirmed).
+  Decision 205. One rule bundle, a folder or a zip file, counts for every bundle
+  that is opened and is kept across starts, also when the open bundle is closed.
+  Another choice starts the viewer anew and shows `/settings/rules`. The
+  bundle is a second source named `rules`, hidden by `leaveOut()` from the
+  lists, the search and the start page, so that the app still shows one bundle.
+  A finding links to its rule, whose page is then shown. Over MCP it is
+  listed as a second bundle. A folder dropped on the window is always opened,
+  never taken for its rules. `OKF_RULES` counts with `OKF_MODE=desktop` only,
+  since the web application has the choice in its settings.
 - **MH. How the desktop app works** (2026-12-29, unconfirmed). Decision
   187. `apps/desktop` runs the standalone output of the viewer in a utility
   process of Electron on a Unix domain socket in the directory of the app,

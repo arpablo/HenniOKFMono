@@ -6,12 +6,17 @@ import type { Rule, RuleModule } from "@okfmono/okf/rules/module";
 import { extensionOn, listFindings, pageByFile } from "@okfmono/okf-index/read";
 import { ownFindings, statedRules } from "@okfmono/okf-index/rule-pages";
 import { visibilityKey } from "@okfmono/okf-next/bundle-visibility";
+import { isDesktop } from "@okfmono/okf-next/instance";
 import { pageRequires } from "@okfmono/okf-next/session";
 import { format } from "@okfmono/okf-react/i18n";
+import { DesktopRules } from "../../../components/desktop-rules";
 import { NotConfiguredNotice } from "../../../components/notices";
 import { SharedBundleForm } from "../../../components/shared-bundle-form";
+import type { Texts } from "../../../i18n/en";
 import { getTexts } from "../../../i18n/server";
 import { RULES_PATH, VIEWER_PATH, findingsAddress, pageAddress } from "../../../lib/addresses";
+import type { Config } from "../../../lib/config";
+import { isRulesBundle } from "../../../lib/desktop-rules";
 import { ensureInstance } from "../../../lib/instance";
 import { loadLibrary } from "../../../lib/load";
 import { readSharedRules } from "../../../lib/rules";
@@ -21,6 +26,45 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTexts()).t.rulesSettings.title };
+}
+
+/** The bundle the desktop application loaded for its rules, with the buttons to change it. */
+function RuleBundle({
+  config,
+  title,
+  rules,
+  texts: D,
+}: {
+  config: Config;
+  /** The title of the bundle; null when none is loaded or it cannot be read. */
+  title: string | null;
+  /** How many of its rules can be applied. */
+  rules: number;
+  texts: Texts["rulesSettings"]["desktop"];
+}) {
+  const same = config.rules !== null && config.rules === config.bundle;
+  const state = () => {
+    if (config.rules === null) return D.none;
+    if (same) return D.same;
+    return title === null ? D.missing : format(D.loaded, { title, n: rules });
+  };
+  return (
+    <div
+      className="mt-6 rounded-okf border border-okf-line bg-okf-canvas px-5 py-4 wrap-anywhere"
+      data-rule-bundle
+    >
+      <h2 className="font-medium text-okf-ink">{D.title}</h2>
+      <p className="mt-1 text-okf-text">{state()}</p>
+      {config.rules !== null && (
+        <p className="mt-1 text-sm text-okf-muted">
+          <code>{config.rules}</code>
+        </p>
+      )}
+      {title !== null && rules === 0 && <p className="mt-2 text-okf-text">{D.empty}</p>}
+      <p className="mt-2 text-sm text-okf-muted">{D.hint}</p>
+      <DesktopRules chosen={config.rules !== null} texts={D} />
+    </div>
+  );
 }
 
 type Props = { searchParams: Promise<{ saved?: string; error?: string }> };
@@ -45,11 +89,13 @@ function builtIn(): { extension: ExtensionId | null; rules: Rule[] }[] {
  * The rules of the library, for the admin: the bundle whose rules count for all
  * others and the bundles left out of them, the rules the bundles state with how
  * many pages break each, those that cannot be applied, and the rules built into
- * the viewer.
+ * the viewer. In the desktop application the one person loads the bundle with the
+ * rules from the computer instead and leaves none out.
  */
 export default async function RulesPage({ searchParams }: Props) {
   await ensureInstance();
-  await pageRequires("extensions", RULES_PATH);
+  const desktop = isDesktop();
+  if (!desktop) await pageRequires("extensions", RULES_PATH);
   const { t, locale } = await getTexts();
   const R = t.rulesSettings;
   const loaded = await loadLibrary(locale);
@@ -62,7 +108,9 @@ export default async function RulesPage({ searchParams }: Props) {
     (a, b) => collator.compare(a.title, b.title) || a.slug.localeCompare(b.slug),
   );
   const titles = new Map(bundles.map((b) => [b.slug, b.title]));
-  const shared = bundles.find((b) => visibilityKey(b.directory) === choice.shared)?.slug;
+  const shared = bundles.find((b) =>
+    desktop ? isRulesBundle(b) : visibilityKey(b.directory) === choice.shared,
+  )?.slug;
   const order = new Map(bundles.map((b, i) => [b.slug, b.slug === shared ? -1 : i]));
   const rules = statedRules().sort(
     (a, b) => order.get(a.bundle)! - order.get(b.bundle)! || collator.compare(a.title, b.title),
@@ -82,7 +130,7 @@ export default async function RulesPage({ searchParams }: Props) {
   return (
     <section className="mx-auto max-w-3xl px-4 py-10">
       <h1 className="okf-title">{R.title}</h1>
-      <p className="okf-muted">{R.text}</p>
+      <p className="okf-muted">{desktop ? R.desktop.text : R.text}</p>
       {!on && (
         <p className="mt-6">
           {R.off}{" "}
@@ -103,14 +151,23 @@ export default async function RulesPage({ searchParams }: Props) {
       )}
       {on && (
         <>
-          <SharedBundleForm
-            bundles={bundles}
-            counts={held}
-            value={choice}
-            action={setRulesAction}
-            texts={R}
-            nothing={R.noRules}
-          />
+          {desktop ? (
+            <RuleBundle
+              config={loaded.library.config}
+              title={shared === undefined ? null : titles.get(shared)!}
+              rules={shared === undefined ? 0 : (held.get(shared) ?? 0)}
+              texts={R.desktop}
+            />
+          ) : (
+            <SharedBundleForm
+              bundles={bundles}
+              counts={held}
+              value={choice}
+              action={setRulesAction}
+              texts={R}
+              nothing={R.noRules}
+            />
+          )}
 
           <h2 className="mt-10 text-2xl font-medium text-okf-ink">
             {R.own} <span className="text-okf-muted">({rules.length})</span>
@@ -133,7 +190,9 @@ export default async function RulesPage({ searchParams }: Props) {
                         {t.findings.severity[r.block.severity]}
                         {" · "}
                         {r.bundle === shared
-                          ? R.all
+                          ? desktop
+                            ? R.desktop.from
+                            : R.all
                           : format(R.here, { title: titles.get(r.bundle) ?? r.bundle })}
                       </span>
                     </p>

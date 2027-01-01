@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2027-01-01
+* **Update**: [okf-index](packages/okf-index.md) names `unseen`, with which shared rules count although their bundle stands in no list.
 * **Create**: a fifth map, [Write a Rule](write-a-rule.md), shows how the viewer checks more than OKF asks for. [A page or code](rules/page-or-code.md) helps to choose. [Write a rule page](rules/write-a-rule-page.md), [Examples of rule pages](rules/rule-page-examples.md), [How a rule page is read](rules/how-a-rule-page-is-read.md) and [Write rule pages with a program](rules/rule-pages-by-program.md) are about rules as pages. [Write a rule in code](rules/write-a-rule-in-code.md), [Examples of rules in code](rules/code-examples.md) and [What a rule and its check hold](rules/rule-and-check.md) are about built-in rules.
 * **Update**: a layout has one more place for a picture, `settings-rules`, in [All keys, places and rules](layouts/reference.md). [okf-index](packages/okf-index.md) names `configureRules()`, the rules for all bundles, and [the frame for converters](converters/framework.md) can check with them.
 * **Update**: [okf](packages/okf.md) and [okf-index](packages/okf-index.md) name `rule-pages`, the rules a bundle states itself. `bundleFindings()` and `countPageFindings()` moved from `read` to `findings`.

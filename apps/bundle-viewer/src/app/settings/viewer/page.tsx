@@ -110,7 +110,7 @@ export default async function ViewerSettingsPage() {
                   ? { href: "/settings/plugins", label: t.releases.title }
                   : e.id === "vocabulary" && active && !desktop
                     ? { href: VOCABULARY_PATH, label: t.vocabularySettings.setUp, beside: true }
-                    : e.id === "rules" && active && !desktop
+                    : e.id === "rules" && active
                       ? { href: RULES_PATH, label: t.vocabularySettings.setUp, beside: true }
                       : undefined
               }

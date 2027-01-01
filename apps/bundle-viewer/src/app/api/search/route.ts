@@ -26,7 +26,7 @@ async function get(request: Request): Promise<Response> {
       { status: 400 },
     );
   }
-  const loaded = await loadLibrary();
+  const loaded = await loadLibrary(undefined, request.url);
   if (loaded.state !== "ready") return missing();
   const scope = readScope(
     params,

@@ -5,6 +5,12 @@ export const en = {
   openFolder: "Open Bundle Folder…",
   openZip: "Open Bundle Zip File…",
   closeBundle: "Close Bundle",
+  ruleBundle: "Rule Bundle",
+  noRuleBundle: "None loaded",
+  rulesFolder: "Choose Rule Bundle Folder…",
+  rulesZip: "Choose Rule Bundle Zip File…",
+  removeRules: "Remove Rule Bundle",
+  rulesLoaded: "The rules of this bundle count for every bundle you open.",
   mcpMenu: "Connect an Agent (MCP)…",
   mcpTitle: "Connect an agent",
   mcpText:

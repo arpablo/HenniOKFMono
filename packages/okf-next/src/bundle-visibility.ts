@@ -261,7 +261,11 @@ export function scopeOf(role: Role | null): BundleScope | null {
   };
 }
 
-type Audience = { scope: BundleScope | null };
+type Audience = {
+  scope: BundleScope | null;
+  /** The bundle `leaveOut()` took away. */
+  without?: string;
+};
 
 const STORE = Symbol.for("okfmono.next.audience");
 const storeSlot = globalThis as unknown as Record<
@@ -326,6 +330,19 @@ export const establishAudience = cache(async (): Promise<SignedIn | null> => {
   rendering().audience = { scope: scopeOf(who?.role ?? null) };
   return who;
 });
+
+/**
+ * Leaves one more bundle out of everything the request at hand reads, by its
+ * source-qualified directory: for a bundle that is there for another one and
+ * not to be listed. Calling it again changes nothing.
+ */
+export function leaveOut(directory: string): void {
+  const audience = store().getStore() ?? renderedAudience();
+  if (!audience || audience.without === directory) return;
+  const { scope } = audience;
+  audience.scope = (b) => b.directory !== directory && (scope?.(b) ?? true);
+  audience.without = directory;
+}
 
 /** Runs work with the scope of an account; null is a guest. */
 export function asVisitor<T>(who: SignedIn | null, work: () => T): T {

@@ -3,7 +3,7 @@ type: Guide
 title: The desktop app
 description: The OKF Viewer as an app for macOS, Windows and Linux, for one person and one bundle, without an account, a server or a network port.
 tags: [installation, desktop, macos, windows, linux, mcp]
-generated: { by: claude-code/2.1.358, at: "2026-12-30T15:40:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-01T17:42:00Z" }
 ---
 
 # What it is
@@ -66,13 +66,32 @@ picture belongs to the layout you chose.
 The app reads the bundle again when it changes, every few seconds. It never
 changes the bundle.
 
+# Rules for the bundle
+
+Rules a bundle states itself, in pages of the type `OKF-Rule`, count in the
+app as they do in the web application. [Rules of your
+own](../writing/findings.md#rules-of-your-own) shows how to write one.
+
+The app can also load a second bundle, the rule bundle. Its rules then count for
+every bundle you open, beside the bundle's own.
+
+1. Open **Rule Bundle** in the menu File and choose a folder or a zip file.
+   The page **Rules** offers the same. The gear leads there, with **Set up**
+   beside the extension for rules.
+2. Look at the page **Rules**, which opens when a bundle is shown. It lists
+   every rule with the number of pages that break it.
+
+The findings of the open bundle name what it misses and link to the page of each
+rule. The rule bundle stands in no list and no search of the app. The app
+keeps it for its next start, until you choose **Remove Rule Bundle**.
+
 # Connecting an agent
 
 **Connect an Agent (MCP)** in the menu File shows a prompt and copies it.
 Give it to your agent, such as Claude Code or Codex. The agent adds the MCP
 server to its configuration and checks that it answers. The agent starts the
 MCP server of the app itself, over stdio, so no port is opened here either. It
-reads the bundle opened last, with the reading tools of
+reads the bundle opened last and the rule bundle, with the reading tools of
 [The tools](../agents/tools.md), and needs no key. It answers while the app
 is closed.
 
@@ -82,4 +101,5 @@ The data directory is `data` in the directory of the app, on macOS
 `~/Library/Application Support/OKF Viewer/data`, on Windows
 `%APPDATA%\OKF Viewer\data` and on Linux `~/.config/OKF Viewer/data`. It
 holds the index of the bundle, the features switched on and the layout
-chosen.
+chosen. Which bundles the app opens at its next start stands beside it in
+`state.json`.

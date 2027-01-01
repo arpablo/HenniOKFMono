@@ -513,6 +513,21 @@ export const de: Texts = {
     okf: "OKF und die Bibliothek",
     inactive: "ausgeschaltet",
     nothing: "Es gibt keine.",
+    desktop: {
+      text: "Was der Viewer im Bundle prüft. Eigene Regeln stehen als Seiten im Bundle selbst oder in einem zweiten, dem Regel-Bundle.",
+      title: "Regel-Bundle",
+      none: "Keines geladen. Das Bundle hat nur seine eigenen Regeln.",
+      loaded: "{title} (Regeln: {n})",
+      same: "Das geöffnete Bundle ist selbst das Regel-Bundle. Seine Regeln gelten als eigene.",
+      empty:
+        "Es enthält keine Regel, die gelten kann. Eine Regel ist eine Seite vom Typ OKF-Rule.",
+      missing: "Das Bundle lässt sich nicht lesen. Wähle es neu aus oder entferne es.",
+      hint: "Seine Regeln gelten für jedes Bundle, das du öffnest, neben denen, die ein Bundle für sich selbst festlegt. Über die Konformität mit OKF entscheiden sie nie.",
+      folder: "Ordner wählen",
+      zip: "Zip-Datei wählen",
+      remove: "Entfernen",
+      from: "aus dem Regel-Bundle",
+    },
   },
   typePage: {
     allBundles: "Konzepte dieses Typs in allen Bundles zeigen",

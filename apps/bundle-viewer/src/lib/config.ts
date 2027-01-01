@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { isDesktop } from "@okfmono/okf-next/instance";
 
 /**
  * The configuration of the application, from the environment:
@@ -14,6 +15,9 @@ import path from "node:path";
  *   relative to the working directory of the server: it seeds a library
  *   with this one source, in place of `OKF_LIBRARY`. The start page then
  *   opens the bundle.
+ * - `OKF_RULES`: only in the desktop application, beside `OKF_BUNDLE`: a
+ *   second bundle, a directory or a zip file, whose rules (`OKF-Rule`) count
+ *   for the one that is open.
  * - `OKF_DATA`: the directory of the index and of fetched and unpacked
  *   sources; `.data` in the working directory by default. It belongs to the
  *   application alone.
@@ -34,6 +38,8 @@ export type Config = {
   seed: string | null;
   /** The bundle of `OKF_BUNDLE`, absolute, that seeds it in place of `OKF_LIBRARY`; else null. */
   bundle: string | null;
+  /** The bundle of `OKF_RULES`, absolute, whose rules count for `bundle`; else null. */
+  rules: string | null;
   data: string;
   refreshMs: number;
 };
@@ -54,6 +60,7 @@ export function readConfig(env: Record<string, string | undefined> = process.env
   // One bundle comes before a library file, which an image may set by default.
   const one = env.OKF_BUNDLE?.trim() ?? "";
   const raw = one ? "" : env.OKF_LIBRARY?.trim();
+  const rules = one && isDesktop(env) ? env.OKF_RULES?.trim() : "";
   const data = dataDirectory(env);
   const file = path.join(data, LIBRARY_FILE);
   if (!raw && !one && !fs.existsSync(/*turbopackIgnore: true*/ file)) throw new NotConfigured();
@@ -63,6 +70,7 @@ export function readConfig(env: Record<string, string | undefined> = process.env
     file,
     seed: raw ? path.resolve(/*turbopackIgnore: true*/ raw) : null,
     bundle: one ? path.resolve(/*turbopackIgnore: true*/ one) : null,
+    rules: rules ? path.resolve(/*turbopackIgnore: true*/ rules) : null,
     data,
     refreshMs:
       1000 *

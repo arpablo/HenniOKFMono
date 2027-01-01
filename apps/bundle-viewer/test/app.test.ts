@@ -113,6 +113,7 @@ describe("the configuration", () => {
       file: path.resolve("/srv/data/library.json"),
       seed: path.resolve("lib.json"),
       bundle: null,
+      rules: null,
       data: path.resolve("/srv/data"),
       refreshMs: 60_000,
     });

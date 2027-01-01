@@ -3,7 +3,7 @@ type: Reference
 title: okf-index
 description: The SQLite index with the search, the contents, the tags and the graph of all bundles.
 tags: [packages, reference, index, search]
-generated: { by: claude-code/2.1.358, at: "2027-01-01T17:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-01T17:42:00Z" }
 ---
 
 `@okfmono/okf-index` puts bundles into one SQLite file and answers
@@ -22,7 +22,7 @@ stands on it.
 | `tags` | `tagCloud()` counts the tags, `pagesWithTag()` lists the pages of one. |
 | `type-pages` | `typeCounts()` counts the types, `conceptsOfType()` lists the pages of one. |
 | `findings` | `bundleFindings()` gives the findings of a bundle as they are now, `countPageFindings()` their number on a page. |
-| `rule-pages` | `rulesFor()` gives the rules that count for a bundle, its own and the shared ones, `statedRules()` every rule, `ownFindings()` what they find. `configureRules()` names the bundle with the shared rules. |
+| `rule-pages` | `rulesFor()` gives the rules that count for a bundle, its own and the shared ones, `statedRules()` every rule, `ownFindings()` what they find. `configureRules()` names the bundle with the shared rules. With `unseen` they also count for a reader whose lists leave that bundle out |
 | `vocabulary` | `configureVocabulary()` names the bundle whose definitions count for all. `vocabulary()` answers what a type or a tag means and which name an alias stands for, `vocabularyReport()` what is not unified yet. |
 | `recent` | `recentPages()` lists the pages that changed last. |
 | `graph` | `bundleGraph()` gives the links of a bundle as a graph, `localGraph()` the surroundings of one page. |
