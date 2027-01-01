@@ -15,6 +15,8 @@ have it, and says when they are checked (`at`). `FINDING_CODES` of
 `@okfmono/okf/findings` and the label sets of `@okfmono/okf-react` are
 derived from it. A new rule is an entry in a module, or a new module with its
 line in `RULE_MODULES`, and its row below.
+`manuals/developer-handbook/rules/write-a-rule-in-code.md` goes through it step
+by step.
 
 The rules with `at: "bundle"` are checked in the module of the same name in
 `packages/okf/src/checks/`, a function that gets the bundle that was read

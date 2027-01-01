@@ -50,7 +50,7 @@ const BUNDLES = [
   {
     dir: "manuals/developer-handbook",
     title: "OKF Viewer Developer Handbook",
-    pages: 66,
+    pages: 75,
     license: "Apache-2.0",
   },
 ];

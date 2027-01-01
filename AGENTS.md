@@ -67,7 +67,7 @@ compiles them along with its own code.
 | `tests/` | tests across packages, the test of `examples/` and of the bundles of `manuals/` |
 | `test-support/` | helpers shared by the tests |
 | `tutorial/` | the code of the tutorial `manuals/developer-handbook/tutorial`: one application in five steps and a second one that a coding agent built and changed in two more, each step a workspace of its own, and the bundle `handbook/` |
-| `manuals/` | six OKF bundles: `welcome-to-the-okf-viewer` (the entry point for users, admins and developers: OKF and SCP in plain words, links to the documentation on the public viewer, and `whats-new.md` with every release), `okf-viewer-documentation` (three maps over the same pages, Up and Running, User Manual and Admin Handbook with the installation and the converters for Obsidian and CSV files, in folders by topic, each topic described once), `developer-handbook` (four maps over the same pages, Make a Layout, Change the Viewer, Build Your Own App with the tutorial and a page per package, and Write a Converter), `introducing-okf-viewer` (a series of seven articles in the style of Medium on how the viewer came about, with detail pages), `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile) and `okf-viewer-extensions` (the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin`, `OKF-Hazard`, `OKF-Typedef`, `OKF-Tagdef` and `OKF-Rule`) |
+| `manuals/` | six OKF bundles: `welcome-to-the-okf-viewer` (the entry point for users, admins and developers: OKF and SCP in plain words, links to the documentation on the public viewer, and `whats-new.md` with every release), `okf-viewer-documentation` (three maps over the same pages, Up and Running, User Manual and Admin Handbook with the installation and the converters for Obsidian and CSV files, in folders by topic, each topic described once), `developer-handbook` (five maps over the same pages, Make a Layout, Write a Rule for rule pages and rules in code, Change the Viewer, Build Your Own App with the tutorial and a page per package, and Write a Converter), `introducing-okf-viewer` (a series of seven articles in the style of Medium on how the viewer came about, with detail pages), `okf-structured-concept-profile` (the draft of the OKF Structured Concept Profile) and `okf-viewer-extensions` (the types `OKF-Map`, `OKF-Skill`, `OKF-Plugin`, `OKF-Hazard`, `OKF-Typedef`, `OKF-Tagdef` and `OKF-Rule`) |
 | `context/` | status, decisions, learnings, inventory, writing rules, the consumer rules of OKF, the finding codes, the package graph |
 | `docker/` | the image of the bundle viewer and the one of the converters, Compose for a VPS and for Traefik, the backup; `INSTALL.md` at the root leads to the installation pages of the documentation |
 | `.github/workflows/` | the check on every push and pull request, the image after a green check of `main`, and the release with the tests on Windows and the long tests (`manuals/developer-handbook/viewer/releases.md`) |
@@ -110,7 +110,8 @@ When a behaviour, a page, a setting or a command of the viewer changes,
 the affected page of `okf-viewer-documentation` changes along, its
 `generated.at` is updated and its `log.md` gets an entry. When a
 component, the style sheet, a layout key, a workflow or the frame for
-converters changes, the same holds for its page in `developer-handbook`. A
+converters changes, the same holds for its page in `developer-handbook`; a
+key of `x-okf-rule` or the shape of a check, for its folder `rules/`. A
 chapter in its folder `tutorial/` quotes the code of its step in `tutorial/` word for word; `tests/tutorial.test.ts` compares
 them. Every page
 except `index.md` and `log.md` has front matter with `type`, `title`,

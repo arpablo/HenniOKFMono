@@ -133,6 +133,10 @@ The rules for entries and the list of all of them are in
     focus on the start page of the public viewer in place of the map Up and
     Running. This is the one place in `manuals/` with the name of a host.
     Determination MT.
+204. **A chapter on rules in the handbook** (2027-01-01). The user wants a
+    chapter in the developer handbook on how to make rules in code, and the
+    rules as pages of the type `OKF-Rule` described much more fully, both
+    with examples. Determination MZ.
 
 ## Determined by Claude, confirmed
 
@@ -423,3 +427,10 @@ On 2026-12-08, confirmed with decision 41:
   with My Cookbook. Both bundles are not in this repository, so
   `manual-screenshots.mjs` does not take `gallery-*.png` and
   `cookbook-map-page.png`.
+- **MZ. Where rules are described** (2027-01-01, unconfirmed). Decision 204.
+  Both kinds stand in `manuals/developer-handbook/rules/`, under the map Write
+  a Rule, although a rule page needs no code. So the choice between them stands in one
+  place. `okf-viewer-documentation` keeps one short example in
+  `writing/findings.md` and the page for admins on shared rules,
+  `okf-viewer-extensions` the specification. The rules in code are examples
+  only and are not built in.

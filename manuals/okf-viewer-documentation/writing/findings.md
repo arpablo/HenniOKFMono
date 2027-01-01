@@ -3,7 +3,7 @@ type: Guide
 title: Findings
 description: What the viewer notes when a bundle breaks a rule of OKF, where to read it, and how to check a bundle without the viewer.
 tags: [findings, conformance, completeness, rules, check-bundle]
-generated: { by: claude-code/2.1.358, at: "2027-01-01T17:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-01T17:45:00Z" }
 ---
 
 # What a finding is
@@ -78,21 +78,13 @@ x-okf-rule:
 ---
 ```
 
-`for` says which pages the rule is about, by `type`, `tag` or `folder`.
-Without it the rule is about every page with a type. `require` lists what such
-a page needs.
+`for` says which pages the rule is about, and `require` what such a page needs.
+That can be a field, a number of entries, a value from a list or a link to a page
+of a certain type.
 
-| You write | The page needs |
-| --- | --- |
-| `field: description` | a value for this key in the front matter |
-| `field: generated.by` | a value for a key inside another key |
-| `field: sources` and `min: 2` | at least two entries |
-| `field: tags` and `max: 5` | one to five entries |
-| `field: x-kitchen-level` and `one-of: [easy, hard]` | one of these values |
-| `links-to: Ingredient` | a link to a page of this type |
-
-With `min: 0` the field may also be missing. A key of your own begins with `x-`,
-such as `x-kitchen-level`, because OKF does not know it.
+The map **Write a Rule** in the bundle **OKF Viewer Developer Handbook** leads to
+your first rule step by step. It has nine examples to copy and explains each key. No
+programming is needed.
 
 What is missing stands on the page **Findings** under the title of your rule,
 with a link **Read the rule**. Explain in the text of the rule why it is there
@@ -104,8 +96,7 @@ bundles](../running/rules.md).
 ![A finding of an own rule on the page Findings](../images/own-rule.png)
 
 A rule the viewer cannot read is not applied. Its page then gets the finding
-`rule-invalid`, whose text names the key to correct. The bundle
-**Extension types of the OKF Viewer** describes every key.
+`rule-invalid`, whose text names the key to correct.
 
 # The version a bundle is checked against
 

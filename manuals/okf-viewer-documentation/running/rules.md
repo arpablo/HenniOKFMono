@@ -3,7 +3,7 @@ type: Guide
 title: Rules for all bundles
 description: Choosing the bundle whose rules count for the whole library, leaving bundles out, and seeing every rule the viewer checks.
 tags: [rules, findings, quality, settings]
-generated: { by: claude-code/2.1.358, at: "2027-01-01T17:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-01T17:45:00Z" }
 ---
 
 # One set of rules for the library
@@ -13,8 +13,9 @@ a rule is a page of the type `OKF-Rule`, and it counts for its own bundle. If
 the same rules fit the whole library, share them. Then nobody has to copy
 them from bundle to bundle.
 
-[Rules of your own](../writing/findings.md#rules-of-your-own) shows how to
-write one.
+[Rules of your own](../writing/findings.md#rules-of-your-own) shows a rule. The
+map **Write a Rule** in the bundle **OKF Viewer Developer Handbook** has many more
+to copy.
 
 # Choose the shared rules
 

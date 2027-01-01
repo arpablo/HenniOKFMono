@@ -242,6 +242,7 @@ repository is looked up here.
 | 201 | An entry point with what is new | [documents](decisions/documents.md) |
 | 202 | A notice when a source changed after the check | [reading](decisions/reading.md) |
 | 203 | Rules as building blocks, in code and as pages | [application](decisions/application.md) |
+| 204 | A chapter on rules in the handbook | [documents](decisions/documents.md) |
 
 ## Determined by Claude, confirmed
 
@@ -591,6 +592,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | MW | Why the checks stand apart from the rules | [application](decisions/application.md) |
 | MX | How a rule page is read and what it finds | [profile](decisions/profile.md) |
 | MY | How shared rules count | [profile](decisions/profile.md) |
+| MZ | Where rules are described | [documents](decisions/documents.md) |
 | MA | Where the focus goes when a link leads into the reader | [reading](decisions/reading.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
