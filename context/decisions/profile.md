@@ -486,3 +486,12 @@ The rules for entries and the list of all of them are in
   description with the conditions that do not hold in the words of the block.
   On the page of findings the filter shows the title of the rule in place of
   its code. `rule-invalid` is a warning.
+- **MY. How shared rules count** (decision 203, step 4, 2027-01-01,
+  unconfirmed). The shared rules count beside those of a bundle, none wins
+  over the other. One bundle can be chosen, not several. A reader who does not
+  see it has no finding of its rules. A shared finding says "Rule for all
+  bundles". The built-in rules are only listed at `/settings/rules`, folded.
+  `check-bundle --rules` does not check the bundle with the rules itself,
+  unless it is among those checked, and ends with 2 when the path holds no
+  bundle or several. The pictures for the place `settings-rules` were made
+  with an AI image generator, Playground shows the one of OKF.

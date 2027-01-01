@@ -264,6 +264,7 @@ export const okfDe: OkfLabels = {
     line: "Zeile {n}",
     wholeBundle: "das ganze Bundle",
     ownRule: "Regel dieses Bundles",
+    sharedRule: "Regel für alle Bundles",
     toRule: "Regel lesen",
     filter: "Befunde filtern",
     all: "Alle",

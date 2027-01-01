@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2027-01-01
+* **Update**: a layout has one more place for a picture, `settings-rules`, in [All keys, places and rules](layouts/reference.md). [okf-index](packages/okf-index.md) names `configureRules()`, the rules for all bundles, and [the frame for converters](converters/framework.md) can check with them.
 * **Update**: [okf](packages/okf.md) and [okf-index](packages/okf-index.md) name `rule-pages`, the rules a bundle states itself. `bundleFindings()` and `countPageFindings()` moved from `read` to `findings`.
 * **Update**: [okf](packages/okf.md) names `rules` and `checks`, and [okf-scp](packages/okf-scp.md) gives its check to `readBundle()` as `scpModule`.
 * **Update**: [Findings, sources and status](interface/findings-and-sources.md) says that the codes and labels of the findings come from the register of the rules.

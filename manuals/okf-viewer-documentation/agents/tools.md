@@ -3,7 +3,7 @@ type: Guide
 title: The MCP tools
 description: Every tool of the MCP server, for reading, images, concepts with an id, hazards, embeds and comments, with the resource and the skills.
 tags: [agents, mcp, tools, reference]
-generated: { by: claude-code/2.1.358, at: "2027-01-01T16:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-01T17:00:00Z" }
 ---
 
 # What the server offers
@@ -37,7 +37,7 @@ uses.
 | `read_image` | one image of a page to look at, by its `bundle` and `file` |
 | `read_skill` | the skills of the server and the ways to take them, or with `skill` one of them |
 | `recent_changes` | the pages changed last, by `generated.at` or the `timestamp` in its place, the latest first, of every bundle or one, with `since` and at most 50 pages |
-| `list_findings` | what a bundle does not follow of OKF or of the profile: per finding the code, severity, rule, file, route, line and text, narrowed by `severity`, `code` or `route`. A finding of a [rule of the bundle](../writing/findings.md#rules-of-your-own) also has the address of the rule |
+| `list_findings` | what a bundle does not follow of OKF or of the profile: per finding the code, severity, rule, file, route, line and text, narrowed by `severity`, `code` or `route`. A finding of a [rule of the bundle](../writing/findings.md#rules-of-your-own) or of the [rules for all bundles](../running/rules.md) also has the address of the rule |
 | `find_concept` | every page that carries a concept id, in every bundle, the highest revision first |
 | `bundle_maps` | the maps of a bundle with their entries in order and nested |
 | `bundle_hazards` | the hazards of a bundle, the gravest first, each with its level and the pages it applies to |

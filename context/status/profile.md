@@ -4,15 +4,25 @@ What exists and since when, on the Structured Concept Profile, extension types, 
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2027-01-01: rules for the whole library
+
+The admin chooses at `/settings/rules` the bundle whose rules count for every
+bundle and the bundles left out of them (decision 203, step 4, MY), kept in
+`rules.json`. The page lists every rule of the bundles with the pages that
+break it, the rules that cannot be applied, and the built-in ones. The
+settings have a tile for it with the place `settings-rules`.
+`check-bundle --rules <path>` checks with the rules of another bundle. Over
+MCP a rule in a bundle that is not served leaves no trace. `cookbook-rules` in
+HenniOKFExamples is the example. Tested in Chromium only.
+
 ## 2027-01-01: rules a bundle states itself
 
-The extension `rules` (decision 203, step 3 of 4, determination MX) reads
+The extension `rules` (decision 203, step 3, determination MX) reads
 pages of the type `OKF-Rule` with the block `x-okf-rule`. Their findings have
 the code `own:<bundle>/<route>` and are computed from the index whenever
 findings are shown, as `stale` is. They stand on the page of the findings, in
 the counts of a bundle and a page, in `list_findings` and in `check-bundle`,
-and never decide conformance. A rule counts for its own bundle only. Rules for
-the whole library and their settings are step 4. Tested in Chromium only.
+and never decide conformance. Tested in Chromium only.
 
 ## 2026-12-29: the vocabulary is easier to find
 

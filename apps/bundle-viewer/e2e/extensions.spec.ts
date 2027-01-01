@@ -312,6 +312,46 @@ test.describe("as an admin", () => {
     await expect(found).toHaveCount(1);
   });
 
+  test("lets the rules of one bundle count for the whole library", async ({ page }) => {
+    const found = page.locator('[data-code="own:workshop-words/minutes"]');
+    const save = page.getByRole("button", { name: "Save" });
+    const saved = page.locator("[data-rules-saved]");
+    const choose = async (fill: () => Promise<unknown>) => {
+      await page.goto("/settings/rules");
+      await fill();
+      await save.click();
+      await expect(saved).toBeVisible();
+    };
+    const shared = page.getByLabel("Rules for all bundles");
+    await page.goto("/settings");
+    await page.locator('[data-settings-tile][href="/settings/rules"]').click();
+    await expect(page.locator("h1")).toHaveText("Rules");
+    const rule = page.locator('[data-rule="own:workshop-words/minutes"]');
+    await expect(rule).toContainText("Workshop Words");
+    await page.locator('[data-built-in="okf"] summary').click();
+    await expect(page.locator('[data-built-in="okf"]')).toContainText("log-order");
+    await accessible(page);
+
+    await page.goto("/bundles/garden-guide/findings");
+    const before = await page.locator(".okf-finding").count();
+    await choose(() => shared.selectOption({ label: "Workshop Words (rules: 2)" }));
+    await expect(rule).toContainText("counts for all");
+    await page.goto("/bundles/garden-guide/findings");
+    await expect(page.locator(".okf-finding")).toHaveCount(before + 2);
+    await expect(found).toHaveCount(2);
+
+    await choose(async () => {
+      await page.getByText("Leave bundles out").click();
+      await page.getByLabel("Garden Guide").check();
+    });
+    await page.goto("/bundles/garden-guide/findings");
+    await expect(found).toHaveCount(0);
+    await choose(async () => {
+      await page.getByLabel("Garden Guide").uncheck();
+      await shared.selectOption("");
+    });
+  });
+
   test("holds a bundle against earlier versions of OKF only while that is on", async ({
     page,
   }) => {

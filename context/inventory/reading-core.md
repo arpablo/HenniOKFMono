@@ -68,7 +68,7 @@
 | `serve.ts` | a converter as a web service | `LIST_PATH`, `ServeOptions`, `Service`, `createService`, `serve` |
 | `publish.ts` | writing bundles into a folder or as a commit into a repository | `MANIFEST`, `PublishOptions`, `Published`, `publish` |
 | `command.ts` | the command line of every converter | `TOKENS`, `usage`, `CommandOptions`, `runConverter` |
-| `check.ts` | the findings of sources without a viewer, and two fetches compared | `CheckedBundle`, `Checked`, `checkSources`, `checkRepeated`, `checkReport` |
+| `check.ts` | the findings of sources without a viewer, and two fetches compared | `CheckedBundle`, `Checked`, `SharedRulesError`, `checkSources`, `checkRepeated`, `checkReport` |
 | `check-source.ts` | the command `npm run check-source` | `Output`, `checkSourceCommand` |
 | `scripts/typescript.mjs` | lets a command load the TypeScript of the packages in Node.js | |
 | `scripts/check-source.mjs` | starts `check-source.ts` | |
@@ -96,7 +96,7 @@
 | `recent.ts` | the pages by their last change, the latest first | `recentPages` |
 | `tags.ts` | the tag cloud and the pages of a tag from the index | `tagCloud`, `pagesWithTag`, everything of `tag-model` |
 | `findings.ts` | the findings as they are shown now: stored, due for review, and of own rules | `bundleFindings`, `countPageFindings` |
-| `rule-pages.ts` | the rules bundles state themselves and their findings | `StatedRule`, `rulesFor`, `ownFindings` |
+| `rule-pages.ts` | the rules bundles state themselves, the shared ones, and their findings | `RulesChoice`, `configureRules`, `StatedRule`, `statedRules`, `rulesFor`, `ownFindings` |
 | `vocabulary.ts` | what a type or a tag means to a reader and which name an alias stands for, the shared vocabulary, and what is not unified | `configureVocabulary`, `VocabularyChoice`, `Definition`, `Vocabulary`, `vocabulary`, `vocabularyReport`, `UsedTerm`, `VocabularyReport` |
 | `type-pages.ts` | the concepts of a type and the counts of the types from the index | `conceptsOfType`, `TypeCount`, `typeCounts` |
 | `graph-model.ts` | the shape of a graph, colour slots; no import | `GRAPH_LIMIT`, `TYPE_COLOURS`, `ColourSlot`, `GraphNode`, `GraphEdge`, `GraphType`, `GraphData`, `typeSlots`, `degreesOf` |

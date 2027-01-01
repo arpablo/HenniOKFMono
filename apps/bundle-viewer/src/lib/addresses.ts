@@ -144,6 +144,9 @@ export const VIEWER_PATH = "/settings/viewer";
 /** The shared vocabulary of types and tags and what it lacks, for the admin. */
 export const VOCABULARY_PATH = "/settings/vocabulary";
 
+/** The rules for all bundles and every rule that counts, for the admin. */
+export const RULES_PATH = "/settings/rules";
+
 /** How a map is laid out for a PDF, for the admin. */
 export const PRINT_LAYOUT_PATH = "/settings/print";
 

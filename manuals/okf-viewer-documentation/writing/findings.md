@@ -3,7 +3,7 @@ type: Guide
 title: Findings
 description: What the viewer notes when a bundle breaks a rule of OKF, where to read it, and how to check a bundle without the viewer.
 tags: [findings, conformance, completeness, rules, check-bundle]
-generated: { by: claude-code/2.1.358, at: "2027-01-01T16:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-01T17:00:00Z" }
 ---
 
 # What a finding is
@@ -98,7 +98,8 @@ What is missing stands on the page **Findings** under the title of your rule,
 with a link **Read the rule**. Explain in the text of the rule why it is there
 and how to repair a page. The finding counts like any other, but it never
 decides whether the bundle conforms with OKF. The rule applies to the bundle
-it stands in.
+it stands in, and an admin can let the rules of one bundle count for [all
+bundles](../running/rules.md).
 
 ![A finding of an own rule on the page Findings](../images/own-rule.png)
 
@@ -168,6 +169,13 @@ bundle reaches a viewer, those of its own rules included.
 npm run check-bundle -- <path-to-your-bundle>
 ```
 
+To check with the [rules for all bundles](../running/rules.md) too, name the
+bundle that holds them:
+
+```bash
+npm run check-bundle -- <path-to-your-bundle> --rules <path-to-the-rules>
+```
+
 The path leads to a bundle, a folder of bundles or a zip file. A folder
 without an `index.md` whose subfolders hold Markdown files counts as a
 folder of bundles, as it does in the viewer. A
@@ -180,7 +188,7 @@ tells the result:
 | --- | --- |
 | 0 | no finding is as grave as asked for |
 | 1 | at least one error, or a finding of the level given with `--fail-on` |
-| 2 | nothing to check, such as a wrong path or a damaged zip file |
+| 2 | nothing to check, such as a wrong path or a damaged zip file, or `--rules` leads to no bundle or to several |
 
 With `--fail-on warning` a warning counts too. `--fail-on info` counts
 every finding and `--fail-on never` none. `--json` gives the findings as

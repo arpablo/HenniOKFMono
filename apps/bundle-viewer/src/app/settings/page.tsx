@@ -12,6 +12,7 @@ import { getTexts } from "../../i18n/server";
 import {
   FOLDERS_PATH,
   PRINT_LAYOUT_PATH,
+  RULES_PATH,
   SETTINGS_PATH,
   SOURCES_PATH,
   VIEWER_PATH,
@@ -125,7 +126,10 @@ export default async function SettingsPage({
   const semantic = await semanticStatus();
   const releases = releaseOrigin() !== null;
   const vocabulary = extensionOn("vocabulary");
+  const rules = extensionOn("rules");
   const print = featureActive("pdf");
+  // What stands in the library beside the sources and the folders.
+  const more = Number(vocabulary) + Number(rules);
   // One to three tiles stand in the area of the viewer.
   const viewerTiles = 1 + Number(print) + Number(releases);
   return (
@@ -165,11 +169,19 @@ export default async function SettingsPage({
             place="settings-vocabulary"
           />
         )}
-        {/* Beside two tiles it fills the row, below three it has a row of its own. */}
+        {rules && (
+          <SettingsTile
+            title={t.rulesSettings.title}
+            text={S.rulesArea}
+            href={RULES_PATH}
+            place="settings-rules"
+          />
+        )}
+        {/* It fills the row beside two or four tiles, and has one of its own below three. */}
         <div
-          className={`min-w-0 empty:hidden ${vocabulary ? "lg:col-span-3" : "md:max-lg:col-span-2"}`}
+          className={`min-w-0 empty:hidden ${["md:max-lg:col-span-2", "lg:col-span-3", "md:col-span-2"][more]}`}
         >
-          <FeatureSettings t={t} locale={locale} query={await searchParams} row={vocabulary} />
+          <FeatureSettings t={t} locale={locale} query={await searchParams} row={more === 1} />
         </div>
       </Area>
       {/* Rows of two tiles and one from lg; three tiles take a row of their own. */}

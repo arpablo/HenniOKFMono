@@ -71,6 +71,34 @@ describe("checkBundles", () => {
     );
   });
 
+  it("applies the rules of another bundle, which is not checked itself", async () => {
+    const dir = tempDir("shared");
+    writeFiles(dir, {
+      "books/one/index.md": "# One\n\n* [A](a.md)\n",
+      "books/one/a.md": `${page("A")}Text.\n`,
+      "books/rules/index.md": "# Rules\n\n* [R](r.md)\n",
+      "books/rules/r.md":
+        "---\ntype: OKF-Rule\ntitle: No author\nx-okf-rule: { severity: error, for: { type: Note }, require: [{ field: author }] }\n---\n",
+    });
+    const at = (name: string) => path.join(dir, "books", name);
+    const own = async (target: string, rules?: string) =>
+      (await checkBundles(target, NOW, rules)).bundles.map((b) => [
+        b.bundle,
+        b.conformant,
+        b.findings.filter((f) => f.own).map((f) => f.code),
+      ]);
+    expect(await own(at("one"), at("rules"))).toEqual([["one", true, ["own:rules/r"]]]);
+    // The choice is forgotten, and a bundle that is among those checked is taken once.
+    expect(await own(at("one"))).toEqual([["one", true, []]]);
+    expect(await own(path.join(dir, "books"), at("rules"))).toEqual([
+      ["one", true, ["own:rules/r"]],
+      ["rules", true, []],
+    ]);
+    await expect(checkBundles(at("one"), NOW, path.join(dir, "books"))).rejects.toThrow(
+      "2 bundles",
+    );
+  });
+
   it("reads a zip file and leaves nothing behind", async () => {
     const zip = path.join(tempDir("zip"), "lamp.zip");
     const file = new ZipFile();
@@ -125,6 +153,8 @@ describe("npm run check-bundle", () => {
       ["empty"],
       ["broken.zip"],
       ["good", "--fail-on", "x"],
+      ["good", "--rules", "nowhere"],
+      ["good", "--rules", "empty"],
     ]) {
       expect(run(dir, ...args).status, args.join(" ")).toBe(2);
     }

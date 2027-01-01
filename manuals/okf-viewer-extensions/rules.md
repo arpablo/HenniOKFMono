@@ -3,10 +3,10 @@ type: Specification
 title: Rules of a bundle
 description: "A concept of the type OKF-Rule says what the concepts of its bundle need, such as a source on every recipe. The viewer checks it and lists what is missing among the findings."
 tags: [extensions, rules, findings, quality]
-generated: { by: claude-code/2.1.358, at: "2027-01-01T16:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-01T17:00:00Z" }
 x-okf-scp:
   id: urn:uuid:8d1f507e-e8fd-4810-a582-01490fba3a12
-  revision: 1
+  revision: 2
 ---
 
 # What a rule is
@@ -97,7 +97,13 @@ look at headings or at the words of the text.
 
 # Where a rule counts
 
-A rule counts in its own bundle, without a setting. It MUST NOT decide
+A rule counts in its own bundle, without a setting. A library MAY name one
+bundle whose rules count for its other bundles too, and MAY leave single
+bundles out. There the rules of the bundle itself still count. A reader who
+may not see the bundle with the rules MUST NOT learn of them through a
+finding.
+
+A rule MUST NOT decide
 whether a bundle conforms with OKF, also with the severity `error`. It
 cannot switch a finding of the viewer off.
 
@@ -109,7 +115,10 @@ cannot switch a finding of the viewer off.
 * The finding counts among the errors, warnings or infos of the bundle and
   of its page.
 * `check-bundle` and the tool `list_findings` give it with the code
-  `own:<bundle>/<page>`.
+  `own:<bundle>/<page>`. The bundle in the code is the one with the rule.
+* An admin chooses the rules for all bundles at **Rules** in the settings. A
+  finding of them says **Rule for all bundles**.
+* `check-bundle` takes them from a second bundle with `--rules <path>`.
 * A concept that breaks several conditions of one rule has one finding.
 
 # Findings

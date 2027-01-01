@@ -3,7 +3,7 @@ type: Reference
 title: The framework for converters
 description: What a converter gets and gives back, the rules for its files, the options and variables of its command line, and what the framework does by itself.
 tags: [reference, converters, packages]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T17:15:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-01T17:00:00Z" }
 ---
 
 `@okfmono/okf-producer` runs a converter that turns another format into OKF. The
@@ -132,4 +132,4 @@ The parts can be used on their own, such as in a test.
 | `produce` | `produce()` runs the converter, checks its bundles and works out their versions. |
 | `serve` | `serve()` starts the web service that a viewer reads as a source. |
 | `publish` | `publish()` writes the bundles into a folder or as one commit into a Git repository. |
-| `check` | `checkSources()` gives the findings a viewer would show, and `checkReport()` prints them. |
+| `check` | `checkSources()` gives the findings a viewer would show, with `rules` also those of the rules for all bundles, and `checkReport()` prints them. |

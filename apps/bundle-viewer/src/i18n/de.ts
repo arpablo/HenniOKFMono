@@ -60,6 +60,7 @@ export const de: Texts = {
       "Den Titel der Bibliothek setzen und die Bundles in Ordner und Unterordner sortieren, mit Titelbildern.",
     vocabularyArea:
       "Für alle Bundles einmal festlegen, was ein Typ oder ein Tag bedeutet und wie er noch heißt.",
+    rulesArea: "Regeln für alle Bundles wählen und sehen, was der Viewer alles prüft.",
     printArea:
       "Wie eine Map als PDF aussieht: Papier, Ränder, Schrift und was auf jeder Seite steht.",
     viewerArea:
@@ -218,7 +219,7 @@ export const de: Texts = {
       vocabulary:
         "Eine Seite vom Typ OKF-Typedef oder OKF-Tagdef sagt, was ein Typ oder ein Tag bedeutet, und mit x-okf-aliases, welche anderen Namen er hat. Der Viewer zeigt die Bedeutung über den Seiten des Typs oder Tags und fasst die anderen Namen zusammen, in den Wolken, in der Suche und für Agenten über MCP. Ein Bundle kann das Vokabular für die ganze Bibliothek enthalten.",
       rules:
-        "Eine Seite vom Typ OKF-Rule sagt mit x-okf-rule, was die Konzepte ihres Bundles brauchen, zum Beispiel eine Quelle bei jedem Rezept. Der Viewer prüft das und zeigt bei den Befunden des Bundles, was fehlt. Über die Konformität mit OKF entscheidet eine solche Regel nie.",
+        "Eine Seite vom Typ OKF-Rule sagt mit x-okf-rule, was die Konzepte ihres Bundles brauchen, zum Beispiel eine Quelle bei jedem Rezept. Der Viewer prüft das und zeigt bei den Befunden des Bundles, was fehlt. Ein Bundle kann die Regeln für die ganze Bibliothek enthalten. Über die Konformität mit OKF entscheidet eine solche Regel nie.",
       scp: "Konzept-ids, Revisionen, Sprachen und Relationen zwischen Konzepten. Der Viewer zeigt Kopien, Übersetzungen und neuere Revisionen einer Seite.",
       ratings:
         "Fünf Sterne unter jeder Seite, mit dem Durchschnitt für alle, und die Liste Favoriten des angemeldeten Kontos. Solange das aus ist, bleiben die bisherigen Bewertungen gespeichert.",
@@ -478,6 +479,40 @@ export const de: Texts = {
     more: "{n} weitere",
     onePage: "1 Seite",
     pages: "{n} Seiten",
+  },
+  rulesSettings: {
+    title: "Regeln",
+    text: "Was der Viewer in jedem Bundle prüft. Eigene Regeln stehen als Seiten in einem Bundle, und ein Bundle kann die Regeln für die ganze Bibliothek enthalten.",
+    off: "Die Regeln der Bundles sind ausgeschaltet. Einschalten kannst du sie unter",
+    saved: "Gespeichert. Die Regeln gelten sofort.",
+    error: "Das ließ sich nicht speichern. Nichts wurde geändert.",
+    shared: "Regeln für alle Bundles",
+    none: "Keine, jedes Bundle hat nur seine eigenen Regeln",
+    gone: "Ein Bundle, das nicht mehr in der Bibliothek ist",
+    option: "{title} (Regeln: {n})",
+    sharedHint:
+      "Die Regeln dieses Bundles gelten für die ganze Bibliothek, neben denen, die ein Bundle für sich selbst festlegt. Über die Konformität mit OKF entscheiden sie nie.",
+    noRules: "Noch kein Bundle enthält eine Regel. Schreibe eine Seite vom Typ OKF-Rule.",
+    hidden: "Gäste sehen „{title}“ nicht. Für sie gelten die Regeln darin nicht.",
+    exempt: "Bundles ausnehmen",
+    exemptHint:
+      "In diesen Bundles gelten die Regeln für alle nicht. Ihre eigenen Regeln gelten weiter.",
+    save: "Speichern",
+    own: "Deine eigenen Regeln",
+    ownHint:
+      "Wie viele Seiten jede Regel gerade verletzen. Ein Klick auf den Titel öffnet die Regel.",
+    all: "gilt für alle Bundles",
+    here: "gilt in {title}",
+    onePage: "1 Seite",
+    pages: "{n} Seiten",
+    faulty: "Regeln, die nicht gelten",
+    faultyHint: "Der Viewer kann sie nicht lesen. Korrigiere ihre Seiten im Bundle.",
+    builtIn: "Fest im Viewer",
+    builtInHint:
+      "Diese Regeln gelten immer, und keine lässt sich einzeln abschalten. Die einer Erweiterung gelten, solange sie eingeschaltet ist.",
+    okf: "OKF und die Bibliothek",
+    inactive: "ausgeschaltet",
+    nothing: "Es gibt keine.",
   },
   typePage: {
     allBundles: "Konzepte dieses Typs in allen Bundles zeigen",

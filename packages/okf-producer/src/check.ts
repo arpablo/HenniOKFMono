@@ -8,6 +8,7 @@ import { buildIndex } from "@okfmono/okf-index/build";
 import { configureIndex } from "@okfmono/okf-index/config";
 import { bundleFindings } from "@okfmono/okf-index/findings";
 import { closeIndex, listBundles } from "@okfmono/okf-index/read";
+import { configureRules } from "@okfmono/okf-index/rule-pages";
 import type { SourceOptions } from "@okfmono/okf-sources/contract";
 import {
   type SourceBundle,
@@ -43,24 +44,50 @@ export type Checked = {
 
 const temporary = () => fs.mkdtempSync(path.join(os.tmpdir(), "okf-check-"));
 
-/** Checks the bundles of sources. */
+/** Says that the source of the shared rules does not hold exactly one bundle. */
+export class SharedRulesError extends Error {}
+
+/**
+ * Checks the bundles of sources. The rules of the one bundle in `rules` count
+ * for all of them, as a viewer applies shared rules. That bundle is checked
+ * itself only when it is one of them; its `id` must differ from theirs.
+ */
 export async function checkSources(
   sources: Source[],
-  options: { now?: Date; token?: SourceOptions["token"] } = {},
+  options: { now?: Date; token?: SourceOptions["token"]; rules?: Source } = {},
 ): Promise<Checked> {
-  const { now = new Date(), token } = options;
+  const { now = new Date(), token, rules } = options;
   const dir = temporary();
   try {
     const storage = path.join(dir, "sources");
     const file = path.join(dir, "index.sqlite");
     const loaded = await loadSources(sources, { storage, token });
-    const { findings: all } = buildIndex(loaded.bundles, file, loaded.findings);
+    let extra: SourceBundle | null = null;
+    if (rules) {
+      const found = (await loadSources([rules], { storage, token })).bundles;
+      if (found.length !== 1) throw new SharedRulesError(`${found.length} bundles`);
+      const real = fs.realpathSync(found[0].root);
+      const same = loaded.bundles.find((b) => fs.realpathSync(b.root) === real);
+      // Behind the others, so that no slug changes for it.
+      if (!same) extra = { ...found[0], rank: sources.length };
+      const { directory } = same ?? found[0];
+      configureRules(() => ({
+        shared: (b) => b.directory === directory,
+        exempt: () => false,
+      }));
+    }
+    const { findings: all } = buildIndex(
+      extra ? [...loaded.bundles, extra] : loaded.bundles,
+      file,
+      loaded.findings,
+    );
     configureIndex({
       indexFile: () => file,
-      bundleRoot: bundleRootOf(sources, { storage }),
+      bundleRoot: bundleRootOf(rules ? [...sources, rules] : sources, { storage }),
     });
+    const checked = listBundles().filter((b) => b.directory !== extra?.directory);
     return {
-      bundles: listBundles().map((b) => {
+      bundles: checked.map((b) => {
         const findings = bundleFindings(b.slug, now).sort(compareFindings);
         return {
           bundle: b.slug,
@@ -73,6 +100,7 @@ export async function checkSources(
       problems: all.filter((f) => f.bundle === null),
     };
   } finally {
+    configureRules(null);
     closeIndex();
     fs.rmSync(dir, { recursive: true, force: true });
   }

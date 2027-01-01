@@ -256,6 +256,9 @@ export async function createOkfMcpServer(
   };
   // A definition is named only while its bundle is served.
   const known = (d: Definition | undefined) => (d && visible(d.bundle) ? d : undefined);
+  // So is a shared rule: neither its text nor its address leaves a bundle that is not.
+  const findingsOf = (slug: string) =>
+    bundleFindings(slug, now()).filter((f) => !f.own || visible(f.own.bundle));
   const bundleOf = (slug: string) => (visible(slug) ? getBundle(slug) : null);
   const readOnly = { readOnlyHint: true, openWorldHint: false } as const;
   // Beside the address of the resource (`uri`), which only an MCP client can open.
@@ -842,7 +845,7 @@ export async function createOkfMcpServer(
     async ({ bundle }) => {
       const b = bundleOf(bundle);
       if (!b) return failure(`There is no bundle "${bundle}".`);
-      const findings = bundleFindings(bundle, now());
+      const findings = findingsOf(bundle);
       const nodes = outline(bundle).map((n) => {
         const route = n.pageId ? (getPage(bundle, n.pageId)?.route ?? null) : null;
         return {
@@ -1029,7 +1032,7 @@ export async function createOkfMcpServer(
     {
       title: "Findings of a bundle",
       description:
-        "What a bundle does not follow of OKF or of the OKF Structured Concept Profile, what the server cannot show as it is meant, and what the rules find that the bundle states itself in pages of the type OKF-Rule (codes own:..., with ruleUrl; they never decide conformance): per finding the code, severity, rule, file, route of the page, line and text. With the counts per severity and whether the bundle conforms with OKF. Narrow it with severity, code or route.",
+        "What a bundle does not follow of OKF or of the OKF Structured Concept Profile, what the server cannot show as it is meant, and what the rules find that the bundle, or the bundle of the shared rules, states in pages of the type OKF-Rule (codes own:..., with ruleUrl; they never decide conformance): per finding the code, severity, rule, file, route of the page, line and text. With the counts per severity and whether the bundle conforms with OKF. Narrow it with severity, code or route.",
       inputSchema: z.object({
         bundle: z.string().describe("The slug of the bundle."),
         severity: z.enum(SEVERITIES).optional().describe("Only findings of this severity."),
@@ -1041,7 +1044,7 @@ export async function createOkfMcpServer(
     async ({ bundle, severity, code, route }) => {
       const found = bundleOf(bundle);
       if (!found) return failure(`There is no bundle "${bundle}".`);
-      const own = () => rulesFor(bundle).some((r) => r.code === code);
+      const own = () => rulesFor(bundle).some((r) => r.code === code && visible(r.bundle));
       if (code !== undefined && !isFindingCode(code) && !own()) {
         return failure(`There is no finding code "${code}".`);
       }
@@ -1049,7 +1052,7 @@ export async function createOkfMcpServer(
       if (route !== undefined && !page) {
         return failure(`There is no page "${route}" in "${bundle}".`);
       }
-      const all = bundleFindings(bundle, now());
+      const all = findingsOf(bundle);
       const chosen = all.filter(
         (f) =>
           (severity === undefined || f.severity === severity) &&
