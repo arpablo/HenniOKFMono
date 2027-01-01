@@ -145,6 +145,9 @@ export const okfDe: OkfLabels = {
       "Fällig heißt, der Inhalt sollte erneut geprüft werden, nicht, dass er falsch ist.",
     malformed: "Prüfdatum nicht lesbar: {raw}",
     dueOn: "Zur Überprüfung fällig am {date}",
+    sourceNewer: "Quelle seit der Prüfung geändert:",
+    sourceNewerText:
+      "{sources}. Die Seite kann weiter stimmen, aber ihre Prüfung deckt die Änderung nicht ab.",
     sources: "Quellen",
     sourceChanged: "Quelle geändert am {date}",
     uses: "{n} Nutzungen",
@@ -187,6 +190,7 @@ export const okfDe: OkfLabels = {
     deprecated: "Veraltet",
     stale: "Zur Überprüfung fällig",
     malformed: "Prüfdatum nicht lesbar",
+    sourceChanged: "Geändert am {date}, nach der Prüfung dieser Seite",
   },
   concept: {
     technical: "Technische Details",

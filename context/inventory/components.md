@@ -64,7 +64,7 @@
 | `styles.css` | the shared style sheet for Tailwind CSS 4 | tokens `--*-okf-*`, classes `okf-*` |
 | `tier-badge.tsx` | the badge of a tier (client) | `TierIcon`, `TierBadge` |
 | `time.tsx` | an instant in UTC | `formatInstant`, `Instant` |
-| `trust.tsx` | badges, banners, notices, sources and provenance panels | `PROVENANCE_ID`, `SOURCES_ID`, `ActorView`, `Badges`, `DeprecatedBanner`, `StaleNotice`, `SourceCredibility`, `SourcesPanel`, `ProvenancePanel` |
+| `trust.tsx` | badges, banners, notices, sources and provenance panels | `PROVENANCE_ID`, `SOURCES_ID`, `ActorView`, `Badges`, `DeprecatedBanner`, `StaleNotice`, `ChangedSource`, `SourceChangedNotice`, `SourceCredibility`, `SourcesPanel`, `ProvenancePanel` |
 
 ## `@okfmono/okf-styles`
 

@@ -72,6 +72,30 @@ export function computeTrust(page: TrustInput): Trust {
 }
 
 /**
+ * When a source changed after the check of the page that builds on it, else
+ * null. `source` is a concept of the same bundle that a `sources` entry of
+ * the page names (the derivation edge of OKF §5.1); its last meaningful
+ * change is its `generated.at`. It is held against the latest of the current
+ * events that carry the tier: for a human-reviewed page those of people, so a
+ * nightly process does not hide that the review is older. A page without a
+ * current event and a source without a readable `generated.at` give null.
+ * A signal beside the tier, which §5.3 computes from the page alone.
+ */
+export function sourceChangedSince(
+  page: TrustInput,
+  source: Pick<ConceptMetadata, "generated">,
+): string | null {
+  const changed = source.generated?.at;
+  if (changed?.state !== "instant") return null;
+  const { tier, history } = computeTrust(page);
+  // The history is sorted, latest first.
+  const check = history.find(
+    (h) => h.state === "current" && (tier !== "human-reviewed" || h.event.by?.human),
+  )?.event.at;
+  return check?.state === "instant" && changed.ms > check.ms ? changed.iso : null;
+}
+
+/**
  * Whether the tier badge is shown (unconfirmed determination of Claude, open
  * question 7): only on the concepts of a bundle in which at least one concept
  * has `generated` or `verified`.

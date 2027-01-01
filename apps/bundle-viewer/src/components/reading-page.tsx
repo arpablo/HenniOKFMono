@@ -4,7 +4,7 @@ import { shortTitle } from "../lib/short-title";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { pageTrust } from "@okfmono/okf/trust";
+import { pageTrust, sourceChangedSince } from "@okfmono/okf/trust";
 import {
   conceptFields,
   countPageFindings,
@@ -59,8 +59,10 @@ import { ReadingLayout } from "@okfmono/okf-react/reading-layout";
 import type { Lookup } from "@okfmono/okf-react/path-field";
 import {
   Badges,
+  type ChangedSource,
   DeprecatedBanner,
   ProvenancePanel,
+  SourceChangedNotice,
   type SourceCredibility,
   SourcesPanel,
   StaleNotice,
@@ -254,16 +256,26 @@ export function ReadingPage({
   };
   const concept = page.kind === "concept";
   const trust = concept ? pageTrust(conceptFields(page), now) : null;
-  // A source that is a concept of this bundle shows its tier and staleness, one level deep.
+  // A source that is a concept of this bundle shows its tier and staleness, one level deep,
+  // and whether it changed after the check of this page, which the notice above the text names.
   const credibility = new Map<number, SourceCredibility>();
+  const changedSources = new Map<string, ChangedSource>();
   for (const s of page.sources) {
     if (s.resource.state !== "page" || !s.resource.pageId) continue;
     const target = view.byId.get(s.resource.pageId);
     if (!target || target.kind !== "concept" || target.pageId === page.pageId) continue;
     const other = pageTrust(conceptFields(target), now);
+    const changed = concept
+      ? sourceChangedSince(conceptFields(page), conceptFields(target))
+      : null;
+    if (changed) {
+      const href = pageHref(view, target.file);
+      changedSources.set(target.pageId, { title: target.title, href, changed });
+    }
     credibility.set(s.n, {
       tier: bundle.usesTrust ? other.trust.tier : null,
       stale: other.staleness.state === "stale",
+      changed,
     });
   }
   const contract = page.contract;
@@ -512,6 +524,7 @@ export function ReadingPage({
             </div>
           </PageHead>
           {trust && <StaleNotice staleness={trust.staleness} locale={locale} t={t} />}
+          <SourceChangedNotice sources={[...changedSources.values()]} locale={locale} t={t} />
           {page.scp && copies && (
             <NewerRevisionNotice scp={page.scp} newer={copies.newer} href={placeHref} t={t} />
           )}

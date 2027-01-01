@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2027-01-01
+* **Update**: a page says above its text when a page it is based on changed after its check. [Trust and lifecycle](reading/trust-and-lifecycle.md#when-a-source-has-changed) says when.
 * **Update**: a slider on the start page and on the page of a folder makes the tiles smaller. [The start page, folders and bundles](reading/start-page.md) says so.
 
 ## 2026-12-31

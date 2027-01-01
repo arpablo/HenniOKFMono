@@ -116,6 +116,21 @@ const BUNDLES: Record<string, Record<string, string>> = {
       '[Second](second.md), [its part](second.md#part), [Plain](../plain.md).\n\n[Aside](aside.md "embed")',
     ),
     "way/second.md": concept("Second", "Text.\n\n## Part\n\nMore."),
+    "rule.md": concept(
+      "Rule",
+      "The rule.",
+      'generated: { by: "human:a", at: "2026-08-01T00:00:00Z" }\n',
+    ),
+    "built.md": concept(
+      "Built",
+      "On the rule.",
+      'generated: { by: "agent/1", at: "2026-06-01T00:00:00Z" }\nverified: { by: "human:a", at: "2026-07-01T00:00:00Z" }\nsources:\n  - { id: rule, resource: /rule.md }\n  - { id: again, resource: rule.md }\n',
+    ),
+    "checked.md": concept(
+      "Checked",
+      "On the rule.",
+      'generated: { by: "agent/1", at: "2026-06-01T00:00:00Z" }\nverified: { by: "human:a", at: "2026-09-01T00:00:00Z" }\nsources:\n  - { id: rule, resource: /rule.md }\n',
+    ),
     "way/aside.md": concept("Aside", "See [Second](second.md)."),
   },
   other: {
@@ -214,6 +229,20 @@ describe("a page in the reading view", () => {
     expect(sections).not.toContain("Whole part.");
     expect(count(sections, 'data-embed-comments="3"')).toBe(2);
     expect(count(render("outer"), "Text two.")).toBe(1);
+  });
+
+  it("names a source that changed after the check, and leaves the tier", () => {
+    const html = render("built");
+    expect(count(html, "okf-notice--source-changed")).toBe(1);
+    expect(html).toMatch(
+      /okf-notice--source-changed.*?Source changed since the check:<\/strong> <span><a href="[^"]*\/rule">Rule<\/a>/,
+    );
+    // Two entries name the same page: one line above the text, a mark at each entry.
+    expect(count(html.split("okf-notice--source-changed")[1].split("</p>")[0], "<a ")).toBe(1);
+    expect(count(html, "okf-marker--source-changed")).toBe(2);
+    expect(html).toContain("okf-badge--human-reviewed");
+    expect(render("checked")).not.toContain("source-changed");
+    expect(render("plain")).not.toContain("source-changed");
   });
 
   it("leaves a link where a circle closes or the source is gone", () => {

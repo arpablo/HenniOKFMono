@@ -172,6 +172,10 @@ On 2026-12-06:
      view of the reader for an ordinary `index.md` too: it resolves the
      index recursively and shows the result as a virtual map. Determination
      MP.
+202. **A notice when a source changed after the check** (2027-01-01). The
+     user wants a small notice on a page whose source in the same bundle
+     changed after the page was checked, with the fields of OKF 0.3 alone: a
+     line above the text and a mark at the source. The trust tier stays.
 
 ## Determined by Claude, confirmed
 
@@ -508,6 +512,13 @@ On 2026-12-08, confirmed with decision 47:
   page of each index that lists anything, not every concept page. The feature
   `reader` switches it, without the extension `maps`. Links keep their plain
   address, since an index is no choice of contents.
+- **MU. When a source counts as changed after the check** (decision 202,
+  2027-01-01, unconfirmed). The `generated.at` of the source is held against
+  the latest current check that carries the tier, so a nightly process does
+  not hide an older human review. The `last_modified` of the entry is not
+  used, since it is a copy that can differ. Sources outside the bundle give
+  no notice, one level deep only, and there is no switch. MCP, the search and
+  the reader for maps do not name it.
 - **MA. Where the focus goes when a link leads into the reader**
   (2026-12-29, unconfirmed). The heading of the entry takes the focus,
   without a frame, and no longer its button, which browsers framed although

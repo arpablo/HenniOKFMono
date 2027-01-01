@@ -147,6 +147,9 @@ export const okfEn = {
     dueSentence: "Stale means the content should be checked again, not that it is wrong.",
     malformed: "Review date malformed: {raw}",
     dueOn: "Due for review on {date}",
+    sourceNewer: "Source changed since the check:",
+    sourceNewerText:
+      "{sources}. The page may still be right, but its check does not cover the change.",
     sources: "Sources",
     sourceChanged: "Source changed on {date}",
     uses: "{n} uses",
@@ -189,6 +192,7 @@ export const okfEn = {
     deprecated: "Deprecated",
     stale: "Due for review",
     malformed: "Review date malformed",
+    sourceChanged: "Changed on {date}, after the check of this page",
   },
   concept: {
     technical: "Technical details",

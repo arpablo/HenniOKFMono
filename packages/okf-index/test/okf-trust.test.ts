@@ -17,6 +17,7 @@ import {
   followReplacement,
   pageTrust,
   showsTierBadge,
+  sourceChangedSince,
 } from "@okfmono/okf/trust";
 import { FIXTURES, cleanUp, setIndex, tempDir } from "../../../test-support/helpers";
 import { indexConfig } from "@okfmono/okf-index/config";
@@ -114,6 +115,37 @@ describe("trust tiers (§5.3), the edge cases", () => {
   it("rule 42: the tier is advisory; the badge shows only where the bundle uses trust", () => {
     expect(showsTierBadge({ usesTrust: false })).toBe(false);
     expect(showsTierBadge({ usesTrust: true })).toBe(true);
+  });
+});
+
+describe("a source that changed after the check (§5.1, §5.3)", () => {
+  const GEN = "generated: { by: agent/1, at: 2026-06-20T12:00:00Z }";
+  const source = (time: string) => meta(`generated: { by: agent/2, at: ${time} }`);
+  const since = (yaml: string, time: string) => sourceChangedSince(meta(yaml), source(time));
+  const HUMAN = `${GEN}\nverified: { by: "human:a", at: 2026-07-01T00:00:00Z }`;
+
+  it("names the change only when it came after the check", () => {
+    expect(since(HUMAN, "2026-06-30T23:59:59Z")).toBeNull();
+    expect(since(HUMAN, "2026-07-01T00:00:00Z")).toBeNull();
+    expect(since(HUMAN, "2026-07-01T00:00:01Z")).toMatch(/^2026-07-01T00:00:01/);
+  });
+
+  it("says nothing without a current check or without a readable change of the source", () => {
+    expect(since(GEN, "2026-08-01T00:00:00Z")).toBeNull();
+    expect(
+      since(`${GEN}\nverified: { by: "human:a", at: 2026-06-01T00:00:00Z }`, "2026-08-01"),
+    ).toBeNull();
+    expect(since(HUMAN, "soon")).toBeNull();
+    expect(sourceChangedSince(meta(HUMAN), meta(""))).toBeNull();
+    expect(sourceChangedSince(meta(HUMAN), meta("generated: { by: agent/2 }"))).toBeNull();
+  });
+
+  it("a later process does not hide that the human review is older", () => {
+    const both = `${GEN}\nverified:\n  - { by: "human:a", at: 2026-07-01T00:00:00Z }\n  - { by: "process:nightly", at: 2026-09-01T00:00:00Z }`;
+    expect(since(both, "2026-08-01T00:00:00Z")).not.toBeNull();
+    const machine = `${GEN}\nverified: { by: "process:nightly", at: 2026-09-01T00:00:00Z }`;
+    expect(since(machine, "2026-08-01T00:00:00Z")).toBeNull();
+    expect(since(machine, "2026-09-02T00:00:00Z")).not.toBeNull();
   });
 });
 

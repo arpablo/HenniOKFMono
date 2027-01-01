@@ -60,7 +60,7 @@ column are listed in [Finding codes](findings.md).
 | 33 | §5.1 | – | `id`, `title`, `author`, `usage_count`, `last_modified`, `usage_window` | sources panel |
 | 34 | §5.1 | C | the footnote label is the join key; do not parse footnote text | the trust model |
 | 35 | §5.1 | C SHOULD | read `usage_count` as liveness and trend, not as a score | shown as "uses in window", never ranked |
-| 36 | §5.1 | C MAY | read the sources of an in-bundle source recursively | one level deep in the sources panel |
+| 36 | §5.1 | C MAY | read the sources of an in-bundle source recursively | one level deep in the sources panel, and a notice when such a source changed after the check (`sourceChangedSince`) |
 | 37 | §5.2 | P | `generated.by` required; `generated.at` is the last meaningful change | read and shown |
 | 38 | §5.2 | C | events need `by` and `at`, else ignored; the latest `at` is the most recent check | the trust model |
 | 39 | §5.2 | C MUST | a bare `verified` mapping is a list of one | metadata model, rule 2 |

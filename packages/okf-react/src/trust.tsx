@@ -198,6 +198,42 @@ export function StaleNotice({
   return null;
 }
 
+/** A source of the page that changed after the check of the page. */
+export type ChangedSource = { title: string; href: string | null; changed: string };
+
+/**
+ * The notice of a page whose check is older than the last change of a concept
+ * it names as its source (`sourceChangedSince` in `@okfmono/okf/trust`). It
+ * stands beside the tier and never changes it.
+ */
+export function SourceChangedNotice({
+  sources,
+  locale,
+  t,
+}: {
+  sources: ChangedSource[];
+  locale: Locale;
+  t: OkfLabels;
+}) {
+  if (sources.length === 0) return null;
+  const list = sources.map((s, i) => (
+    <span key={i}>
+      {i > 0 && ", "}
+      {s.href ? <a href={s.href}>{s.title}</a> : s.title} (
+      <Instant iso={s.changed} locale={locale} />)
+    </span>
+  ));
+  return (
+    <div className="okf-notice okf-notice--source-changed" role="note">
+      <ClockIcon />
+      <p>
+        <strong>{t.trust.sourceNewer}</strong>{" "}
+        {fill(t.trust.sourceNewerText, { sources: list })}
+      </p>
+    </div>
+  );
+}
+
 function usage(
   s: SourceEntry,
   shared: UsageWindow | null,
@@ -227,9 +263,14 @@ function usage(
 /**
  * The credibility of a source that is a concept of the same bundle: its tier and whether it is due
  * for review, one level deep, never more. `tier` is null where the bundle
- * shows no tiers.
+ * shows no tiers. `changed` is the instant of its last change when that came
+ * after the check of the page.
  */
-export type SourceCredibility = { tier: TrustTier | null; stale: boolean };
+export type SourceCredibility = {
+  tier: TrustTier | null;
+  stale: boolean;
+  changed?: string | null;
+};
 
 export function SourcesPanel({
   collapsible = false,
@@ -273,9 +314,12 @@ export function SourcesPanel({
         const used = usage(s, usageWindow, locale, t);
         if (used) details.push(<span key="usage">{used}</span>);
         const cred = credibility?.get(s.n);
-        if (cred && (cred.tier || cred.stale)) {
+        if (cred && (cred.tier || cred.stale || cred.changed)) {
           details.push(
-            <span key="credibility" className="okf-source__credibility inline-flex gap-2">
+            <span
+              key="credibility"
+              className="okf-source__credibility inline-flex flex-wrap items-center gap-x-2 gap-y-1"
+            >
               {cred.tier && (
                 <span className={`okf-badge okf-badge--tier okf-badge--${cred.tier}`}>
                   <TierIcon tier={cred.tier} />
@@ -283,6 +327,13 @@ export function SourcesPanel({
                 </span>
               )}
               {cred.stale && <span className="okf-marker--stale">{t.markers.stale}</span>}
+              {cred.changed && (
+                <span className="okf-marker--source-changed">
+                  {fill(t.markers.sourceChanged, {
+                    date: <Instant iso={cred.changed} locale={locale} />,
+                  })}
+                </span>
+              )}
             </span>,
           );
         }
