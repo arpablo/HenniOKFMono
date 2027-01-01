@@ -120,7 +120,7 @@ any finding. A finding code that is added gets its row in
 `context/findings.md`. Names of a network, domains and paths of a single
 computer stand only as placeholders (`<subdomain>.<domain>`). Only
 `welcome-to-the-okf-viewer` names the public viewer, to link to its
-documentation (decision 200). A release adds its entry to `whats-new.md` there.
+documentation (decision 201). A release adds its entry to `whats-new.md` there.
 
 ## Way of working
 

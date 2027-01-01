@@ -7,8 +7,8 @@ The newest state stands first. The list of all entries is in
 ## 2027-01-01: an entry point with what is new
 
 `manuals/welcome-to-the-okf-viewer` explains OKF and SCP in plain words, leads
-to the documentation and tells what is new in each release (decision 200,
-determination MS). The welcome page links to it. An admin of a library that
+to the documentation and tells what is new in each release (decision 201,
+determination MT). The welcome page links to it. An admin of a library that
 already exists sorts it into a folder at `/settings/folders` and puts it in
 focus.
 

@@ -124,7 +124,7 @@ The rules for entries and the list of all of them are in
     concept, a map adds another order of reading. It names the advantages,
     the reader, the e-book and the PDF, reads well and has a title that
     draws readers. Determination MQ.
-200. **An entry point with what is new** (2027-01-01). The user wants a bundle
+201. **An entry point with what is new** (2027-01-01). The user wants a bundle
     "Welcome to the OKF Viewer" as the new entry point for users, admins and
     developers. It explains OKF and SCP to a layperson, links to the
     documentation on okfviewer.henrietteeinstein.cloud with short
@@ -132,7 +132,7 @@ The rules for entries and the list of all of them are in
     features. The user approved the proposal, also that the bundle stands in
     focus on the start page of the public viewer in place of the map Up and
     Running. This is the one place in `manuals/` with the name of a host.
-    Determination MS.
+    Determination MT.
 
 ## Determined by Claude, confirmed
 
@@ -165,8 +165,8 @@ On 2026-12-08, confirmed with decision 41:
 
 ## Determined by Claude, unconfirmed
 
-- **MS. How the entry point is laid out** (2027-01-01, unconfirmed). Decision
-  200. `manuals/welcome-to-the-okf-viewer` has four pages without folders. It
+- **MT. How the entry point is laid out** (2027-01-01, unconfirmed). Decision
+  201. `manuals/welcome-to-the-okf-viewer` has four pages without folders. It
   repeats no instructions, and the welcome page `/welcome` stays what shows the
   viewer on a first visit. It links to the bundle under "Where do you
   start?" and at its end, only when the library shows the bundle to the

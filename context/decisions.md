@@ -238,7 +238,7 @@ repository is looked up here.
 | 197 | The reader also for index pages | [reading](decisions/reading.md) |
 | 198 | An article on maps, the new part 4 of the series | [documents](decisions/documents.md) |
 | 199 | How complete a bundle is, only from fields of OKF | [application](decisions/application.md) |
-| 200 | An entry point with what is new | [documents](decisions/documents.md) |
+| 201 | An entry point with what is new | [documents](decisions/documents.md) |
 
 ## Determined by Claude, confirmed
 
@@ -581,7 +581,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | MP | How an index becomes a map for the reader | [reading](decisions/reading.md) |
 | MQ | How the article on maps is laid out | [documents](decisions/documents.md) |
 | MR | How the completeness of a bundle is counted | [application](decisions/application.md) |
-| MS | How the entry point is laid out | [documents](decisions/documents.md) |
+| MT | How the entry point is laid out | [documents](decisions/documents.md) |
 | MA | Where the focus goes when a link leads into the reader | [reading](decisions/reading.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |
