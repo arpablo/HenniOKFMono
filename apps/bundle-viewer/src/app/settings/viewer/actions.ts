@@ -3,9 +3,9 @@
 import { revalidatePath } from "next/cache";
 import { can } from "@okfmono/okf-accounts/roles";
 import { setGuestAccess } from "@okfmono/okf-next/guest-access";
-import { isDesktop } from "@okfmono/okf-next/instance";
 import { currentVisitor } from "@okfmono/okf-next/session";
 import { VIEWER_PATH } from "../../../lib/addresses";
+import { changesTheViewer } from "../../../lib/changes-viewer";
 import { readConfig } from "../../../lib/config";
 import { setIconHeight } from "../../../lib/display";
 import { changesIndex, switchExtension } from "../../../lib/extensions";
@@ -69,11 +69,4 @@ export async function setIconHeightAction(data: FormData): Promise<void> {
   if (!setIconHeight(readConfig(), String(data.get("iconHeight") ?? ""))) return;
   revalidatePath("/", "layout");
   revalidatePath(VIEWER_PATH);
-}
-
-/** The admin, or on the desktop the one person, who never signs in. */
-async function changesTheViewer(): Promise<boolean> {
-  if (isDesktop()) return true;
-  const who = await currentVisitor();
-  return !!who && can(who.role, "extensions");
 }

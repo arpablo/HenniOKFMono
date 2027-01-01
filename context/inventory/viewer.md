@@ -91,6 +91,7 @@
 | `src/lib/embed-view.ts` | the view of the embeds a reader chose, from the cookie `okf-embeds` |
 | `src/lib/shared-bundle.ts` | one bundle that counts for the whole library and the bundles left out, in a file of the data directory | `SharedBundle`, `sharedBundle` |
 | `src/lib/rules.ts` | the bundle with the shared rules and the bundles left out, in `rules.json` | `readSharedRules`, `setSharedRules`, `rulesChoice` |
+| `src/lib/changes-viewer.ts` | who may change how the viewer works, the admin or the person at the desktop application | `changesTheViewer` |
 | `src/lib/desktop-rules.ts` | the bundle the desktop application loads for its rules, also for its MCP server | `isRulesBundle`, `DESKTOP_RULES` |
 | `src/components/desktop-rules.tsx` | the buttons of the desktop application that load or remove it | `DesktopRules` |
 | `src/components/shared-bundle-form.tsx` | the form that chooses such a bundle, for the vocabulary and the rules | `SharedBundleForm` |

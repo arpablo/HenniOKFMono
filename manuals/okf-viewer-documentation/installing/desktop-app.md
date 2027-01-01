@@ -15,7 +15,9 @@ reader, e-book and PDF and the layouts work as in the web application. A
 map is saved as a PDF file directly, without the dialog to print.
 
 The gear leads to the features of the viewer. Each can be switched on and
-off there, as an admin does in [Extensions](../running/extensions.md).
+off there, as an admin does in [Extensions](../running/extensions.md). **Set
+up** beside the extension for PDFs leads to [the layout of
+PDFs](../running/pdf-layout.md).
 Accounts, comments, ratings, a shared vocabulary, sources, folders and the
 other settings are not part of the app.
 

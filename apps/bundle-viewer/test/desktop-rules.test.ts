@@ -72,6 +72,7 @@ describe("a bundle with rules in the desktop application", () => {
     expect(asksFor("/media/house/a.png", "house")).toBe(true);
     expect(asksFor("/bundles/kitchen?from=house", "house")).toBe(false);
     expect(desktopServes("/settings/rules")).toBe(true);
+    expect(desktopServes("/settings/print")).toBe(true);
     expect(desktopServes("/settings/vocabulary")).toBe(false);
   });
 
