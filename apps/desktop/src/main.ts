@@ -9,6 +9,9 @@
  * domain socket in the directory of the application, and the window shows it
  * on the scheme `okf-viewer` (`bridge.ts`). No network port is opened. When
  * another bundle is opened, the viewer starts anew with it.
+ *
+ * A second bundle can be loaded for its rules (`OKF_RULES`): they count for
+ * every bundle that is opened, until the person removes it.
  */
 
 import crypto from "node:crypto";
@@ -54,6 +57,8 @@ const PASSED_ON = ["OKF_STYLE", "OKF_REFRESH_SECONDS"];
 let viewer: Electron.UtilityProcess | null = null;
 /** The bundle the viewer shows now; null shows the start page. */
 let shown: string | null = null;
+/** The bundle whose rules count for the shown one; null without one. */
+let rules: string | null = null;
 let window: BrowserWindow | null = null;
 let quitting = false;
 /** A path the system handed over before the app was ready (`open-file`). */
@@ -76,20 +81,42 @@ const socketPath = () =>
   process.platform === "win32" ? pipeName : path.join(app.getPath("userData"), "viewer.sock");
 const stateFile = () => path.join(app.getPath("userData"), "state.json");
 
+/** What the app keeps between two starts: the bundle opened last and the one with the rules. */
+type State = { bundle?: string; rules?: string };
+
+function readState(): State {
+  try {
+    const { bundle, rules } = JSON.parse(fs.readFileSync(stateFile(), "utf8")) as Record<
+      string,
+      unknown
+    >;
+    return {
+      ...(typeof bundle === "string" && { bundle }),
+      ...(typeof rules === "string" && { rules }),
+    };
+  } catch {
+    return {};
+  }
+}
+
+/** Changes what the app keeps; `undefined` forgets a value. */
+function remember(change: State): void {
+  const state = { ...readState(), ...change };
+  fs.writeFileSync(stateFile(), `${JSON.stringify(state, null, 2)}\n`, { mode: 0o600 });
+}
+
 /** The bundle opened last, if it is still there. */
 function lastBundle(): string | null {
   const named = process.env.OKF_BUNDLE?.trim();
   if (named) return path.resolve(named);
-  try {
-    const { bundle } = JSON.parse(fs.readFileSync(stateFile(), "utf8")) as { bundle?: string };
-    return bundle && opensAsBundle(bundle) ? bundle : null;
-  } catch {
-    return null;
-  }
+  const { bundle } = readState();
+  return bundle && opensAsBundle(bundle) ? bundle : null;
 }
 
-function remember(bundle: string): void {
-  fs.writeFileSync(stateFile(), `${JSON.stringify({ bundle }, null, 2)}\n`, { mode: 0o600 });
+/** The bundle with the rules, also when it is gone: the page of the rules then says so. */
+function lastRules(): string | null {
+  const named = process.env.OKF_RULES?.trim();
+  return named ? path.resolve(named) : (readState().rules ?? null);
 }
 
 /** A folder or a zip file. Whether it follows OKF the viewer says in its findings. */
@@ -148,6 +175,7 @@ function startViewer(bundle: string): Promise<void> {
     OKF_DATA: dataDirectory(),
     OKF_MODE: "desktop",
     OKF_BUNDLE: bundle,
+    ...(rules && { OKF_RULES: rules }),
     // The viewer looks for changes of the bundle every few seconds, not every minute.
     OKF_REFRESH_SECONDS: "5",
     NODE_ENV: "production",
@@ -157,7 +185,7 @@ function startViewer(bundle: string): Promise<void> {
     if (value) env[name] = value;
   }
   fs.mkdirSync(env.OKF_DATA, { recursive: true });
-  // The library of the app holds the one bundle and nothing else. It is written
+  // The library of the app holds the one bundle and the one with the rules. It is written
   // anew at every start, so that no copy from an earlier start or an earlier
   // version of the app can keep showing another bundle.
   for (const name of ["library.json", "library-seed.json", "library.previous.json"]) {
@@ -216,22 +244,22 @@ function stopViewer(): Promise<void> {
 async function closeBundle(): Promise<void> {
   shown = null;
   await stopViewer();
-  fs.rmSync(stateFile(), { force: true });
+  remember({ bundle: undefined });
   await showFresh();
 }
 
 /** Loads the start of the app anew, without pages kept from the bundle before. */
-async function showFresh(): Promise<void> {
+async function showFresh(page = "/"): Promise<void> {
   if (!window) {
     window = openWindow();
     return;
   }
   await window.webContents.session.clearCache();
-  await window.loadURL(`${ORIGIN}/`);
+  await window.loadURL(`${ORIGIN}${page}`);
 }
 
-/** Shows another bundle: the viewer starts anew with it. */
-async function openBundle(file: string): Promise<void> {
+/** Shows another bundle, at its start or at a page: the viewer starts anew with it. */
+async function openBundle(file: string, page = "/"): Promise<void> {
   const bundle = path.resolve(file);
   if (!opensAsBundle(bundle)) {
     dialog.showErrorBox(NAME, texts().notABundle.replace("{path}", bundle));
@@ -248,13 +276,46 @@ async function openBundle(file: string): Promise<void> {
     return;
   }
   shown = bundle;
-  remember(bundle);
+  remember({ bundle });
   app.addRecentDocument(bundle);
-  await showFresh();
+  await showFresh(page);
 }
 
-/** The file dialog for a folder or a zip file. */
+/**
+ * Loads another bundle for its rules, or none. The viewer starts anew and shows
+ * the page of the rules; without an open bundle a message says what was chosen.
+ */
+async function useRules(file: string | null): Promise<void> {
+  const chosen = file && path.resolve(file);
+  if (chosen && !opensAsBundle(chosen)) {
+    dialog.showErrorBox(NAME, texts().notABundle.replace("{path}", chosen));
+    return;
+  }
+  rules = chosen;
+  remember({ rules: chosen ?? undefined });
+  setMenu();
+  if (shown) {
+    await openBundle(shown, "/settings/rules");
+  } else if (chosen) {
+    const options = { type: "info" as const, message: chosen, detail: texts().rulesLoaded };
+    await (window ? dialog.showMessageBox(window, options) : dialog.showMessageBox(options));
+  }
+}
+
+/** Opens the bundle the person chooses. */
 async function choose(kind: "directory" | "zip"): Promise<void> {
+  const file = await askFor(kind);
+  if (file) await openBundle(file);
+}
+
+/** Loads the bundle the person chooses for its rules. */
+async function chooseRules(kind: "directory" | "zip"): Promise<void> {
+  const file = await askFor(kind);
+  if (file) await useRules(file);
+}
+
+/** The file dialog for a folder or a zip file; null when it is cancelled. */
+async function askFor(kind: "directory" | "zip"): Promise<string | null> {
   const options: Electron.OpenDialogOptions =
     kind === "zip"
       ? { properties: ["openFile"], filters: [{ name: "Zip", extensions: ["zip"] }] }
@@ -262,8 +323,7 @@ async function choose(kind: "directory" | "zip"): Promise<void> {
   const result = window
     ? await dialog.showOpenDialog(window, options)
     : await dialog.showOpenDialog(options);
-  const file = result.canceled ? null : result.filePaths[0];
-  if (file) await openBundle(file);
+  return result.canceled ? null : (result.filePaths[0] ?? null);
 }
 
 /** How an agent starts the MCP server of the app, to copy into its configuration. */
@@ -311,6 +371,16 @@ function setMenu(): void {
             label: t.closeBundle,
             accelerator: "CmdOrCtrl+Shift+W",
             click: () => void closeBundle(),
+          },
+          {
+            label: t.ruleBundle,
+            submenu: [
+              { label: rules ? path.basename(rules) : t.noRuleBundle, enabled: false },
+              { type: "separator" },
+              { label: t.rulesFolder, click: () => void chooseRules("directory") },
+              { label: t.rulesZip, click: () => void chooseRules("zip") },
+              { label: t.removeRules, enabled: !!rules, click: () => void useRules(null) },
+            ],
           },
           ...(mac
             ? [
@@ -391,6 +461,13 @@ const fromApp = (event: Electron.IpcMainEvent | Electron.IpcMainInvokeEvent) =>
 ipcMain.handle("okf:choose", async (event, kind: unknown) => {
   if (fromApp(event)) await choose(kind === "zip" ? "zip" : "directory");
 });
+// The page of the rules loads a bundle for its rules or takes it away.
+ipcMain.handle("okf:choose-rules", async (event, kind: unknown) => {
+  if (fromApp(event)) await chooseRules(kind === "zip" ? "zip" : "directory");
+});
+ipcMain.handle("okf:remove-rules", async (event) => {
+  if (fromApp(event)) await useRules(null);
+});
 ipcMain.on("okf:open", (event, file: unknown) => {
   if (fromApp(event) && typeof file === "string" && file) void openBundle(file);
 });
@@ -453,6 +530,7 @@ app.on("before-quit", () => {
 });
 
 app.whenReady().then(async () => {
+  rules = lastRules();
   setMenu();
   const jar = new CookieJar(path.join(app.getPath("userData"), "cookies.json"));
   // A script of the viewer that keeps a choice in a cookie of its own (`okf-…`)

@@ -17,10 +17,12 @@ import os from "node:os";
 import path from "node:path";
 import { setUpUsers } from "@okfmono/okf-accounts/users";
 import { configureIndex } from "@okfmono/okf-index/config";
+import { configureRules } from "@okfmono/okf-index/rule-pages";
 import { configureInstance } from "@okfmono/okf-next/instance";
 import { serveMcpOverStdio } from "@okfmono/okf-next/mcp-stdio";
 import { bundleRootOf } from "@okfmono/okf-sources/load";
 import { parseLibraryFile } from "../../bundle-viewer/src/lib/library-file";
+import { DESKTOP_RULES } from "../../bundle-viewer/src/lib/desktop-rules";
 
 const NAME = "OKF Viewer";
 
@@ -54,6 +56,8 @@ function configureLibrary(data: string): void {
     indexFile: () => path.join(data, "index.sqlite"),
     bundleRoot: bundleRootOf(sources, { storage: path.join(data, "storage"), base: data }),
   });
+  // The library holds a bundle with rules only when the person chose one.
+  configureRules(() => DESKTOP_RULES);
 }
 
 async function main(): Promise<void> {

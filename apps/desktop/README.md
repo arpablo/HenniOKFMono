@@ -51,6 +51,17 @@ File, Close Bundle (Shift+Cmd+W), leads back to the start page. Its picture
 belongs to the layout chosen in the viewer, one for each layout, made with
 Magnific (`src/assets/`).
 
+## Rules
+
+Rules the open bundle states itself (`OKF-Rule`) count without doing anything.
+File, Rule Bundle, loads a second bundle, a folder or a zip file, whose rules
+count for every bundle that is opened, until it is removed. The page
+`/settings/rules` has the same buttons. The main process hands the path to the
+viewer as `OKF_RULES`, which makes it a second source named `rules` in the
+library. The viewer leaves that bundle out of its lists and its search and
+shows it only at its own pages and on the page of the rules
+(`apps/bundle-viewer/src/lib/load.ts`). `state.json` keeps the choice.
+
 ## Agents
 
 File, Connect an Agent (MCP), shows a prompt and copies it. An agent that
@@ -92,7 +103,7 @@ of each and the page of an example bundle on macOS and Linux
 of the run and puts them into the pre-release `desktop-latest`, from which
 `install.sh` and `install.ps1` install.
 
-For development, `OKF_BUNDLE`, `OKF_DATA` and `OKF_STYLE` are passed on:
+For development, `OKF_BUNDLE`, `OKF_RULES`, `OKF_DATA` and `OKF_STYLE` are passed on:
 
 ```bash
 OKF_BUNDLE="$PWD/../../examples/fina-s1" npm start

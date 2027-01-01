@@ -153,7 +153,7 @@ export function readStoredText(config: Config): string {
         fs.readFileSync(/*turbopackIgnore: true*/ config.seed, "utf8"),
         path.dirname(config.seed),
       )
-    : oneBundleLibrary(config.bundle!);
+    : oneBundleLibrary(config.bundle!, config.rules);
   writeWhole(config.file, text);
   writeWhole(noteFile(config), `${JSON.stringify(seedOf(config))}\n`);
   return text;

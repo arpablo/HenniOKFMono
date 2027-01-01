@@ -1,19 +1,31 @@
 import fs from "node:fs";
 import path from "node:path";
 
+/** The source of the bundle whose rules count for the open one, and so the directory of it. */
+export const RULES_SOURCE = "rules";
+
 /**
  * The library of `OKF_BUNDLE`, one source: a zip file is one bundle, a
  * directory one bundle or a collection, one bundle per subdirectory
- * (`isBundleDirectory`).
+ * (`isBundleDirectory`). With `OKF_RULES` a second source holds the bundle
+ * with the rules; when it is the same path, its rules count anyway.
  */
-export function oneBundleLibrary(bundle: string): string {
+export function oneBundleLibrary(bundle: string, rules: string | null = null): string {
   let source: Record<string, string>;
   if (/\.zip$/i.test(bundle)) source = { id: "bundle", kind: "zip", file: bundle };
   else {
     const layout = isBundleDirectory(bundle) ? "bundle" : "collection";
     source = { id: "bundle", kind: "directory", directory: bundle, layout };
   }
-  return `${JSON.stringify({ sources: [source], folders: [] }, null, 2)}\n`;
+  const sources = [source];
+  if (rules && rules !== bundle) {
+    sources.push(
+      /\.zip$/i.test(rules)
+        ? { id: RULES_SOURCE, kind: "zip", file: rules }
+        : { id: RULES_SOURCE, kind: "directory", directory: rules, layout: "bundle" },
+    );
+  }
+  return `${JSON.stringify({ sources, folders: [] }, null, 2)}\n`;
 }
 
 /**

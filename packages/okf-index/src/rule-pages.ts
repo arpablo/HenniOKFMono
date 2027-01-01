@@ -30,7 +30,7 @@ import { vocabulary } from "./vocabulary.ts";
  *
  * `for.type`, `for.tag` and `links-to` also reach the other names the
  * vocabulary knows. Shared rules in a bundle the reader does not see count for
- * nothing for that reader. While the extension `rules` is off, there are none.
+ * nothing for that reader, unless the application says `unseen`. While the extension `rules` is off, there are none.
  */
 
 /** Which bundle the shared rules come from and which bundles they reach. */
@@ -39,6 +39,8 @@ export type RulesChoice = {
   shared: (bundle: ScopedBundle) => boolean;
   /** Whether a bundle is left out of them. */
   exempt: (bundle: ScopedBundle) => boolean;
+  /** Whether they also count for a reader whose lists leave that bundle out. */
+  unseen?: boolean;
 };
 
 const KEY = Symbol.for("okfmono.index.rule-pages");
@@ -122,7 +124,10 @@ export function rulesFor(slug: string): StatedRule[] {
   const own = rules.get(slug) ?? [];
   const choice = slot[KEY]?.() ?? null;
   if (!choice || choice.exempt(bundle) || choice.shared(bundle)) return own;
-  const shared = listBundles().find((b) => rules.has(b.slug) && choice.shared(b));
+  const all = choice.unseen
+    ? (db.prepare("SELECT slug, directory FROM main.bundle").all() as ScopedBundle[])
+    : listBundles();
+  const shared = all.find((b) => rules.has(b.slug) && choice.shared(b));
   return shared ? [...rules.get(shared.slug)!, ...own] : own;
 }
 

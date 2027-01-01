@@ -7,6 +7,12 @@ export const de: Texts = {
   openFolder: "Bundle-Ordner öffnen …",
   openZip: "Bundle-Zip-Datei öffnen …",
   closeBundle: "Bundle schließen",
+  ruleBundle: "Regel-Bundle",
+  noRuleBundle: "Keines geladen",
+  rulesFolder: "Ordner mit Regel-Bundle wählen …",
+  rulesZip: "Zip-Datei mit Regel-Bundle wählen …",
+  removeRules: "Regel-Bundle entfernen",
+  rulesLoaded: "Die Regeln dieses Bundles gelten für jedes Bundle, das du öffnest.",
   mcpMenu: "Agent verbinden (MCP) …",
   mcpTitle: "Einen Agenten verbinden",
   mcpText:

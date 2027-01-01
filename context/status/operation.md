@@ -4,6 +4,14 @@ What exists and since when, on the image, a VPS, backup, sync after a push.
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2027-01-01: a rule bundle in the desktop app
+
+The desktop app loads a second bundle for its rules, from the menu File or the
+page `/settings/rules`, which it now serves (decision 205, determination NA).
+The rules count beside those of the open bundle, in the findings and in
+`list_findings` of MCP over stdio. Tried in Electron on Linux under Xvfb, with
+a folder and a zip file. Not tried on a Mac or on Windows.
+
 ## 2026-12-30: the website of the desktop app
 
 `apps/desktop-site` builds the page from which the desktop app is

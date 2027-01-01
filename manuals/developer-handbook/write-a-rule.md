@@ -3,7 +3,7 @@ type: OKF-Map
 title: Write a Rule
 description: For everyone who wants the viewer to check more than OKF asks for, with a page or with code.
 tags: [map, rules, findings]
-generated: { by: claude-code/2.1.358, at: "2027-01-01T17:45:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-01T18:00:00Z" }
 ---
 
 For everyone who wants the viewer to check something it does not check yet. A rule
@@ -19,6 +19,7 @@ page needs no programming. A rule in code needs a little TypeScript.
 * [Examples of rule pages](rules/rule-page-examples.md)
 * [How a rule page is read](rules/how-a-rule-page-is-read.md)
 * [Write rule pages with a program](rules/rule-pages-by-program.md)
+* [Rules in the desktop app](rules/rules-in-the-desktop-app.md)
 
 ## A rule in code
 

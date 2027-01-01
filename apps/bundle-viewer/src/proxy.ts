@@ -70,8 +70,8 @@ export function proxy(request: NextRequest): NextResponse {
 /**
  * The pages the desktop application leaves out (`OKF_MODE=desktop`): it shows
  * one bundle to one person, who never signs in. Accounts, comments, the
- * welcome page, the plugins and every setting but the features of the viewer
- * answer "not found". The pages check their own access as before.
+ * welcome page, the plugins and every setting but the features of the viewer, the
+ * rules and the layout of PDFs answer "not found". The pages check their own access as before.
  */
 export const DESKTOP_LEFT_OUT = [
   "/sign-in",
@@ -90,7 +90,7 @@ export const DESKTOP_LEFT_OUT = [
 ];
 
 /** The pages the desktop application keeps among those it leaves out. */
-const DESKTOP_KEPT = ["/settings/viewer"];
+const DESKTOP_KEPT = ["/settings/viewer", "/settings/rules", "/settings/print"];
 
 /** Whether the desktop application serves the page at this path. */
 export function desktopServes(path: string): boolean {

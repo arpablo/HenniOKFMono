@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { isDesktop } from "@okfmono/okf-next/instance";
 import { pageRequires } from "@okfmono/okf-next/session";
 import { NotConfiguredNotice } from "../../../components/notices";
 import { PrintLayoutForm } from "../../../components/print-layout-form";
@@ -27,11 +28,12 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 /**
  * The layout every map starts with as a PDF, for the admin. The print view
  * leads here with the layout it shows in the address: it fills the fields, and
- * nothing counts before the admin saves it.
+ * nothing counts before the admin saves it. In the desktop application the one
+ * person does so without signing in.
  */
 export default async function PrintLayoutPage({ searchParams }: Props) {
   await ensureInstance();
-  await pageRequires("extensions", PRINT_LAYOUT_PATH);
+  if (!isDesktop()) await pageRequires("extensions", PRINT_LAYOUT_PATH);
   const { t, locale } = await getTexts();
   const P = t.printSettings;
   const loaded = await loadLibrary(locale);

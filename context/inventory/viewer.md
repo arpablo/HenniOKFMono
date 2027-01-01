@@ -16,7 +16,7 @@
 | `src/lib/extensions.ts` | the extensions and the features of the viewer (ratings, related pages, pictures inside SVG files, the reader for maps, maps as e-books and as PDF, the page-turning effects, the checks against the declared and against earlier versions of OKF, which are off at first) the admin left on, in `extensions.json` of the data directory: `FEATURE_IDS`, `FeatureId`, `SWITCH_IDS`, `SwitchId`, `SwitchSet`, `isFeatureId`, `ExtensionRejected`, `initialSwitches` (`OKF_EXTENSIONS`), `readSwitches`, `readExtensions`, `switchExtension`, `readExtensionsNow`, `extensionActive`, `featureActive`, `extensionsKey` |
 | `src/lib/display.ts` | how a text is shown, in `display.json` of the data directory: `MAX_ICON_HEIGHT`, `readIconHeight`, `setIconHeight`, `iconHeightNow` |
 | `src/lib/store.ts` | `library.json` in the data directory, its seed and its sources: `SourceRejected`, `SEED_NOTE`, `PREVIOUS_LIBRARY`, `seeded`, `writeWhole`, `readStoredText`, `storedSources`, `SourceInput`, `EditableKind`, `saveSource`, `deleteSource` |
-| `src/lib/one-bundle.ts` | the library of `OKF_BUNDLE`: `oneBundleLibrary` |
+| `src/lib/one-bundle.ts` | the library of `OKF_BUNDLE`, with the bundle of `OKF_RULES` as a second source: `oneBundleLibrary`, `RULES_SOURCE` |
 | `src/lib/check-bundle.ts` | the findings of the bundles at a path without a viewer, through `@okfmono/okf-producer/check`: `checkBundles`, `checkReport` |
 | `src/lib/load.ts` | the state for a page: `Loaded`, `loadLibrary`, `bundleOf`, `onlyBundle` |
 | `src/lib/findings.ts` | the findings as the application shows them: `pathHider`, `findingsOfBundle`, `findingRows`, `olderNotesOf`, `coverageOfBundle`, `findingFilter` |
@@ -91,6 +91,9 @@
 | `src/lib/embed-view.ts` | the view of the embeds a reader chose, from the cookie `okf-embeds` |
 | `src/lib/shared-bundle.ts` | one bundle that counts for the whole library and the bundles left out, in a file of the data directory | `SharedBundle`, `sharedBundle` |
 | `src/lib/rules.ts` | the bundle with the shared rules and the bundles left out, in `rules.json` | `readSharedRules`, `setSharedRules`, `rulesChoice` |
+| `src/lib/changes-viewer.ts` | who may change how the viewer works, the admin or the person at the desktop application | `changesTheViewer` |
+| `src/lib/desktop-rules.ts` | the bundle the desktop application loads for its rules, also for its MCP server | `isRulesBundle`, `DESKTOP_RULES` |
+| `src/components/desktop-rules.tsx` | the buttons of the desktop application that load or remove it | `DesktopRules` |
 | `src/components/shared-bundle-form.tsx` | the form that chooses such a bundle, for the vocabulary and the rules | `SharedBundleForm` |
 | `src/app/settings/rules/page.tsx` | the shared rules for the admin, and every rule in force |
 | `src/lib/vocabulary.ts` | the shared vocabulary and the bundles left out, in `vocabulary.json` | `readSharedVocabulary`, `setSharedVocabulary`, `vocabularyChoice` |
