@@ -1,5 +1,6 @@
 import { extensionType } from "./extension-types.ts";
-import type { FindingCode, LocalFinding } from "./findings.ts";
+import type { LocalFinding } from "./findings.ts";
+import type { hazardsRules } from "./rules/hazards.ts";
 import { resolve, type BundleFiles } from "./resolve.ts";
 
 /**
@@ -15,6 +16,9 @@ import { resolve, type BundleFiles } from "./resolve.ts";
  * of the language `warning` (`readWarningBlock()`).
  * Pure: it looks only at what it is given.
  */
+
+/** The codes of its findings. */
+export type HazardCode = (typeof hazardsRules)["rules"][number]["code"];
 
 export const HAZARD_KEY = "x-okf-hazard";
 
@@ -67,9 +71,9 @@ const isMapping = (v: unknown): v is Record<string, unknown> =>
 export function readHazards(
   pages: readonly HazardPageInput[],
   files: BundleFiles,
-): { hazards: BundleHazard[]; findings: LocalFinding[] } {
-  const findings: LocalFinding[] = [];
-  const report = (code: FindingCode, file: string, text: string) =>
+): { hazards: BundleHazard[]; findings: LocalFinding<HazardCode>[] } {
+  const findings: LocalFinding<HazardCode>[] = [];
+  const report = (code: HazardCode, file: string, text: string) =>
     findings.push({ code, file, line: null, text });
   const hazards: BundleHazard[] = [];
   for (const page of pages) {

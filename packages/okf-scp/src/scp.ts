@@ -1,10 +1,17 @@
 import { createHash } from "node:crypto";
-import type { BundleReader, ReadBundle, ReaderPage } from "@okfmono/okf/bundle";
+import type { ReadBundle } from "@okfmono/okf/bundle";
+import {
+  type CheckedPage,
+  type CodesOf,
+  checkModule,
+  reportAll,
+} from "@okfmono/okf/checks/module";
 import { cycles } from "@okfmono/okf/cycles";
 import { bodyEmbeds } from "@okfmono/okf/embeds";
 import { EXTENSION_TYPES, extensionType } from "@okfmono/okf/extension-types";
-import type { FindingCode, LocalFinding } from "@okfmono/okf/findings";
+import type { LocalFinding } from "@okfmono/okf/findings";
 import { INDEX_FILE, resolve, type BundleFiles } from "@okfmono/okf/resolve";
+import { scpRules } from "@okfmono/okf/rules/scp";
 
 /**
  * The OKF Structured Concept Profile (SCP), draft 0.2, as the reading core
@@ -83,7 +90,13 @@ export type ScpProfile = {
 };
 
 /** What the reader needs of a page. */
-export type ScpPageInput = ReaderPage;
+export type ScpPageInput = Pick<
+  CheckedPage,
+  "file" | "kind" | "frontMatter" | "body" | "bodyLine" | "supersededBy"
+>;
+
+/** The codes of its findings in one bundle. */
+export type ScpCode = CodesOf<typeof scpRules>;
 
 const NID = "[a-z0-9][a-z0-9-]{0,30}[a-z0-9]";
 const PCHAR = "(?:[a-z0-9\\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})";
@@ -158,9 +171,9 @@ function refKey(ref: ScpRef): string {
 export function readProfile(
   pages: readonly ScpPageInput[],
   files: BundleFiles,
-): { profile: ScpProfile | null; findings: LocalFinding[] } {
-  const findings: LocalFinding[] = [];
-  const report = (code: FindingCode, file: string | null, text: string, line?: number | null) =>
+): { profile: ScpProfile | null; findings: LocalFinding<ScpCode>[] } {
+  const findings: LocalFinding<ScpCode>[] = [];
+  const report = (code: ScpCode, file: string | null, text: string, line?: number | null) =>
     findings.push({ code, file, line: line ?? null, text });
 
   const root = pages.find((p) => p.file === INDEX_FILE);
@@ -354,12 +367,7 @@ export function readProfile(
   return { profile: { version, lang: bundleLang, concepts, relations }, findings };
 }
 
-type Report = (
-  code: FindingCode,
-  file: string | null,
-  text: string,
-  line?: number | null,
-) => void;
+type Report = (code: ScpCode, file: string | null, text: string, line?: number | null) => void;
 
 function readRelations(
   pages: readonly ScpPageInput[],
@@ -520,20 +528,18 @@ function checkRelationCycles(
 }
 
 /**
- * The reader of the profile for `readBundle()` of `@okfmono/okf/bundle`. An
- * application hands it over in `ReadOptions.readers`; it runs while the
- * extension `scp` is on.
+ * The profile as a module of checks for `readBundle()` of
+ * `@okfmono/okf/bundle`. An application hands it over in
+ * `ReadOptions.modules`; it runs while the extension `scp` is on.
  */
-export const scpReader: BundleReader = {
-  extension: "scp",
-  read(pages, files, extensions) {
-    const { profile, findings } = readProfile(pages, files);
-    if (profile && extensions.has("embeds")) {
-      findings.push(...embedLanguages(pages, files, profile));
-    }
-    return { data: profile, findings };
-  },
-};
+export const scpModule = checkModule(scpRules, ({ pages, files, extensions }, report) => {
+  const { profile, findings } = readProfile(pages, files);
+  reportAll(report, findings);
+  if (profile && extensions.has("embeds")) {
+    reportAll(report, embedLanguages(pages, files, profile));
+  }
+  return profile;
+});
 
 /**
  * An embed is taken as written: the reader sets in the file the link leads
@@ -545,10 +551,10 @@ export function embedLanguages(
   pages: readonly ScpPageInput[],
   files: BundleFiles,
   profile: ScpProfile,
-): LocalFinding[] {
+): LocalFinding<ScpCode>[] {
   const byFile = new Map(profile.concepts.map((c) => [c.file, c]));
   const kinds = new Map(pages.map((p) => [p.file, p.kind]));
-  const findings: LocalFinding[] = [];
+  const findings: LocalFinding<ScpCode>[] = [];
   for (const page of pages) {
     const own = byFile.get(page.file);
     if (!own?.lang) continue;
@@ -578,7 +584,7 @@ export function embedLanguages(
   return findings;
 }
 
-/** The profile of a bundle that was read with `scpReader`, or null. */
+/** The profile of a bundle that was read with `scpModule`, or null. */
 export function profileOf(bundle: Pick<ReadBundle, "parts">): ScpProfile | null {
   return (bundle.parts.scp as ScpProfile | null | undefined) ?? null;
 }

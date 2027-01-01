@@ -13,6 +13,9 @@
 | `rules.ts` | the register of the rules behind the findings, their labels and the versions of OKF that have them | `RULE_MODULES`, `RuleCode`, `rulesByCode`, `RULES`, `ruleLabels`, `codeUnder` |
 | `rules/module.ts` | what a rule and a module of rules are | `SEVERITIES`, `Severity`, `Rule`, `RULE_TIMES`, `RuleTime`, `RuleModule` |
 | `rules/*.ts` | the rules, a module per topic | `pagesRules`, `valuesRules`, `linksRules` and so on |
+| `checks.ts` | the checks of a bundle that was read, in their order | `BUNDLE_CHECKS` |
+| `checks/module.ts` | what a check gets, reports and gives back; running the checks | `CheckedPage`, `BundleView`, `CodesOf`, `Report`, `CheckModule`, `checkModule`, `reportAll`, `runChecks` |
+| `checks/*.ts` | the checks, one per module of rules with `at: "bundle"` | `links`, `logFiles`, `maps` and so on |
 | `findings.ts` | finding codes with severity and rule, from the register; conformance | `SEVERITIES`, `Severity`, `FINDING_CODES`, `FindingCode`, `isFindingCode`, `severityOf`, `CONFORMANCE_CODES`, `Finding`, `LocalFinding`, `countBySeverity`, `conformance`, `compareFindings` |
 | `front-matter.ts` | strict split, YAML 1.2 core schema, limits | `FRONT_MATTER_LIMITS`, `Split`, `splitFrontMatter`, `FrontMatter`, `parseFrontMatter` |
 | `image-size.ts` | width and height from the header of PNG, GIF, JPEG, WebP, SVG | `Size`, `imageSize` |
@@ -38,7 +41,7 @@
 
 | Module | What | Exports |
 | --- | --- | --- |
-| `scp.ts` | the OKF Structured Concept Profile, draft 0.2 | `SCP_KEY`, `SCP_VERSIONS`, `RELATION_TYPES`, `RelationType`, `ScpRef`, `ScpRelation`, `ScpConcept`, `ScpProfile`, `ScpPageInput`, `isUrn`, `urnKey`, `canonicalLang`, `conceptText`, `readProfile`, `scpReader`, `profileOf` |
+| `scp.ts` | the OKF Structured Concept Profile, draft 0.2 | `SCP_KEY`, `SCP_VERSIONS`, `RELATION_TYPES`, `RelationType`, `ScpRef`, `ScpRelation`, `ScpConcept`, `ScpProfile`, `ScpPageInput`, `isUrn`, `urnKey`, `canonicalLang`, `conceptText`, `readProfile`, `scpModule`, `profileOf` |
 
 ## `@okfmono/okf-sources`
 

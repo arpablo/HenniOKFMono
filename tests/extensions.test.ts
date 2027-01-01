@@ -10,7 +10,7 @@ import {
   extensionList,
   extensionSet,
 } from "@okfmono/okf/extensions";
-import { profileOf, scpReader } from "@okfmono/okf-scp/scp";
+import { profileOf, scpModule } from "@okfmono/okf-scp/scp";
 import { buildIndex } from "@okfmono/okf-index/build";
 import { bundleMaps } from "@okfmono/okf-index/maps";
 import { conceptPlaces } from "@okfmono/okf-index/profile";
@@ -112,7 +112,7 @@ describe("the reader", () => {
   const read = (name: string, on: readonly string[]) =>
     readBundle(dirOf(name), name, {
       extensions: extensionSet(on),
-      readers: [scpReader],
+      modules: [scpModule],
     });
   const prefixes = (name: string, on: readonly string[]) =>
     new Set(read(name, on).findings.map((f) => f.code.split("-")[0]));

@@ -66,8 +66,8 @@ export type Finding = {
 };
 
 /** A finding as a module reports it, before the bundle and its slug are known. */
-export type LocalFinding = {
-  code: FindingCode;
+export type LocalFinding<C extends FindingCode = FindingCode> = {
+  code: C;
   file: string | null;
   line?: number | null;
   text: string;

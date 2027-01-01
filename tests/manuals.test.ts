@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { readBundle } from "@okfmono/okf/bundle";
 import { conformance, severityOf } from "@okfmono/okf/findings";
 import { parseFrontMatter } from "@okfmono/okf/front-matter";
-import { scpReader } from "@okfmono/okf-scp/scp";
+import { scpModule } from "@okfmono/okf-scp/scp";
 
 /**
  * The bundles of the repository under manuals/, read with its reading core:
@@ -58,7 +58,7 @@ const FIELDS = ["type", "title", "description", "tags", "generated"];
 
 describe.each(BUNDLES)("$dir as OKF 0.3 bundle", ({ dir, title, pages, license }) => {
   const ROOT = fileURLToPath(new URL(`../${dir}`, import.meta.url));
-  const bundle = readBundle(ROOT, path.basename(dir), { readers: [scpReader] });
+  const bundle = readBundle(ROOT, path.basename(dir), { modules: [scpModule] });
   const list = (level: string) =>
     bundle.findings
       .filter((f) => severityOf(f.code) === level)

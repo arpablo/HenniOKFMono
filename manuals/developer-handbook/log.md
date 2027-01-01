@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2027-01-01
+* **Update**: [okf](packages/okf.md) names `rules` and `checks`, and [okf-scp](packages/okf-scp.md) gives its check to `readBundle()` as `scpModule`.
 * **Update**: [Findings, sources and status](interface/findings-and-sources.md) says that the codes and labels of the findings come from the register of the rules.
 * **Update**: [Trust and concepts](interface/trust-and-concepts.md) names `SourceChangedNotice`, the notice about a source that changed after the check.
 * **Update**: [Tiles, their pictures and frames](layouts/tiles-and-frames.md) says how a layout treats the small tiles of the new slider, and [The components of the viewer](interface/viewer-components.md) names `TileSize` and `TileArea`.
