@@ -62,6 +62,8 @@
 | `src/lib/search-scope.ts` | the folders and bundles of a search from an address, and the choices for `ScopePicker`: `Scope`, `readScope`, `scopeOptions` |
 | `src/i18n/en.ts`, `de.ts`, `server.ts` | the texts and the language: `en`, `Texts`, `de`, `LOCALE_COOKIE`, `localeOf`, `getLocale`, `getTexts`, `texts` |
 | `src/components/tiles.tsx` | `folderExtent`, `contentsText`, `CoverPiece`, `pieceOf`, `Cover` (the image of a bundle, or its initials over the picture `bundle-tile` or a drawn ground), `FolderGrid`, `BundleGrid` (the tiles of the start page and of a folder page) |
+| `src/components/tile-size.tsx` | `TileSize`, the slider for the size of the tiles, and `TileArea`, the part of a page whose tiles follow it (client) |
+| `src/lib/tile-size.ts` | the steps of that size and their cookie: `TILE_STEP_COOKIE`, `TILE_STEPS`, `readTileStep`; tested in `test/tile-size.test.ts` |
 | `src/components/bundle-home.tsx` | `BundleHome`, the start page of a bundle: the path through its folders, the button that features it for the admin, the head beside the cover, the contents as chapters, maps, comments and plugins, and the column with its numbers, search and views |
 | `src/components/feature-toggle.tsx` | `FeatureToggle`, the button of the admin on the start page of a bundle that features it, or one of its maps, on the home page (client) |
 | `src/components/switch-section.tsx` | a section of settings that folds, and a row with its explanation behind "?", with a toggle or a number: `SwitchSection`, `SwitchRow`, `NumberRow` |

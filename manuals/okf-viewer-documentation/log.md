@@ -1,5 +1,8 @@
 # Update Log
 
+## 2027-01-01
+* **Update**: a slider on the start page and on the page of a folder makes the tiles smaller. [The start page, folders and bundles](reading/start-page.md) says so.
+
 ## 2026-12-31
 * **Create**: [The layout of PDFs](running/pdf-layout.md) describes how an admin chooses the paper, margins, type and parts every PDF starts with. [Maps](reading/maps.md#a-map-as-a-pdf) explains the settings beside the pages. [The settings at a glance](running/settings-overview.md), [Extensions](running/extensions.md) and [The data directory](reference/data-directory.md) take it in.
 * **Update**: the page of the findings of a bundle shows how many concepts are described, reviewed and sourced, and which are not. [Findings](writing/findings.md#how-complete-a-bundle-is) says how they count.

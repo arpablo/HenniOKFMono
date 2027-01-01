@@ -4,6 +4,14 @@ What exists and since when, on style variants, layouts, the start page of a bund
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2027-01-01: a slider for the size of the tiles
+
+The start page and the page of a folder have a slider beside their first
+heading. Each step puts one more tile into a row, and the size until now is
+the largest (decision 200, determination MS). All six layouts were looked at
+in Chromium at 1280 pixels, OKF also at 800 and 390, Cortex at 390. Not tried
+in Safari.
+
 ## 2026-12-30: the sixth layout, Terracotta
 
 `layouts/terracotta/` holds a layout after a picture of the user, a page of an
