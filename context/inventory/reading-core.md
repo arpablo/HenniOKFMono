@@ -27,7 +27,7 @@
 | `resolve.ts` | the one resolver | `BundleFiles`, `INDEX_FILE`, `LOG_FILE`, `LINK_SCHEMES`, `Resolved`, `dirOf`, `isHiddenPath`, `resolve`, `PathField`, `toPathField`, `LinkDecision`, `decideLink` |
 | `slug.ts` | the slug rule | `SLUG`, `SLUG_LENGTH`, `slugify`, `isSlug` |
 | `timestamp.ts` | RFC 3339 timestamps | `Timestamp`, `rawText`, `parseTimestamp` |
-| `trust.ts` | trust, staleness, lifecycle, attestability, replacements; computed at read time | `TRUST_TIERS`, `TrustTier`, `TrustInput`, `HistoryEntry`, `Trust`, `computeTrust`, `showsTierBadge`, `Staleness`, `computeStaleness`, `isFresh`, `Lifecycle`, `computeLifecycle`, `Attestability`, `computeAttestability`, `REPLACEMENT_STEPS`, `followReplacement`, `pageTrust` |
+| `trust.ts` | trust, staleness, lifecycle, attestability, replacements; computed at read time | `TRUST_TIERS`, `TrustTier`, `TrustInput`, `HistoryEntry`, `Trust`, `computeTrust`, `sourceChangedSince`, `showsTierBadge`, `Staleness`, `computeStaleness`, `isFresh`, `Lifecycle`, `computeLifecycle`, `Attestability`, `computeAttestability`, `REPLACEMENT_STEPS`, `followReplacement`, `pageTrust` |
 | `yaml-text.ts` | front matter as text: setting keys, appending a verified event | `Segment`, `topLevelSegments`, `AppendedEvent`, `verifiedList`, `sameValue`, `AppendFailed`, `appendVerified`, `KeyValue`, `setKeys` |
 | `zip-writer.ts` | a zip file from texts or bytes, stored, sorted, without a clock | `ZipFiles`, `ZipRejected`, `isZipPath`, `zipFiles` |
 

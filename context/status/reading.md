@@ -4,6 +4,15 @@ What exists and since when, on the reading page, its panel and bars, tags, types
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2027-01-01: a source that changed after the check
+
+A page that names a concept of its bundle as source says above its text and
+in its sources when that concept changed after the check of the page
+(decision 202, determination MU). Of the bundles in `examples/` and `manuals/`
+only `okf-acme-retail` has such sources, and none of them is newer than the
+check. Tested in `packages/okf-index/test/okf-trust.test.ts` and
+`apps/bundle-viewer/test/reading.test.tsx`, looked at in Chromium only.
+
 ## 2026-12-31: the reader for index pages
 
 An `index.md` opens in the reader like a map, with every index below it, also

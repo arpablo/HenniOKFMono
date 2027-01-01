@@ -3,7 +3,7 @@ type: Reference
 title: Trust and concepts
 description: "The components that show how far a page can be trusted and what concept it is. Badges, banners, notices and the provenance panel, the tier badge, the panel of a concept under the Structured Concept Profile and the contract card."
 tags: [components, trust, provenance, concepts, reference]
-generated: { by: claude-code/2.1.353, at: "2026-12-28T09:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-01T13:09:00Z" }
 ---
 
 # Trust
@@ -19,6 +19,7 @@ icon and a word, never colour alone.
 | `TierIcon` | `tier-badge.tsx`, client | the icon of a tier alone | `tier` |
 | `DeprecatedBanner` | `trust.tsx` | the banner of a deprecated page, with its replacement as a link when `superseded_by` resolves | `superseded`, `lookup`, `t` |
 | `StaleNotice` | `trust.tsx` | the notice of a page due for review or with an unreadable date | `staleness`, `locale`, `t` |
+| `SourceChangedNotice` | `trust.tsx` | the notice that a source inside the bundle changed after the check of the page, from `sourceChangedSince()` of `@okfmono/okf/trust` | `sources`, `locale`, `t` |
 | `ProvenancePanel` | `trust.tsx` | a closed panel with who generated the page and when, every verification event and the tier with its explanation | `trust`, `tier`, `generated`, `staleness`, `usesTrust`, `locale`, `t` |
 | `SourcesPanel` | `trust.tsx` | the sources of a page with their usage window and the credibility of sources inside the bundle | `sources`, `usageWindow`, `lookup`, `locale`, `t`, `credibility`, `collapsible` |
 | `ActorView` | `trust.tsx` | an actor with the icon of its form and its id | `actor`, `t` |

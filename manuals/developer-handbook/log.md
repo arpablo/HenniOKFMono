@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2027-01-01
+* **Update**: [Trust and concepts](interface/trust-and-concepts.md) names `SourceChangedNotice`, the notice about a source that changed after the check.
 * **Update**: [Tiles, their pictures and frames](layouts/tiles-and-frames.md) says how a layout treats the small tiles of the new slider, and [The components of the viewer](interface/viewer-components.md) names `TileSize` and `TileArea`.
 * **Update**: [Releases and images](viewer/releases.md#before-a-release) says that each release gets an entry on the page What's new of the bundle Welcome to the OKF Viewer.
 

@@ -951,7 +951,8 @@
     margin-top: 0.2rem;
     color: var(--color-okf-lifecycle);
   }
-  .okf-banner a {
+  .okf-banner a,
+  .okf-notice--source-changed a {
     color: var(--color-okf-accent);
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -1023,6 +1024,9 @@
     display: block;
     font-size: 0.9em;
     color: var(--color-okf-muted);
+  }
+  .okf-marker--source-changed {
+    color: var(--color-okf-lifecycle);
   }
   .okf-actor {
     display: inline-flex;
