@@ -218,6 +218,19 @@
 :root[data-style="playful"] .okf-cover {
   border-radius: 1.25rem;
 }
+/* A small tile keeps its card, with less room around the text. */
+@container okf-tile (width < 12.5rem) {
+  :root[data-style="playful"] .okf-tile {
+    border-radius: 1.1rem;
+    padding: 0.45rem 0.45rem 0.9rem;
+  }
+  :root[data-style="playful"] .okf-tile > :not(.okf-cover) {
+    margin-inline: 0.3rem;
+  }
+  :root[data-style="playful"] .okf-tile .okf-cover {
+    border-radius: 0.8rem;
+  }
+}
 /* Each tile of a row gets the next accent for its stroke. */
 :root[data-style="playful"] li:nth-child(4n + 2) > .okf-tile .accent-rule {
   background: linear-gradient(

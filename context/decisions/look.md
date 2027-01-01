@@ -165,6 +165,10 @@ On 2026-12-06:
      plants, a real document folder on the tile of a folder, and whatever
      things suit a place, since the colours matter. Determination MJ.
 
+200. **A slider for the size of the tiles** (2027-01-01). The start page has
+     a slider that makes the tiles smaller. The size they had until now is the
+     largest one. Determination MS.
+
 ## Determined by Claude, confirmed
 
 On 2026-12-06:
@@ -548,3 +552,11 @@ Confirmed with decision 38 (2026-12-08):
   bright orange carries dark letters, and links take a darker one, for the
   contrast of 4.5:1. Outfit and Figtree come with the layout. A featured bundle
   with a cover keeps the dark veil of OKF.
+- **MS. How the size of the tiles is chosen** (2027-01-01, unconfirmed).
+  Decision 200. The slider moves in steps, and each step puts one more tile
+  into a row, so that the rows always fill the page: three to seven on a wide
+  window, two to five on a tablet, one to three on a phone. The text shrinks
+  with the tile, and below 12.5rem the description is left out. The choice
+  belongs to the visitor, not to the instance: the cookie `okf-tile-step`
+  keeps it for a year, and the server reads it, so that nothing jumps. The
+  page of a folder has the same slider and the same size.

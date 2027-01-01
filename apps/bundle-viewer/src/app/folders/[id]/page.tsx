@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Magnifier } from "@okfmono/okf-react/search-field";
 import { NotConfiguredNotice } from "../../../components/notices";
 import { LayoutImage } from "../../../components/layout-image";
 import { BundleGrid, FolderGrid } from "../../../components/tiles";
+import { TileArea, TileSize } from "../../../components/tile-size";
 import { getTexts } from "../../../i18n/server";
 import { folderAddress } from "../../../lib/addresses";
 import { loadLibrary } from "../../../lib/load";
+import { TILE_STEP_COOKIE, readTileStep } from "../../../lib/tile-size";
 
 export const dynamic = "force-dynamic";
 
@@ -34,6 +37,8 @@ export default async function FolderPage({ params }: Props) {
   const bundles = library.bundles
     .filter((b) => slugs.has(b.slug))
     .sort((a, b) => a.title.localeCompare(b.title, locale));
+  const step = readTileStep((await cookies()).get(TILE_STEP_COOKIE)?.value);
+  const size = <TileSize step={step} label={t.tiles.size} />;
   const F = t.folderPage;
   return (
     <>
@@ -89,11 +94,12 @@ export default async function FolderPage({ params }: Props) {
           </p>
         </div>
       </div>
-      <section className="mx-auto max-w-okf-page px-4 pb-10 md:px-6">
+      <TileArea step={step} className="mx-auto max-w-okf-page px-4 pb-10 md:px-6">
         {subfolders.length > 0 && (
           <>
             <div className="okf-part">
               <h2>{F.subfolders}</h2>
+              {size}
             </div>
             <FolderGrid
               folders={subfolders}
@@ -109,6 +115,7 @@ export default async function FolderPage({ params }: Props) {
           <>
             <div className="okf-part">
               <h2>{F.bundles}</h2>
+              {subfolders.length === 0 && size}
             </div>
             <BundleGrid bundles={bundles} label={F.bundles} t={t} />
           </>
@@ -119,7 +126,7 @@ export default async function FolderPage({ params }: Props) {
             <p>{F.empty}</p>
           </div>
         )}
-      </section>
+      </TileArea>
     </>
   );
 }

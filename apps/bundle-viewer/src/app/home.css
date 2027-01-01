@@ -35,6 +35,45 @@
     letter-spacing: -0.02em;
   }
 
+  /* What stands beside the heading of a part: the size of the tiles, the views. */
+  .okf-part__tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+  }
+
+  /* The slider for the size of the tiles, between a small and a large tile. */
+  .okf-tile-size {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.25rem;
+    color: var(--color-okf-muted);
+  }
+  .okf-tile-size input {
+    width: clamp(4.5rem, 22vw, 7.5rem);
+    accent-color: var(--color-okf-accent);
+    cursor: pointer;
+  }
+  .okf-tile-size__mark {
+    flex: none;
+    width: 1.125rem;
+    height: 0.75rem;
+    border: 1.5px solid currentColor;
+    border-radius: 2px;
+  }
+  .okf-tile-size__mark--small {
+    width: 0.625rem;
+    height: 0.4375rem;
+  }
+  /* The slider works with a script only. */
+  @media (scripting: none) {
+    .okf-tile-size {
+      display: none;
+    }
+  }
+
   /* The two views of the catalog, as one control. */
   .okf-views {
     display: inline-flex;
@@ -541,5 +580,113 @@
   :root[data-tile-frame="picture"] .okf-settings-tile__picture {
     border-width: min(var(--okf-frame-width), 4px);
     padding: min(var(--okf-frame-mat), 4px);
+  }
+}
+
+/*
+ * The smaller sizes of the tiles, chosen with the slider: each step puts one
+ * more tile into a row, and the text shrinks with the width of its tile. Step
+ * 0 has no rule here, so the full size is the one of the layout. The rules
+ * stand outside the layers and name the root, since layouts set the gap and
+ * the title of a tile, too.
+ */
+:root [data-tile-step]:not([data-tile-step="0"]) > ul.okf-tiles:has(> li > .okf-tile) {
+  grid-template-columns: repeat(var(--okf-tile-columns), minmax(0, 1fr));
+  gap: var(--okf-tile-row-gap) var(--okf-tile-gap);
+}
+:root [data-tile-step]:not([data-tile-step="0"]) > .okf-tiles > li {
+  container: okf-tile / inline-size;
+}
+[data-tile-step="1"] {
+  --okf-tile-columns: 2;
+  --okf-tile-gap: 1.25rem;
+  --okf-tile-row-gap: 2rem;
+}
+[data-tile-step="2"],
+[data-tile-step="3"],
+[data-tile-step="4"] {
+  --okf-tile-columns: 3;
+  --okf-tile-gap: 0.875rem;
+  --okf-tile-row-gap: 1.5rem;
+}
+@media (width >= 40rem) {
+  [data-tile-step="1"] {
+    --okf-tile-columns: 3;
+    --okf-tile-gap: 1.75rem;
+    --okf-tile-row-gap: 2.5rem;
+  }
+  [data-tile-step="2"] {
+    --okf-tile-columns: 4;
+    --okf-tile-gap: 1.5rem;
+    --okf-tile-row-gap: 2.25rem;
+  }
+  [data-tile-step="3"],
+  [data-tile-step="4"] {
+    --okf-tile-columns: 5;
+    --okf-tile-gap: 1.25rem;
+    --okf-tile-row-gap: 2rem;
+  }
+}
+@media (width >= 64rem) {
+  [data-tile-step="1"] {
+    --okf-tile-columns: 4;
+  }
+  [data-tile-step="2"] {
+    --okf-tile-columns: 5;
+  }
+  [data-tile-step="3"] {
+    --okf-tile-columns: 6;
+  }
+  [data-tile-step="4"] {
+    --okf-tile-columns: 7;
+  }
+}
+@container okf-tile (width > 0) {
+  :root .okf-tiles .okf-tile .okf-tile__title {
+    font-size: 1.25rem;
+    overflow-wrap: anywhere;
+  }
+  :root .okf-tiles .okf-tile p.okf-tile__text {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+}
+@container okf-tile (width < 15.5rem) {
+  :root .okf-tiles .okf-tile .okf-tile__title {
+    font-size: 1.0625rem;
+  }
+  :root .okf-tiles .okf-tile p.okf-tile__text {
+    font-size: 0.8125rem;
+  }
+}
+/* Too narrow for a description: the picture, the name and the extent remain. */
+@container okf-tile (width < 12.5rem) {
+  :root .okf-tiles .okf-tile .okf-tile__title {
+    font-size: 0.9375rem;
+  }
+  :root .okf-tiles .okf-tile :is(p.okf-tile__text, .accent-rule) {
+    display: none;
+  }
+  :root .okf-tiles .okf-tile .okf-eyebrow {
+    margin-top: 0.6rem;
+    font-size: 0.6875rem;
+  }
+  :root .okf-tiles .okf-tile .okf-tile__title {
+    margin-top: 0.2rem;
+  }
+  :root .okf-tiles .okf-tile .okf-tile__title ~ p {
+    margin-top: 0.35rem;
+    font-size: 0.6875rem;
+  }
+}
+@container okf-tile (width < 8rem) {
+  :root .okf-tiles .okf-tile .okf-tile__title {
+    font-size: 0.8125rem;
+  }
+  :root .okf-tiles .okf-tile .okf-eyebrow {
+    display: none;
+  }
+  :root .okf-tiles .okf-tile .okf-tile__title {
+    margin-top: 0.5rem;
   }
 }

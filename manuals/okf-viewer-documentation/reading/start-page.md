@@ -3,7 +3,7 @@ type: Guide
 title: The start page, folders and bundles
 description: The start page of the library, its folders, the header, the start page of a bundle and the two languages.
 tags: [reading, start-page, folders, language]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T09:55:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-01T12:00:00Z" }
 ---
 
 # The start page
@@ -19,6 +19,11 @@ A tile shows a picture, the name, what is inside and the extent, such as
 "2 bundles" or "17 pages". A bundle without a picture of its own shows
 two letters of its title over a standard picture. If the viewer holds exactly one bundle and
 no folder, the start page opens that bundle at once.
+
+The slider above the tiles sets their **size**. At the right end they have
+their full size, and each step to the left puts one more tile into a row.
+Small tiles leave out the description. The size also holds on the pages of
+the folders, and this browser remembers it for a year.
 
 Open a folder, and you see its subfolders and bundles. The search field
 there, "Search in this folder", searches only that folder.
