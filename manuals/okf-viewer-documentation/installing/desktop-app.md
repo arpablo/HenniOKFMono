@@ -3,7 +3,7 @@ type: Guide
 title: The desktop app
 description: The OKF Viewer as an app for macOS, Windows and Linux, for one person and one bundle, without an account, a server or a network port.
 tags: [installation, desktop, macos, windows, linux, mcp]
-generated: { by: claude-code/2.1.358, at: "2027-01-01T17:42:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-01T18:00:00Z" }
 ---
 
 # What it is
@@ -86,6 +86,10 @@ every bundle you open, beside the bundle's own.
 The findings of the open bundle name what it misses and link to the page of each
 rule. The rule bundle stands in no list and no search of the app. The app
 keeps it for its next start, until you choose **Remove Rule Bundle**.
+
+The page **Rules in the desktop app** in the bundle **OKF Viewer Developer
+Handbook** says more about how the rules work here, and what to do when one finds
+nothing.
 
 # Connecting an agent
 

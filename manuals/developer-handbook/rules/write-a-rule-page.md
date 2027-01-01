@@ -3,7 +3,7 @@ type: Tutorial
 title: Write a rule page
 description: From an empty file to a rule that finds a recipe without a source, step by step and without programming.
 tags: [rules, findings, tutorial]
-generated: { by: claude-code/2.1.358, at: "2027-01-01T17:45:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-01T18:00:00Z" }
 ---
 
 # What you build
@@ -139,7 +139,8 @@ fails. With `--fail-on warning` it fails on a warning too.
 
 A rule counts for the bundle it stands in. To use it for the whole library, put your
 rules into a bundle of their own. An admin chooses that bundle in the settings under
-**Rules**. Try it before with `--rules`, which takes the rules of a second bundle.
+**Rules**. In [the desktop app](rules-in-the-desktop-app.md) you load it yourself. Try
+it before with `--rules`, which takes the rules of a second bundle.
 
 ```bash
 npm run check-bundle -- <path>/my-cookbook --rules <path>/my-rules
