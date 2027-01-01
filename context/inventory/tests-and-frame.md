@@ -54,6 +54,7 @@
 | `packages/okf/test/check-version.test.ts` | the findings under the declared version |
 | `packages/okf/test/coverage.test.ts` | the coverage of a bundle and its gaps |
 | `packages/okf/test/older-versions.test.ts` | the notes about OKF 0.1 and 0.2 |
+| `packages/okf/test/rules.test.ts` | the register of the rules: every module once, no code twice, labels, versions |
 | `packages/okf/test/findings.test.ts` | codes, severities, conformance |
 | `packages/okf/test/okf-bundle.test.ts` | reading a bundle, the outline |
 | `packages/okf-scp/test/scp.test.ts` | the Structured Concept Profile |

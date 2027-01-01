@@ -1,4 +1,5 @@
 import type { LocalFinding } from "./findings.ts";
+import { codeUnder } from "./rules.ts";
 
 /**
  * Against which version of OKF a bundle is checked: always 0.3, or the one it
@@ -19,20 +20,9 @@ export function checkedVersion(declared: string | null, check: Check): CheckedVe
 }
 
 /**
- * Codes for rules that 0.3 brought and that change nothing in what a page
- * shows: extension keys start with `x-` (§4.1), a path field from the bundle
- * root begins with `/` (§6.2), and a `log.md` has no front matter (§9).
- */
-const ONLY_IN_03: readonly LocalFinding["code"][] = [
-  "extension-unprefixed",
-  "path-fallback",
-  "log-front-matter",
-];
-
-/**
  * The findings of a bundle under the version it is checked against, from
  * those under 0.3. For 0.1 and 0.2 the rules that only 0.3 has go, and their
- * own come in: every Markdown file but the reserved ones has a `type`, and
+ * own come in, as the register says (`versions` in `rules.ts`): every Markdown file but the reserved ones has a `type`, and
  * the root `index.md` has no key beside `okf_version`.
  */
 export function findingsUnder(
@@ -42,9 +32,10 @@ export function findingsUnder(
   root: Record<string, unknown> | null,
 ): LocalFinding[] {
   if (version === "0.3") return [...findings];
-  const own: LocalFinding[] = findings
-    .filter((f) => !ONLY_IN_03.includes(f.code))
-    .map((f) => (f.code === "not-a-concept" ? { ...f, code: "type-required" } : f));
+  const own: LocalFinding[] = findings.flatMap((f) => {
+    const code = codeUnder(version, f.code);
+    return code === null ? [] : [{ ...f, code }];
+  });
   const keys = Object.keys(root ?? {}).filter((k) => k !== "okf_version");
   if (keys.length > 0) {
     own.push({

@@ -126,7 +126,8 @@ documentation (decision 201). A release adds its entry to `whats-new.md` there.
 
 - **Language:** with the user German. Every file of the repository is
   English: code, comments, identifiers, `manuals/`, `context/`, commit
-  messages. German stands only in `packages/okf-react/src/labels-de.ts`
+  messages. German stands only in `packages/okf-react/src/labels-de.ts`,
+  as `de` beside `en` in the rules of `packages/okf/src/rules/`
   and in `apps/*/src/i18n/de.ts`, and as `de` beside `en` in a
   `layout.json` of a layout.
   File names lowercase, with hyphens.
@@ -203,8 +204,8 @@ The full list is under `context/memory/`.
   call the function it returns before removing their directory.
 - **A new module of `@okfmono/okf-react`** needs its line in `exports` of
   its `package.json`; the other packages export `./*` to `src/*.ts`.
-- **A new finding code** needs its label in both label sets; the test of
-  the labels checks it.
+- **A new finding code** is a rule in a module of `packages/okf/src/rules/`,
+  with its labels; a new module needs its line in `packages/okf/src/rules.ts`.
 - **Better Auth stays at 1.7.26 exactly,** with `overrides` for
   `@better-auth/core` and `@better-auth/utils`: two cores in the tree
   break the plugins (`context/memory/application.md`).

@@ -95,6 +95,16 @@ The rules for entries and the list of all of them are in
    viewer to show such levels, but only for the fields OKF names. Accepted
    with it: three bars in place of grades, and no automatic fix, since the
    viewer never writes into a bundle.
+203. **Rules as building blocks** (2027-01-01): the rules behind the
+    findings become modules with one interface, and new rules come in two
+    ways, as code and as pages of the type `OKF-Rule` in a bundle, without
+    code. An admin chooses the bundle whose rules hold for the whole library,
+    and a bundle may bring rules for itself without an admin. Such rules may
+    have the severity `error` and never decide conformance. Built-in rules
+    cannot be switched off one by one. The extension `rules` is on from the
+    start. Built in four steps: the register, the checks moved into the
+    modules, the pages, the shared rules with their settings. Until the third
+    step the findings stay exactly as they were.
 
 ## Determined by Claude, confirmed
 
@@ -372,3 +382,11 @@ On 2026-12-08, confirmed with decision 47:
   is no gap: OKF says not to invent a review date and reads a missing status
   as `stable`. A title the reader takes from the file name is a gap. The
   percentage is rounded down, so that 100 means every concept.
+- **MV. How the register of the rules is cut** (2027-01-01, unconfirmed).
+  Decision 203, step 1. `packages/okf/src/rules/` has a module per topic. The
+  rules of the profile and of the sources stand there too, although other
+  packages check them, so that the list of codes stays closed and TypeScript
+  knows every one. `at` names when a module is checked; the checks
+  themselves stay where they were until step 2. `replaces` says which code a
+  rule stands in for under OKF 0.1 and 0.2. The labels move from the two label
+  sets into the rules, so German stands in the reading core as well.
