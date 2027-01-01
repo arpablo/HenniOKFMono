@@ -103,6 +103,7 @@ against OKF 0.1 or 0.2, the version it declares (`check` of `readBundle()`,
 | `hazard-block` | info | OKF-Hazard |  | Hazard block with an unknown key |
 | `vocabulary-aliases` | warning | OKF-Typedef |  | Aliases that are no list of names |
 | `vocabulary-duplicate` | warning | OKF-Typedef |  | Type or tag defined twice |
+| `rule-invalid` | warning | OKF-Rule |  | Rule that cannot be applied |
 | `embed-inline` | warning | Embeds |  | Embed in running text |
 | `embed-target` | warning | Embeds |  | Embed leads to no concept |
 | `embed-section` | warning | Embeds |  | Embedded section not found |

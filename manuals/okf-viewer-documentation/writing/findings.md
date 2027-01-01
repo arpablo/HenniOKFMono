@@ -2,8 +2,8 @@
 type: Guide
 title: Findings
 description: What the viewer notes when a bundle breaks a rule of OKF, where to read it, and how to check a bundle without the viewer.
-tags: [findings, conformance, completeness, check-bundle]
-generated: { by: claude-code/2.1.358, at: "2026-12-31T09:45:00Z" }
+tags: [findings, conformance, completeness, rules, check-bundle]
+generated: { by: claude-code/2.1.358, at: "2027-01-01T16:30:00Z" }
 ---
 
 # What a finding is
@@ -58,6 +58,53 @@ finding and changes nothing about the conformance.
 The three bars stand side by side and give no grade. Enter only reviews
 that took place and only sources that were used. The viewer never
 fills a gap itself.
+
+# Rules of your own
+
+Your bundle may need more than OKF asks for, such as a source on every
+recipe. Write a page of the type `OKF-Rule`, and the viewer checks it.
+
+```yaml
+---
+type: OKF-Rule
+title: Recipe without a source
+description: Every recipe names at least one source.
+x-okf-rule:
+  severity: warning
+  for:
+    type: Recipe
+  require:
+    - field: sources
+---
+```
+
+`for` says which pages the rule is about, by `type`, `tag` or `folder`.
+Without it the rule is about every page with a type. `require` lists what such
+a page needs.
+
+| You write | The page needs |
+| --- | --- |
+| `field: description` | a value for this key in the front matter |
+| `field: generated.by` | a value for a key inside another key |
+| `field: sources` and `min: 2` | at least two entries |
+| `field: tags` and `max: 5` | one to five entries |
+| `field: x-kitchen-level` and `one-of: [easy, hard]` | one of these values |
+| `links-to: Ingredient` | a link to a page of this type |
+
+With `min: 0` the field may also be missing. A key of your own begins with `x-`,
+such as `x-kitchen-level`, because OKF does not know it.
+
+What is missing stands on the page **Findings** under the title of your rule,
+with a link **Read the rule**. Explain in the text of the rule why it is there
+and how to repair a page. The finding counts like any other, but it never
+decides whether the bundle conforms with OKF. The rule applies to the bundle
+it stands in.
+
+![A finding of an own rule on the page Findings](../images/own-rule.png)
+
+A rule the viewer cannot read is not applied. Its page then gets the finding
+`rule-invalid`, whose text names the key to correct. The bundle
+**Extension types of the OKF Viewer** describes every key.
 
 # The version a bundle is checked against
 
@@ -115,7 +162,7 @@ the page after larger changes.
 # Checking without the viewer
 
 In a copy of the source code, this command lists the same findings before a
-bundle reaches a viewer.
+bundle reaches a viewer, those of its own rules included.
 
 ```bash
 npm run check-bundle -- <path-to-your-bundle>

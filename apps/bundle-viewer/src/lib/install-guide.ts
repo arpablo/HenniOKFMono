@@ -149,6 +149,7 @@ The user need not know any setting. So:
    | \`hazards\` | safety messages as coloured boxes on every page they belong to |
    | \`embeds\` | a text written once and shown on several pages |
    | \`vocabulary\` | a bundle may say what its types and tags mean and which other names they have. One bundle can do so for the whole library |
+   | \`rules\` | a bundle may say what its pages need, such as a source on every recipe. The findings of the bundle name what is missing |
    | \`scp\` | pages with a lasting id, with their copies, translations and revisions (OKF Structured Concept Profile) |
    | \`ratings\` | one to five stars on every page, and a list of the own favorites |
    | \`related\` | up to three pages close in meaning below a page, only together with the search by meaning of question 8 |

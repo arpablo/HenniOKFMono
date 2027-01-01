@@ -33,8 +33,8 @@ test.describe("as an admin", () => {
     await expect(page).toHaveURL(new RegExp(`${EXTENSIONS}$`));
     await expect(page.locator("h1")).toHaveText("Viewer Configuration");
     await expect(page.locator("#extensions-title")).toHaveText("Extensions");
-    await expect(page.locator("[data-extension]")).toHaveCount(16);
-    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(14);
+    await expect(page.locator("[data-extension]")).toHaveCount(17);
+    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(15);
     await accessible(page);
     expect((await page.request.get("/plugins")).status()).toBe(200);
     expect(await (await page.request.get("/llms.txt")).text()).toContain("/plugins/install.md");
@@ -42,7 +42,7 @@ test.describe("as an admin", () => {
     await page.getByRole("switch", { name: "Skills and plugins" }).click();
     const skills = page.locator('[data-extension="skills"]');
     await expect(skills).toHaveAttribute("data-on", "0");
-    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(13);
+    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(14);
     expect((await page.request.get("/plugins")).status()).toBe(404);
     expect((await page.request.get("/plugins/install.md")).status()).toBe(404);
     expect(await (await page.request.get("/llms.txt")).text()).not.toContain("plugins");
@@ -280,6 +280,38 @@ test.describe("as an admin", () => {
     await expect(shown).toHaveText(["Mow the lawn"]);
   });
 
+  test("applies the rules a bundle states itself only while that is on", async ({ page }) => {
+    const FINDINGS = "/bundles/workshop-words/findings";
+    const found = page.locator('[data-code="own:workshop-words/reviewed"]');
+    const row = page.locator('[data-extension="rules"]');
+    const flip = async (on: string) => {
+      await page.goto(EXTENSIONS);
+      await page.getByRole("switch", { name: "Rules of a bundle" }).click();
+      await expect(row).toHaveAttribute("data-on", on);
+      await page.goto(FINDINGS);
+    };
+    await page.goto(FINDINGS);
+    await expect(found).toHaveCount(1);
+    await expect(found).toContainText("Somebody has checked every type. (field: verified)");
+    // An error of a rule of its own leaves the bundle conformant.
+    await expect(page.locator("[data-conformant]").first()).toHaveAttribute(
+      "data-conformant",
+      "true",
+    );
+    await accessible(page);
+    await page
+      .getByRole("navigation", { name: "Filter the findings" })
+      .getByRole("link", { name: "Type without a review" })
+      .click();
+    await expect(page.locator(".okf-finding")).toHaveCount(1);
+    await found.getByRole("link", { name: "Read the rule" }).click();
+    await expect(page).toHaveURL(/\/bundles\/workshop-words\/read\/reviewed$/);
+    await flip("0");
+    await expect(found).toHaveCount(0);
+    await flip("1");
+    await expect(found).toHaveCount(1);
+  });
+
   test("holds a bundle against earlier versions of OKF only while that is on", async ({
     page,
   }) => {
@@ -333,7 +365,7 @@ test.describe("as an admin", () => {
     await expect(page.locator('[data-extension="maps"]')).toHaveAttribute("data-on", "0");
     await page.getByRole("switch", { name: "Maps", exact: true }).click();
     await expect(page.locator('[data-extension="maps"]')).toHaveAttribute("data-on", "1");
-    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(14);
+    await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(15);
   });
 
   test("takes the stars and the favorites away while the ratings are off", async ({ page }) => {
@@ -525,7 +557,7 @@ test.describe("as an admin", () => {
     await page.goto(EXTENSIONS);
     const section = page.locator("#extensions");
     const maps = section.locator('[data-extension="maps"]');
-    await expect(section).toContainText("14 of 16 on");
+    await expect(section).toContainText("15 of 17 on");
     const text = maps.getByText("A page of the type OKF-Map");
     await expect(text).toBeHidden();
     await maps.getByRole("button", { name: "About Maps", exact: true }).click();

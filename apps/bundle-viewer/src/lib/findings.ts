@@ -5,16 +5,17 @@ import {
   type Severity,
   countBySeverity,
   isFindingCode,
+  isOwnCode,
 } from "@okfmono/okf/findings";
 import { type Coverage, coverageOf } from "@okfmono/okf/coverage";
 import { type OlderNote, olderNotes } from "@okfmono/okf/older-versions";
 import {
   type BundleRow,
-  bundleFindings,
   conceptFields,
   listFindings,
   listPages,
 } from "@okfmono/okf-index/read";
+import { bundleFindings } from "@okfmono/okf-index/findings";
 import type { FindingFilterValue, FindingSummaryRow } from "@okfmono/okf-react/findings";
 import { findingsAddress } from "./addresses";
 import type { LibraryState as Library } from "./library";
@@ -104,6 +105,6 @@ export function findingFilter(
   const code = one(query.code);
   return {
     severity: SEVERITIES.find((s): s is Severity => s === severity) ?? null,
-    code: code && isFindingCode(code) ? code : null,
+    code: code && (isFindingCode(code) || isOwnCode(code)) ? code : null,
   };
 }

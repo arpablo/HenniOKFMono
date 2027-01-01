@@ -1656,6 +1656,10 @@
     display: block;
     color: var(--color-okf-ink);
   }
+  .okf-finding__rule {
+    font-size: 0.75rem;
+    color: var(--color-okf-accent);
+  }
   .okf-findings__none {
     color: var(--color-okf-muted);
   }

@@ -6,12 +6,14 @@ import { describe, expect, it } from "vitest";
 import { readBundle } from "@okfmono/okf/bundle";
 import { extensionType } from "@okfmono/okf/extension-types";
 import { HAZARD_KEY } from "@okfmono/okf/hazards";
+import { RULE_KEY } from "@okfmono/okf/rule-pages";
 import { ALIASES_KEY, definedKind } from "@okfmono/okf/vocabulary";
 import { conformance, FINDING_CODES, severityOf } from "@okfmono/okf/findings";
 import { parseFrontMatter } from "@okfmono/okf/front-matter";
 import { profileOf, RELATION_TYPES, scpModule } from "@okfmono/okf-scp/scp";
 import { buildIndex } from "@okfmono/okf-index/build";
-import { bundleFindings, listFindings, staleFindings } from "@okfmono/okf-index/read";
+import { bundleFindings } from "@okfmono/okf-index/findings";
+import { listFindings, staleFindings } from "@okfmono/okf-index/read";
 import { setIndex } from "../test-support/helpers";
 
 /**
@@ -113,13 +115,15 @@ describe("the example bundles", () => {
         const keys = Object.keys(fm.data).filter(
           (k) => k.startsWith("x-") && k !== PROFILE_KEY,
         );
-        // The block of a hazard and the aliases of a definition stand only on their pages.
+        // The blocks of a hazard and of a rule and the aliases of a definition stand only on their pages.
         const own =
           extensionType(fm.data.type) === "hazard"
             ? [HAZARD_KEY]
-            : definedKind(fm.data.type)
-              ? [ALIASES_KEY]
-              : [];
+            : extensionType(fm.data.type) === "rule"
+              ? [RULE_KEY]
+              : definedKind(fm.data.type)
+                ? [ALIASES_KEY]
+                : [];
         expect(keys, path.relative(path.dirname(dirOf(name)), file)).toEqual(own);
       }
     },
@@ -410,6 +414,7 @@ const FAULTY_CODES: Record<string, string[]> = {
     "map-empty",
     "map-entry",
     "not-a-concept",
+    "rule-invalid",
     "scp-embed-language",
     "scp-hazard-target",
     "scp-id-duplicate",

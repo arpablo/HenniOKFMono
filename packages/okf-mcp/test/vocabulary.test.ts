@@ -6,7 +6,7 @@ import { configureVocabulary } from "@okfmono/okf-index/vocabulary";
 import { createOkfMcpHandler } from "@okfmono/okf-mcp/handler";
 import { cleanUp, makeBundle, setIndex, tempDir } from "../../../test-support/helpers";
 
-/** An agent asks by an alias, learns what a type means, and sees no definition of a hidden bundle. */
+/** An agent asks by an alias, learns what a type means, reads what a rule of the bundle finds, and sees no definition of a hidden bundle. */
 
 const BUNDLES: Record<string, Record<string, string>> = {
   words: {
@@ -17,6 +17,8 @@ const BUNDLES: Record<string, Record<string, string>> = {
   },
   work: {
     "index.md": "# Work\n",
+    "rule.md":
+      "---\ntype: OKF-Rule\ntitle: No author\ntags: [rule]\nx-okf-rule: { severity: error, for: { type: Playbook }, require: [{ field: author }] }\n---\n",
     "a.md": "---\ntype: Procedure\ntitle: Alpha\ntags: [Kalk]\n---\n\nCommon words.\n",
     "b.md": "---\ntype: Playbook\ntitle: Beta\ntags: [limescale]\n---\n\nCommon words.\n",
   },
@@ -108,6 +110,7 @@ describe("an alias over MCP", () => {
           aliases: ["Playbook"],
           definedIn: { bundle: "words", route: "procedure" },
         },
+        { type: "OKF-Rule", count: 1 },
       ],
     });
   });
@@ -118,5 +121,34 @@ describe("an alias over MCP", () => {
       /Steps to a result|definedIn/,
     );
     expect(await described()).not.toContain(", also Playbook");
+  });
+});
+
+describe("a rule of a bundle over MCP", () => {
+  it("has its findings in the list, with the address of its page", async () => {
+    const code = "own:work/rule";
+    const found = (await call("list_findings", { bundle: "work", code })) as {
+      conformant: boolean;
+      findings: Record<string, unknown>[];
+    };
+    expect(found.conformant).toBe(true);
+    expect(found.findings.map((f) => f.route)).toEqual(["a", "b"]);
+    expect(found.findings[0]).toMatchObject({
+      code,
+      severity: "error",
+      rule: "No author",
+      text: "No author (field: author)",
+    });
+    expect(String(found.findings[0].ruleUrl)).toMatch(/^https:.*work.*rule$/);
+  });
+
+  it("is no code of another bundle", async () => {
+    const answer = await connected((c) =>
+      c.callTool({
+        name: "list_findings",
+        arguments: { bundle: "words", code: "own:work/rule" },
+      }),
+    );
+    expect(answer.isError).toBe(true);
   });
 });

@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2027-01-01
+* **Update**: a bundle can state rules of its own in pages of the type `OKF-Rule`, and the viewer lists what is missing among the findings. [Findings](writing/findings.md#rules-of-your-own), [Adding maps, hazards and embeds](writing/adding-extensions.md#a-rule), [Extensions](running/extensions.md), [Settings](reference/settings.md) and [Tools](agents/tools.md) say so.
 * **Update**: a page says above its text when a page it is based on changed after its check. [Trust and lifecycle](reading/trust-and-lifecycle.md#when-a-source-has-changed) says when.
 * **Update**: a slider on the start page and on the page of a folder makes the tiles smaller. [The start page, folders and bundles](reading/start-page.md) says so.
 

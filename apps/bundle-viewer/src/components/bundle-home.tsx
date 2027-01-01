@@ -8,12 +8,12 @@ import { indexTree } from "@okfmono/okf-index/index-map";
 import { bundleMaps } from "@okfmono/okf-index/maps";
 import {
   type BundleRow,
-  bundleFindings,
   getPage,
   treeOf,
   pageByRoute,
   readPageSource,
 } from "@okfmono/okf-index/read";
+import { bundleFindings } from "@okfmono/okf-index/findings";
 import { tagCloud } from "@okfmono/okf-index/tags";
 import { typeCounts } from "@okfmono/okf-index/type-pages";
 import { bundleView } from "@okfmono/okf-index/view";

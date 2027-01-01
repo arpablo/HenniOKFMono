@@ -7,6 +7,7 @@ import {
 import * as z from "zod/v4";
 import {
   FINDING_CODES,
+  type FindingCode,
   SEVERITIES,
   conformance,
   countBySeverity,
@@ -21,7 +22,6 @@ import {
   type BundleRow,
   type MediaRow,
   type PageRow,
-  bundleFindings,
   edgesFrom,
   edgesTo,
   getBundle,
@@ -35,6 +35,8 @@ import {
   pageByRoute,
   readPageSource,
 } from "@okfmono/okf-index/read";
+import { bundleFindings } from "@okfmono/okf-index/findings";
+import { rulesFor } from "@okfmono/okf-index/rule-pages";
 import { conceptCopies, conceptPlaces, pageRelations } from "@okfmono/okf-index/profile";
 import {
   type HazardRow,
@@ -1027,7 +1029,7 @@ export async function createOkfMcpServer(
     {
       title: "Findings of a bundle",
       description:
-        "What a bundle does not follow of OKF or of the OKF Structured Concept Profile, and what the server cannot show as it is meant: per finding the code, severity, rule, file, route of the page, line and text. With the counts per severity and whether the bundle conforms with OKF. Narrow it with severity, code or route.",
+        "What a bundle does not follow of OKF or of the OKF Structured Concept Profile, what the server cannot show as it is meant, and what the rules find that the bundle states itself in pages of the type OKF-Rule (codes own:..., with ruleUrl; they never decide conformance): per finding the code, severity, rule, file, route of the page, line and text. With the counts per severity and whether the bundle conforms with OKF. Narrow it with severity, code or route.",
       inputSchema: z.object({
         bundle: z.string().describe("The slug of the bundle."),
         severity: z.enum(SEVERITIES).optional().describe("Only findings of this severity."),
@@ -1039,7 +1041,8 @@ export async function createOkfMcpServer(
     async ({ bundle, severity, code, route }) => {
       const found = bundleOf(bundle);
       if (!found) return failure(`There is no bundle "${bundle}".`);
-      if (code !== undefined && !isFindingCode(code)) {
+      const own = () => rulesFor(bundle).some((r) => r.code === code);
+      if (code !== undefined && !isFindingCode(code) && !own()) {
         return failure(`There is no finding code "${code}".`);
       }
       const page = route === undefined ? null : pageByRoute(bundle, route);
@@ -1065,7 +1068,8 @@ export async function createOkfMcpServer(
           return {
             code: f.code,
             severity: f.severity,
-            rule: FINDING_CODES[f.code].rule,
+            rule: f.own ? f.own.title : FINDING_CODES[f.code as FindingCode].rule,
+            ...(f.own && { ruleUrl: pageUrl(f.own.bundle, f.own.route) }),
             file: f.file,
             route,
             url: route === null ? null : pageUrl(bundle, route),

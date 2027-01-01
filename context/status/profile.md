@@ -4,6 +4,16 @@ What exists and since when, on the Structured Concept Profile, extension types, 
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2027-01-01: rules a bundle states itself
+
+The extension `rules` (decision 203, step 3 of 4, determination MX) reads
+pages of the type `OKF-Rule` with the block `x-okf-rule`. Their findings have
+the code `own:<bundle>/<route>` and are computed from the index whenever
+findings are shown, as `stale` is. They stand on the page of the findings, in
+the counts of a bundle and a page, in `list_findings` and in `check-bundle`,
+and never decide conformance. A rule counts for its own bundle only. Rules for
+the whole library and their settings are step 4. Tested in Chromium only.
+
 ## 2026-12-29: the vocabulary is easier to find
 
 The settings have a tile for `/settings/vocabulary` in the area Library, with

@@ -192,6 +192,7 @@ export const en = {
       hazards: "Hazards",
       embeds: "Embeds",
       vocabulary: "Vocabulary of types and tags",
+      rules: "Rules of a bundle",
       scp: "Structured Concept Profile",
       ratings: "Ratings",
       related: "Related pages",
@@ -214,6 +215,8 @@ export const en = {
         "A link with the title embed that stands alone in its paragraph takes in the text of the concept it leads to. The viewer shows that text in its place, and a hazard as its box. Every other reader shows the link.",
       vocabulary:
         "A page of the type OKF-Typedef or OKF-Tagdef says what a type or a tag means, and with x-okf-aliases which other names it has. The viewer shows the meaning above the pages of a type or tag and takes the other names together, in the clouds, in the search and for agents over MCP. One bundle can hold the vocabulary for the whole library.",
+      rules:
+        "A page of the type OKF-Rule says with x-okf-rule what the concepts of its bundle need, such as a source on every recipe. The viewer checks it and shows what is missing among the findings of the bundle. Such a rule never decides whether the bundle conforms with OKF.",
       scp: "Concept ids, revisions, languages and relations between concepts. The viewer shows copies, translations and newer revisions of a page.",
       ratings:
         "Five stars below every page, with the average for everyone, and the list Favorites of the signed-in account. While this is off, the ratings given so far stay stored.",
@@ -827,7 +830,7 @@ export const en = {
   bundleFindings: {
     title: "Findings of {bundle}",
     back: "Back to {bundle}",
-    text: "What this bundle does not follow of OKF or of the OKF Structured Concept Profile, and what the viewer cannot show as it is meant. Nothing here stops the reading. The text of a finding is English.",
+    text: "What this bundle does not follow of OKF, of the OKF Structured Concept Profile or of its own rules, and what the viewer cannot show as it is meant. Nothing here stops the reading. The text of a finding is English, that of an own rule stands as its page has it.",
     conformance: "Conformance",
     conformant: "Conformant with OKF {version}",
     notConformant: "Not conformant with OKF {version}, findings that decide it: {n}",

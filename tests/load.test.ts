@@ -2,9 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { buildIndex } from "@okfmono/okf-index/build";
+import { bundleFindings, countPageFindings } from "@okfmono/okf-index/findings";
 import {
-  bundleFindings,
-  countPageFindings,
   getBundle,
   listPageBriefs,
   listBundles,

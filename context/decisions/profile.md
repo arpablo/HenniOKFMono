@@ -476,3 +476,13 @@ The rules for entries and the list of all of them are in
   shows the one of OKF. In the clouds the other names stand in small print
   after the count, outside the link. A name that several bundles define on
   their own shows none there.
+- **MX. How a rule page is read and what it finds** (decision 203, step 3,
+  2027-01-01, unconfirmed). `severity` and `require` are needed, without
+  `for` a rule is about every concept of its bundle. A block with an unknown
+  key or value is not applied at all. `min` is 1 unless the rule says
+  otherwise, also beside `max` and `one-of`, so that `min: 0` makes a field
+  optional. `one-of` compares the spelling exactly, types and tags do not
+  regard case. A concept has one finding per rule, whose text is the
+  description with the conditions that do not hold in the words of the block.
+  On the page of findings the filter shows the title of the rule in place of
+  its code. `rule-invalid` is a warning.

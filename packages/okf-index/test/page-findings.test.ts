@@ -1,12 +1,8 @@
 import path from "node:path";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { buildIndex } from "@okfmono/okf-index/build";
-import {
-  bundleFindings,
-  countPageFindings,
-  listPages,
-  pageByRoute,
-} from "@okfmono/okf-index/read";
+import { bundleFindings, countPageFindings } from "@okfmono/okf-index/findings";
+import { listPages, pageByRoute } from "@okfmono/okf-index/read";
 import { type BundleScope, configureScope } from "@okfmono/okf-index/scope";
 import { cleanUp, makeBundle, setIndex, tempDir } from "../../../test-support/helpers";
 

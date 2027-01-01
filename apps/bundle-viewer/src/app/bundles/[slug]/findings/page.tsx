@@ -102,7 +102,12 @@ export default async function BundleFindingsPage({ params, searchParams }: Props
         />
       </div>
       <div className="mt-8">
-        <FindingsByFile findings={shown} fileHref={fileHref} t={t} />
+        <FindingsByFile
+          findings={shown}
+          fileHref={fileHref}
+          ruleHref={(rule) => pageAddress(rule.bundle, rule.route)}
+          t={t}
+        />
       </div>
       {featureActive("older-versions") && (
         <OlderVersions

@@ -1,5 +1,8 @@
 # Update Log
 
+## 2027-01-01
+* **Create**: [Rules of a bundle](rules.md) describes the type `OKF-Rule` with the block `x-okf-rule`. The start page and the [Overview](overview.md) name it.
+
 ## 2026-12-30
 * **Update**: [Layout of a bundle](layout.md) names the layout `hippo` in its example, which was called `rhino` before.
 

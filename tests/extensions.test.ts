@@ -86,6 +86,7 @@ describe("the register", () => {
       "hazards",
       "embeds",
       "vocabulary",
+      "rules",
       "scp",
     ]);
     expect(EXTENSIONS.map((e) => e.id)).toEqual([...EXTENSION_IDS]);
@@ -95,6 +96,7 @@ describe("the register", () => {
       "hazards",
       "embeds",
       "vocabulary",
+      "rules",
       "scp",
     ]);
     expect(extensionList(extensionSet(["scp", "nothing", 7, "maps"]))).toEqual(["maps", "scp"]);
@@ -147,6 +149,7 @@ describe("the index", () => {
       "hazards",
       "embeds",
       "vocabulary",
+      "rules",
       "scp",
     ]);
     expect(pageByRoute("fina-s1-scp", "first-espresso")?.extension).toBe("map");
