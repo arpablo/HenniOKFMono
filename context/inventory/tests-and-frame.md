@@ -65,10 +65,10 @@
 | `packages/okf-scp/test/embed-language.test.ts` | an embed in another language than its page |
 | `packages/okf/test/okf-hazards.test.ts` | hazards, their findings, the block `warning` |
 | `packages/okf/test/rule-pages.test.ts` | every key of a rule page with a page that satisfies it and one that breaks it, faulty rules |
-| `packages/okf-index/test/rule-pages.test.ts` | the findings of own rules from the index, aliases, conformance, hidden bundles |
+| `packages/okf-index/test/rule-pages.test.ts` | the findings of own and shared rules from the index, aliases, conformance, bundles left out or hidden |
 | `packages/okf/test/vocabulary.test.ts` | definitions of types and tags, their aliases and findings |
 | `packages/okf-index/test/vocabulary.test.ts` | the shared vocabulary in clouds, lists and search, bundles left out or hidden, the report |
-| `packages/okf-mcp/test/vocabulary.test.ts` | aliases and definitions over MCP |
+| `packages/okf-mcp/test/vocabulary.test.ts` | aliases, definitions, own and shared rules over MCP |
 | `packages/okf-index/test/hazards.test.ts` | hazards in the index, by relation and by link |
 | `packages/okf/test/okf-examples.test.ts` | the fixtures and, with `OKF_TEST_BUNDLES`, the upstream bundles |
 | `packages/okf/test/okf-metadata.test.ts` | the metadata model |

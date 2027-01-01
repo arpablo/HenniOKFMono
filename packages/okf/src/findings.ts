@@ -18,14 +18,14 @@ export { SEVERITIES, type Severity };
 
 export type FindingCode = RuleCode;
 
-/** The code of a rule a bundle states itself: the bundle and the route of its page. */
+/** The code of a rule a bundle states: that bundle and the route of its page. */
 export type OwnCode = `own:${string}`;
 export const ownCode = (bundle: string, route: string): OwnCode => `own:${bundle}/${route}`;
 export function isOwnCode(value: string): value is OwnCode {
   return value.startsWith("own:");
 }
 
-/** The page that states such a rule; its title is the name of the finding. */
+/** The page that states such a rule, in the bundle of the finding or in that of the shared rules; its title is the name of the finding. */
 export type OwnRule = { title: string; bundle: string; route: string };
 
 type CodeInfo = {

@@ -24,7 +24,9 @@ import { extensionsKey, readCheck, readExtensions } from "./extensions";
 import type { Folder } from "./folders";
 import { type IndexBuilder, buildInWorker } from "./index-builder";
 import { type LibraryFile, parseLibraryFile } from "./library-file";
+import { configureRules } from "@okfmono/okf-index/rule-pages";
 import { configureVocabulary } from "@okfmono/okf-index/vocabulary";
+import { rulesChoice } from "./rules";
 import { vocabularyChoice } from "./vocabulary";
 import { forgetSeeded, readStoredText, seededAtStart } from "./store";
 
@@ -164,6 +166,7 @@ function configure(config: Config, sources: Source[]): void {
     bundleHref: (bundle) => bundleAddress(bundle),
   });
   configureVocabulary(() => vocabularyChoice(config));
+  configureRules(() => rulesChoice(config));
 }
 
 /** The cover images that exist, each with a version from its size and time. */

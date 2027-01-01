@@ -52,7 +52,12 @@ export function FindingItem({
     <li className="okf-finding" data-code={f.code} data-severity={f.severity}>
       <span className="okf-finding__label">{findingLabel(f, t)}</span>{" "}
       <code className="okf-finding__code">
-        {f.own ? t.findings.ownRule : f.code} · {t.findings.severity[f.severity]}
+        {!f.own
+          ? f.code
+          : f.own.bundle === f.bundle
+            ? t.findings.ownRule
+            : t.findings.sharedRule}{" "}
+        · {t.findings.severity[f.severity]}
       </code>
       {to && (
         <>

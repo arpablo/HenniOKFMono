@@ -4,7 +4,7 @@ import { conformance } from "@okfmono/okf/findings";
 import { buildIndex } from "@okfmono/okf-index/build";
 import { bundleFindings, countPageFindings } from "@okfmono/okf-index/findings";
 import { listPages } from "@okfmono/okf-index/read";
-import { rulesFor } from "@okfmono/okf-index/rule-pages";
+import { configureRules, rulesFor, statedRules } from "@okfmono/okf-index/rule-pages";
 import { configureScope } from "@okfmono/okf-index/scope";
 import { cleanUp, makeBundle, setIndex, tempDir } from "../../../test-support/helpers";
 
@@ -35,6 +35,11 @@ const KITCHEN = {
   "alt.md": "---\ntype: Rezept\ntitle: Alt\n---\n\nWith [Good](good.md).\n",
 };
 const OTHER = { "index.md": "# Other\n", "bad.md": recipe("Bad") };
+const THIRD = {
+  "index.md": "# Third\n",
+  "tags.md": rule("No tag", "  severity: warning\n  require:\n    - field: tags\n"),
+  "bad.md": recipe("Bad"),
+};
 
 describe("the rules of a bundle", () => {
   let restore: () => void;
@@ -43,6 +48,7 @@ describe("the rules of a bundle", () => {
     const roots = {
       kitchen: makeBundle(KITCHEN, "kitchen"),
       other: makeBundle(OTHER, "other"),
+      third: makeBundle(THIRD, "third"),
     };
     restore = setIndex(dir, roots);
     buildIndex(
@@ -58,11 +64,19 @@ describe("the rules of a bundle", () => {
       path.join(dir, "index.sqlite"),
     );
   });
-  afterEach(() => configureScope(null));
+  afterEach(() => {
+    configureScope(null);
+    configureRules(null);
+  });
   afterAll(() => {
     restore();
     cleanUp();
   });
+  const share = (shared: string, exempt: string[] = []) =>
+    configureRules(() => ({
+      shared: (b) => b.slug === shared,
+      exempt: (b) => exempt.includes(b.slug),
+    }));
   const own = (slug: string) => bundleFindings(slug, NOW).filter((f) => f.own);
 
   it("find what is missing, under every name of a type, with the page of the rule", () => {
@@ -105,6 +119,37 @@ describe("the rules of a bundle", () => {
       "rules/ingredient",
       "rules/source",
     ]);
+  });
+
+  it("count for every bundle when they are shared, before its own and not twice", () => {
+    share("kitchen");
+    const source = "own:kitchen/rules/source";
+    const ingredient = "own:kitchen/rules/ingredient";
+    expect(own("other").map((f) => [f.bundle, f.code, f.own?.bundle])).toEqual([
+      // "Rezept" is another name of Recipe in the kitchen only.
+      ["other", source, "kitchen"],
+    ]);
+    expect(rulesFor("third").map((r) => r.code)).toEqual([
+      ingredient,
+      source,
+      "own:third/tags",
+    ]);
+    expect(rulesFor("kitchen").map((r) => r.code)).toEqual([ingredient, source]);
+    expect(conformance(bundleFindings("other", NOW)).conformant).toBe(true);
+    expect(statedRules().map((r) => r.code)).toEqual([ingredient, source, "own:third/tags"]);
+  });
+
+  it("leave out an exempt bundle, which keeps its own", () => {
+    share("kitchen", ["other", "third"]);
+    expect(rulesFor("other")).toEqual([]);
+    expect(rulesFor("third").map((r) => r.code)).toEqual(["own:third/tags"]);
+  });
+
+  it("are nothing when shared from a bundle the reader does not see", () => {
+    share("kitchen");
+    configureScope(() => (b) => b.slug !== "kitchen");
+    expect(own("other")).toEqual([]);
+    expect(statedRules().map((r) => r.code)).toEqual(["own:third/tags"]);
   });
 
   it("do not decide conformance", () => {

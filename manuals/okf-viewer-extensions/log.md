@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2027-01-01
+* **Update**: [Rules of a bundle](rules.md) says how the rules of one bundle count for a whole library.
 * **Create**: [Rules of a bundle](rules.md) describes the type `OKF-Rule` with the block `x-okf-rule`. The start page and the [Overview](overview.md) name it.
 
 ## 2026-12-30

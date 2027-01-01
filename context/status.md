@@ -64,6 +64,7 @@ topic, and its row at the top of the list below.
 
 | Date | Entry | File |
 | --- | --- | --- |
+| 2027-01-01 | rules for the whole library | [profile](status/profile.md) |
 | 2027-01-01 | rules a bundle states itself | [profile](status/profile.md) |
 | 2027-01-01 | the checks in modules | [application](status/application.md) |
 | 2027-01-01 | the register of the rules | [application](status/application.md) |

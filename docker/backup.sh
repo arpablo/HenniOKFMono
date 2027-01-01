@@ -48,6 +48,7 @@ PARTS=(
   extensions.json
   display.json
   vocabulary.json
+  rules.json
   print.json
   users
   styles

@@ -2,6 +2,7 @@ import path from "node:path";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { buildIndex } from "@okfmono/okf-index/build";
+import { configureRules } from "@okfmono/okf-index/rule-pages";
 import { configureVocabulary } from "@okfmono/okf-index/vocabulary";
 import { createOkfMcpHandler } from "@okfmono/okf-mcp/handler";
 import { cleanUp, makeBundle, setIndex, tempDir } from "../../../test-support/helpers";
@@ -19,6 +20,8 @@ const BUNDLES: Record<string, Record<string, string>> = {
     "index.md": "# Work\n",
     "rule.md":
       "---\ntype: OKF-Rule\ntitle: No author\ntags: [rule]\nx-okf-rule: { severity: error, for: { type: Playbook }, require: [{ field: author }] }\n---\n",
+    "shared.md":
+      "---\ntype: OKF-Rule\ntitle: Nobody has checked it\nx-okf-rule: { severity: info, require: [{ field: verified }] }\n---\n",
     "a.md": "---\ntype: Procedure\ntitle: Alpha\ntags: [Kalk]\n---\n\nCommon words.\n",
     "b.md": "---\ntype: Playbook\ntitle: Beta\ntags: [limescale]\n---\n\nCommon words.\n",
   },
@@ -85,6 +88,7 @@ beforeEach(() => {
   allowed = null;
 });
 afterAll(async () => {
+  configureRules(null);
   configureVocabulary(null);
   await handler.close();
   restore();
@@ -103,6 +107,7 @@ describe("an alias over MCP", () => {
   it("comes with the meaning of the type in the overview of a bundle", async () => {
     expect(await call("bundle_overview", { bundle: "work" })).toMatchObject({
       types: [
+        { type: "OKF-Rule", count: 2 },
         {
           type: "Procedure",
           count: 2,
@@ -110,7 +115,6 @@ describe("an alias over MCP", () => {
           aliases: ["Playbook"],
           definedIn: { bundle: "words", route: "procedure" },
         },
-        { type: "OKF-Rule", count: 1 },
       ],
     });
   });
@@ -140,6 +144,28 @@ describe("a rule of a bundle over MCP", () => {
       text: "No author (field: author)",
     });
     expect(String(found.findings[0].ruleUrl)).toMatch(/^https:.*work.*rule$/);
+  });
+
+  it("counts for every bundle when it is shared, and tells nothing when its bundle is not served", async () => {
+    configureRules(() => ({ shared: (b) => b.directory === "work", exempt: () => false }));
+    try {
+      const code = "own:work/shared";
+      const list = (args: object) =>
+        connected((c) => c.callTool({ name: "list_findings", arguments: { ...args } }));
+      const found = (await list({ bundle: "words", code })).structuredContent as {
+        findings: Record<string, unknown>[];
+      };
+      expect(found.findings.map((f) => f.route)).toEqual(["lime", "procedure"]);
+      expect(String(found.findings[0].ruleUrl)).toMatch(/work.*shared$/);
+      allowed = new Set(["words"]);
+      expect((await list({ bundle: "words", code })).isError).toBe(true);
+      expect(JSON.stringify(await list({ bundle: "words" }))).not.toContain("own:");
+      expect(JSON.stringify(await call("bundle_overview", { bundle: "words" }))).not.toContain(
+        "Nobody has checked it",
+      );
+    } finally {
+      configureRules(null);
+    }
   });
 
   it("is no code of another bundle", async () => {

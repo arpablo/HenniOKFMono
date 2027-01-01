@@ -3,7 +3,7 @@ type: OKF-Map
 title: Admin Handbook
 description: For everyone who runs a viewer, from the installation to updates and backups.
 tags: [manual, admin, installation, operation]
-generated: { by: claude-code/2.1.358, at: "2026-12-31T09:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-01T17:00:00Z" }
 ---
 
 For everyone who runs a viewer. It starts before the installation and ends
@@ -65,6 +65,7 @@ with the daily work. What readers see stands in the
 * [Extensions](running/extensions.md)
 * [The layout of PDFs](running/pdf-layout.md)
 * [One vocabulary for all bundles](running/vocabulary.md)
+* [Rules for all bundles](running/rules.md)
 * [Switching on the semantic search](running/semantic-search.md)
 
 ## Go live

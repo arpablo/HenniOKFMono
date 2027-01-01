@@ -169,6 +169,9 @@
     "settings-vocabulary": {
       "file": "vocabulary.webp"
     },
+    "settings-rules": {
+      "file": "rules.webp"
+    },
     "settings-users": {
       "file": "users.webp"
     },

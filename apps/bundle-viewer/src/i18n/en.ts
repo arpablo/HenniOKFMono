@@ -59,6 +59,7 @@ export const en = {
       "Set the title of the library and sort the bundles into folders and subfolders, with cover images.",
     vocabularyArea:
       "Say once for all bundles what a type or a tag means and which other names it has.",
+    rulesArea: "Choose rules for all bundles, and see every rule the viewer checks.",
     printArea: "How a map looks as a PDF: paper, margins, type, and what stands on each page.",
     viewerArea: "What guests may do without signing in, and the extensions beyond plain OKF.",
     releasesArea: "Review and approve plugins made from the skills of the bundles.",
@@ -216,7 +217,7 @@ export const en = {
       vocabulary:
         "A page of the type OKF-Typedef or OKF-Tagdef says what a type or a tag means, and with x-okf-aliases which other names it has. The viewer shows the meaning above the pages of a type or tag and takes the other names together, in the clouds, in the search and for agents over MCP. One bundle can hold the vocabulary for the whole library.",
       rules:
-        "A page of the type OKF-Rule says with x-okf-rule what the concepts of its bundle need, such as a source on every recipe. The viewer checks it and shows what is missing among the findings of the bundle. Such a rule never decides whether the bundle conforms with OKF.",
+        "A page of the type OKF-Rule says with x-okf-rule what the concepts of its bundle need, such as a source on every recipe. The viewer checks it and shows what is missing among the findings of the bundle. One bundle can hold the rules for the whole library. Such a rule never decides whether the bundle conforms with OKF.",
       scp: "Concept ids, revisions, languages and relations between concepts. The viewer shows copies, translations and newer revisions of a page.",
       ratings:
         "Five stars below every page, with the average for everyone, and the list Favorites of the signed-in account. While this is off, the ratings given so far stay stored.",
@@ -480,6 +481,38 @@ export const en = {
     more: "{n} more",
     onePage: "1 page",
     pages: "{n} pages",
+  },
+  rulesSettings: {
+    title: "Rules",
+    text: "What the viewer checks in every bundle. Rules of your own stand as pages in a bundle, and one bundle can hold the rules for the whole library.",
+    off: "The rules of bundles are switched off. Switch them on at",
+    saved: "Saved. The rules count at once.",
+    error: "That could not be saved. Nothing was changed.",
+    shared: "Rules for all bundles",
+    none: "None, every bundle has only its own rules",
+    gone: "A bundle that is no longer in the library",
+    option: "{title} (rules: {n})",
+    sharedHint:
+      "The rules of this bundle count for the whole library, beside those a bundle states for itself. They never decide whether a bundle conforms with OKF.",
+    noRules: "No bundle holds a rule yet. Write a page of the type OKF-Rule.",
+    hidden: "Guests do not see “{title}”. For them its rules do not count.",
+    exempt: "Leave bundles out",
+    exemptHint: "In these bundles the rules for all do not count. Their own rules still do.",
+    save: "Save",
+    own: "Your own rules",
+    ownHint: "How many pages break each rule now. A click on the title opens the rule.",
+    all: "counts for all bundles",
+    here: "counts in {title}",
+    onePage: "1 page",
+    pages: "{n} pages",
+    faulty: "Rules that are not applied",
+    faultyHint: "The viewer cannot read them. Correct their pages in the bundle.",
+    builtIn: "Built into the viewer",
+    builtInHint:
+      "These rules always count, and none of them can be switched off alone. Those of an extension count while it is on.",
+    okf: "OKF and the library",
+    inactive: "switched off",
+    nothing: "There are none.",
   },
   typePage: {
     allBundles: "Show the concepts of this type in all bundles",

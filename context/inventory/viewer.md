@@ -89,6 +89,10 @@
 | `src/lib/reading.ts` | what the reading view of a page needs, once per request: the views of its bundles, the sources of its pages, the moment, the concepts it takes in (`Reading`, `prepareReading`, `turnTo`, `embeddedText`) |
 | `src/lib/related.ts` | the related pages of a page, up to three of its bundle: as rows for MCP, and as the reading page lists them below the text (`relatedRows`, `relatedPages`, `RELATED_PAGES`) |
 | `src/lib/embed-view.ts` | the view of the embeds a reader chose, from the cookie `okf-embeds` |
+| `src/lib/shared-bundle.ts` | one bundle that counts for the whole library and the bundles left out, in a file of the data directory | `SharedBundle`, `sharedBundle` |
+| `src/lib/rules.ts` | the bundle with the shared rules and the bundles left out, in `rules.json` | `readSharedRules`, `setSharedRules`, `rulesChoice` |
+| `src/components/shared-bundle-form.tsx` | the form that chooses such a bundle, for the vocabulary and the rules | `SharedBundleForm` |
+| `src/app/settings/rules/page.tsx` | the shared rules for the admin, and every rule in force |
 | `src/lib/vocabulary.ts` | the shared vocabulary and the bundles left out, in `vocabulary.json` | `readSharedVocabulary`, `setSharedVocabulary`, `vocabularyChoice` |
 | `src/components/definitions.tsx` | `Definitions`, what a type or a tag means, above the list of its pages |
 | `src/app/settings/vocabulary/page.tsx` | the shared vocabulary for the admin, and what is not unified |

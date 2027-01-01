@@ -9,7 +9,12 @@ import { format } from "@okfmono/okf-react/i18n";
 import { NotConfiguredNotice } from "../../../components/notices";
 import { NumberRow, SwitchRow, SwitchSection } from "../../../components/switch-section";
 import { getTexts } from "../../../i18n/server";
-import { PRINT_LAYOUT_PATH, VIEWER_PATH, VOCABULARY_PATH } from "../../../lib/addresses";
+import {
+  PRINT_LAYOUT_PATH,
+  RULES_PATH,
+  VIEWER_PATH,
+  VOCABULARY_PATH,
+} from "../../../lib/addresses";
 import { MAX_ICON_HEIGHT, readIconHeight } from "../../../lib/display";
 import { DESKTOP_OFF, FEATURE_IDS, SWITCH_IDS, readSwitches } from "../../../lib/extensions";
 import { ensureInstance } from "../../../lib/instance";
@@ -105,7 +110,9 @@ export default async function ViewerSettingsPage() {
                   ? { href: "/settings/plugins", label: t.releases.title }
                   : e.id === "vocabulary" && active && !desktop
                     ? { href: VOCABULARY_PATH, label: t.vocabularySettings.setUp, beside: true }
-                    : undefined
+                    : e.id === "rules" && active && !desktop
+                      ? { href: RULES_PATH, label: t.vocabularySettings.setUp, beside: true }
+                      : undefined
               }
               action={switchExtensionAction}
               fields={{ id: e.id, on: active ? "0" : "1" }}

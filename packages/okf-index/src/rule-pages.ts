@@ -9,18 +9,45 @@ import {
   ruleConcerns,
   unmetConditions,
 } from "@okfmono/okf/rule-pages";
-import { type PageRow, extensionOn, getBundle, listPages, openIndex } from "./read.ts";
+import {
+  type PageRow,
+  extensionOn,
+  getBundle,
+  listBundles,
+  listPages,
+  openIndex,
+} from "./read.ts";
+import { type ScopedBundle } from "./scope.ts";
 import { vocabulary } from "./vocabulary.ts";
 
 /**
  * The rules bundles state themselves, in pages of the type `OKF-Rule`, and
- * their findings. A rule counts for the bundle its page is in. The findings
+ * their findings. A rule counts for the bundle its page is in. The application
+ * may name one bundle through `configureRules()` whose rules count for every
+ * other one too, except those it exempts. The findings
  * are computed whenever an application asks for them and are not stored, as
  * `stale` is not. They never decide conformance, whatever their severity.
  *
  * `for.type`, `for.tag` and `links-to` also reach the other names the
- * vocabulary knows. While the extension `rules` is off, there are none.
+ * vocabulary knows. Shared rules in a bundle the reader does not see count for
+ * nothing for that reader. While the extension `rules` is off, there are none.
  */
+
+/** Which bundle the shared rules come from and which bundles they reach. */
+export type RulesChoice = {
+  /** Whether a bundle holds the shared rules. */
+  shared: (bundle: ScopedBundle) => boolean;
+  /** Whether a bundle is left out of them. */
+  exempt: (bundle: ScopedBundle) => boolean;
+};
+
+const KEY = Symbol.for("okfmono.index.rule-pages");
+const slot = globalThis as unknown as Record<symbol, (() => RulesChoice | null) | undefined>;
+
+/** Names what gives the choice at every question; null forgets it, and nothing is shared. */
+export function configureRules(provider: (() => RulesChoice | null) | null): void {
+  slot[KEY] = provider ?? undefined;
+}
 
 /** A rule of a bundle with the page that states it. */
 export type StatedRule = OwnRule & {
@@ -70,12 +97,33 @@ function stored(db: Database.Database): Map<string, StatedRule[]> {
   return found;
 }
 
-/** The rules that count for a bundle, for the reader at hand; a faulty one is left out. */
+/** Every rule of the bundles the reader at hand sees, by bundle and file; a faulty one is left out. */
+export function statedRules(): StatedRule[] {
+  const db = openIndex();
+  if (!db || !extensionOn("rules")) return [];
+  const rules = stored(db);
+  return rules.size === 0
+    ? []
+    : listBundles()
+        .filter((b) => rules.has(b.slug))
+        .flatMap((b) => rules.get(b.slug)!);
+}
+
+/**
+ * The rules that count for a bundle, for the reader at hand: the shared ones
+ * first, then its own. A faulty one is left out.
+ */
 export function rulesFor(slug: string): StatedRule[] {
   const db = openIndex();
   if (!db || !extensionOn("rules")) return [];
-  const rules = stored(db).get(slug) ?? [];
-  return rules.length > 0 && getBundle(slug) ? rules : [];
+  const rules = stored(db);
+  const bundle = rules.size > 0 ? getBundle(slug) : null;
+  if (!bundle) return [];
+  const own = rules.get(slug) ?? [];
+  const choice = slot[KEY]?.() ?? null;
+  if (!choice || choice.exempt(bundle) || choice.shared(bundle)) return own;
+  const shared = listBundles().find((b) => rules.has(b.slug) && choice.shared(b));
+  return shared ? [...rules.get(shared.slug)!, ...own] : own;
 }
 
 /** The types of the concepts each concept of a bundle links to, by its page id. */

@@ -39,6 +39,7 @@ export const LAYOUT_PLACES = {
   "settings-sources": {},
   "settings-folders": {},
   "settings-vocabulary": {},
+  "settings-rules": {},
   "settings-users": {},
   "settings-visibility": {},
   "settings-styles": {},

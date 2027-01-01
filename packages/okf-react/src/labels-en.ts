@@ -269,6 +269,7 @@ export const okfEn = {
     line: "line {n}",
     wholeBundle: "the whole bundle",
     ownRule: "Rule of this bundle",
+    sharedRule: "Rule for all bundles",
     toRule: "Read the rule",
     filter: "Filter the findings",
     all: "All",
