@@ -15,6 +15,8 @@ import { type ExtensionType, extensionType } from "./extension-types.ts";
  * - `vocabulary`: concepts of the types `OKF-Typedef` and `OKF-Tagdef`, which
  *   say what a type or a tag means and which other names it has
  *   (`vocabulary.ts`).
+ * - `rules`: concepts of the type `OKF-Rule` with the block `x-okf-rule`, which
+ *   say what the concepts of their bundle need (`rule-pages.ts`).
  * - `scp`: the OKF Structured Concept Profile, the block `x-okf-scp` with
  *   concept ids, revisions, languages and relations.
  *
@@ -28,6 +30,7 @@ export const EXTENSION_IDS = [
   "hazards",
   "embeds",
   "vocabulary",
+  "rules",
   "scp",
 ] as const;
 
@@ -54,6 +57,7 @@ export const EXTENSIONS: readonly Extension[] = [
     key: "x-okf-aliases",
     findings: "vocabulary-",
   },
+  { id: "rules", types: ["rule"], key: "x-okf-rule", findings: "rule-" },
   { id: "scp", types: [], key: "x-okf-scp", findings: "scp-" },
 ];
 

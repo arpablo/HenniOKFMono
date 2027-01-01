@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import Database from "better-sqlite3";
-import { type Finding, severityOf } from "@okfmono/okf/findings";
+import { type Finding, type FindingCode, severityOf } from "@okfmono/okf/findings";
 
 /**
  * The rules of the OKF Structured Concept Profile that need more than one
@@ -36,7 +36,7 @@ export type Seen = Map<string, number>;
 export const seenKey = (directory: string, key: string, lang: string | null) =>
   `${directory}\u0001${key}\u0001${lang ?? ""}`;
 
-const finding = (e: ScpEntry, code: Finding["code"], text: string): Finding => ({
+const finding = (e: ScpEntry, code: FindingCode, text: string): Finding => ({
   code,
   severity: severityOf(code),
   bundle: e.bundle,

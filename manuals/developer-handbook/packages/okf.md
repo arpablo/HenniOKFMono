@@ -3,7 +3,7 @@ type: Reference
 title: okf
 description: The reading core. It reads a bundle, resolves its links and names what does not follow OKF.
 tags: [packages, reference, bundle]
-generated: { by: claude-code/2.1.358, at: "2027-01-01T15:36:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-01T16:30:00Z" }
 ---
 
 `@okfmono/okf` turns a folder of Markdown files into data. It needs no
@@ -25,6 +25,7 @@ else.
 | `yaml-text` | `setKeys()` and `appendVerified()` change single keys of the front matter and leave every other line as it is. [Step 5](../tutorial/step-5-team-wiki.md) writes with them. |
 | `maps` | `readMaps()` reads the concepts of the type `OKF-Map`, `readListing()` what any other page lists. |
 | `hazards` | `readHazards()` reads the concepts of the type `OKF-Hazard`. |
+| `rule-pages` | `readRule()` reads the block of a page of the type `OKF-Rule`, `ruleConcerns()` says whether a rule is about a concept, `unmetConditions()` what the concept lacks. |
 | `vocabulary` | `definedKind()` says whether a page defines a type or a tag, `readAliases()` gives its other names. |
 | `embeds` | `resolvedBody()` gives a text with its embedded pages set in. |
 | `zip-writer` | `zipFiles()` packs texts and bytes into a zip file. The same files always give the same bytes. |

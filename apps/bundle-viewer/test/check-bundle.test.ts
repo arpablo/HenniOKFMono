@@ -57,6 +57,20 @@ describe("checkBundles", () => {
     expect(await codes(new Date("2026-05-01T00:00:00Z"))).not.toContain("stale");
   });
 
+  it("applies the rules a bundle states itself", async () => {
+    const root = makeBundle({
+      "index.md": "# One\n\n* [A](a.md)\n* [R](r.md)\n",
+      "a.md": `${page("A")}Text.\n`,
+      "r.md":
+        "---\ntype: OKF-Rule\ntitle: No author\nx-okf-rule: { severity: error, for: { type: Note }, require: [{ field: author }] }\n---\n",
+    });
+    const checked = await checkBundles(root, NOW);
+    expect(checked.bundles[0].conformant).toBe(true);
+    expect(checkReport(checked)).toMatch(
+      /1 error, [^]* error {3}a\.md {2}own:[^ ]+\/r {2}No author \(field: author\)/,
+    );
+  });
+
   it("reads a zip file and leaves nothing behind", async () => {
     const zip = path.join(tempDir("zip"), "lamp.zip");
     const file = new ZipFile();

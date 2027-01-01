@@ -64,6 +64,8 @@
 | `packages/okf/test/okf-embeds.test.ts` | embeds, their findings, the text of an embed, the resolved body |
 | `packages/okf-scp/test/embed-language.test.ts` | an embed in another language than its page |
 | `packages/okf/test/okf-hazards.test.ts` | hazards, their findings, the block `warning` |
+| `packages/okf/test/rule-pages.test.ts` | every key of a rule page with a page that satisfies it and one that breaks it, faulty rules |
+| `packages/okf-index/test/rule-pages.test.ts` | the findings of own rules from the index, aliases, conformance, hidden bundles |
 | `packages/okf/test/vocabulary.test.ts` | definitions of types and tags, their aliases and findings |
 | `packages/okf-index/test/vocabulary.test.ts` | the shared vocabulary in clouds, lists and search, bundles left out or hidden, the report |
 | `packages/okf-mcp/test/vocabulary.test.ts` | aliases and definitions over MCP |

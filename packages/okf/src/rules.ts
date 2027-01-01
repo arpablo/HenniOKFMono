@@ -16,6 +16,7 @@ import { pagesRules } from "./rules/pages.ts";
 import { pathCaseRules } from "./rules/path-case.ts";
 import { pathsRules } from "./rules/paths.ts";
 import { reviewRules } from "./rules/review.ts";
+import { rulePagesRules } from "./rules/rule-pages.ts";
 import { scpRules } from "./rules/scp.ts";
 import { scpLibraryRules } from "./rules/scp-library.ts";
 import { valuesRules } from "./rules/values.ts";
@@ -47,6 +48,7 @@ export const RULE_MODULES = [
   hazardsRules,
   embedsRules,
   vocabularyRules,
+  rulePagesRules,
   scpRules,
   scpLibraryRules,
   libraryRules,

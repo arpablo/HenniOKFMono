@@ -194,6 +194,7 @@ export const de: Texts = {
       hazards: "Gefahrenhinweise",
       embeds: "Einbettungen",
       vocabulary: "Vokabular für Typen und Tags",
+      rules: "Eigene Regeln eines Bundles",
       scp: "Structured Concept Profile",
       ratings: "Bewertungen",
       related: "Verwandte Seiten",
@@ -216,6 +217,8 @@ export const de: Texts = {
         "Ein Link mit dem Titel embed, der allein in seinem Absatz steht, holt den Text des Konzepts herein, zu dem er führt. Der Viewer zeigt diesen Text an seiner Stelle, einen Gefahrenhinweis als seine Box. Jeder andere Leser zeigt den Link.",
       vocabulary:
         "Eine Seite vom Typ OKF-Typedef oder OKF-Tagdef sagt, was ein Typ oder ein Tag bedeutet, und mit x-okf-aliases, welche anderen Namen er hat. Der Viewer zeigt die Bedeutung über den Seiten des Typs oder Tags und fasst die anderen Namen zusammen, in den Wolken, in der Suche und für Agenten über MCP. Ein Bundle kann das Vokabular für die ganze Bibliothek enthalten.",
+      rules:
+        "Eine Seite vom Typ OKF-Rule sagt mit x-okf-rule, was die Konzepte ihres Bundles brauchen, zum Beispiel eine Quelle bei jedem Rezept. Der Viewer prüft das und zeigt bei den Befunden des Bundles, was fehlt. Über die Konformität mit OKF entscheidet eine solche Regel nie.",
       scp: "Konzept-ids, Revisionen, Sprachen und Relationen zwischen Konzepten. Der Viewer zeigt Kopien, Übersetzungen und neuere Revisionen einer Seite.",
       ratings:
         "Fünf Sterne unter jeder Seite, mit dem Durchschnitt für alle, und die Liste Favoriten des angemeldeten Kontos. Solange das aus ist, bleiben die bisherigen Bewertungen gespeichert.",
@@ -833,7 +836,7 @@ export const de: Texts = {
   bundleFindings: {
     title: "Befunde von {bundle}",
     back: "Zurück zu {bundle}",
-    text: "Was dieses Bundle von OKF oder vom OKF Structured Concept Profile nicht einhält und was der Viewer nicht so zeigen kann, wie es gemeint ist. Nichts davon hindert am Lesen. Der Text eines Befunds ist englisch.",
+    text: "Was dieses Bundle von OKF, vom OKF Structured Concept Profile oder von seinen eigenen Regeln nicht einhält und was der Viewer nicht so zeigen kann, wie es gemeint ist. Nichts davon hindert am Lesen. Der Text eines Befunds ist englisch, der einer eigenen Regel so, wie er auf ihrer Seite steht.",
     conformance: "Konformität",
     conformant: "Konform mit OKF {version}",
     notConformant: "Nicht konform mit OKF {version}, Befunde, die das entscheiden: {n}",

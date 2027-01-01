@@ -7,6 +7,7 @@ import { logFiles } from "./checks/log-files.ts";
 import { maps } from "./checks/maps.ts";
 import type { CheckModule } from "./checks/module.ts";
 import { pathCase } from "./checks/path-case.ts";
+import { rulePages } from "./checks/rule-pages.ts";
 import { vocabulary } from "./checks/vocabulary.ts";
 
 /**
@@ -25,5 +26,6 @@ export const BUNDLE_CHECKS: readonly CheckModule[] = [
   maps,
   hazards,
   vocabulary,
+  rulePages,
   embeds,
 ];

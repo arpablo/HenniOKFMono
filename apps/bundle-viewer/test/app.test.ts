@@ -1086,6 +1086,7 @@ describe("the extensions", () => {
       "hazards",
       "embeds",
       "vocabulary",
+      "rules",
       "scp",
       "ratings",
       "related",
@@ -1101,6 +1102,7 @@ describe("the extensions", () => {
       "hazards",
       "embeds",
       "vocabulary",
+      "rules",
       "scp",
       "ratings",
       "related",
@@ -1122,6 +1124,7 @@ describe("the extensions", () => {
       "hazards",
       "embeds",
       "vocabulary",
+      "rules",
       "scp",
       "ratings",
       "related",
@@ -1140,11 +1143,11 @@ describe("the extensions", () => {
     ]);
     expect(initialSwitches({ OKF_EXTENSIONS: "none" }).size).toBe(0);
     for (const value of [undefined, "", " , ", "later"]) {
-      expect(initialSwitches({ OKF_EXTENSIONS: value }).size).toBe(14);
+      expect(initialSwitches({ OKF_EXTENSIONS: value }).size).toBe(15);
     }
     // A file that says nothing usable leaves everything on.
     fs.writeFileSync(path.join(dir, "data", "extensions.json"), "{ not json");
-    expect(readSwitches(config).size).toBe(14);
+    expect(readSwitches(config).size).toBe(15);
     fs.writeFileSync(path.join(dir, "data", "extensions.json"), '{"off":["later","scp"]}');
     expect([...readSwitches(config)]).toEqual([
       "maps",
@@ -1152,6 +1155,7 @@ describe("the extensions", () => {
       "hazards",
       "embeds",
       "vocabulary",
+      "rules",
       "ratings",
       "related",
       "svg-images",

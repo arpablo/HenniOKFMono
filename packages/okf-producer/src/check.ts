@@ -6,7 +6,8 @@ import { listFiles } from "@okfmono/okf/bundle";
 import { type Finding, SEVERITIES, compareFindings, conformance } from "@okfmono/okf/findings";
 import { buildIndex } from "@okfmono/okf-index/build";
 import { configureIndex } from "@okfmono/okf-index/config";
-import { bundleFindings, closeIndex, listBundles } from "@okfmono/okf-index/read";
+import { bundleFindings } from "@okfmono/okf-index/findings";
+import { closeIndex, listBundles } from "@okfmono/okf-index/read";
 import type { SourceOptions } from "@okfmono/okf-sources/contract";
 import {
   type SourceBundle,

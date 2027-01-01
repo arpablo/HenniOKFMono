@@ -7,12 +7,12 @@ import type { ReactNode } from "react";
 import { pageTrust, sourceChangedSince } from "@okfmono/okf/trust";
 import {
   conceptFields,
-  countPageFindings,
   edgesTo,
   extensionOn,
   getBundle,
   treeOf,
 } from "@okfmono/okf-index/read";
+import { countPageFindings } from "@okfmono/okf-index/findings";
 import { markersOf } from "@okfmono/okf-index/search";
 import {
   mediaView,

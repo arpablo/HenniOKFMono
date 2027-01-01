@@ -263,6 +263,8 @@ export const okfDe: OkfLabels = {
     none: "Keine Befunde.",
     line: "Zeile {n}",
     wholeBundle: "das ganze Bundle",
+    ownRule: "Regel dieses Bundles",
+    toRule: "Regel lesen",
     filter: "Befunde filtern",
     all: "Alle",
     bundle: "Bundle",

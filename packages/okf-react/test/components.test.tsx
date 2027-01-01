@@ -129,6 +129,34 @@ describe("the findings of one bundle", () => {
     expect(html(<FindingsByFile findings={[]} t={de} />)).toContain("Keine Befunde.");
   });
 
+  it("of a rule of the bundle have its title and lead to its page", () => {
+    const own = {
+      code: "own:b/rules/source" as const,
+      severity: "warning" as const,
+      bundle: "b",
+      scope: "b",
+      file: "a.md",
+      line: null,
+      text: "Jedes Rezept nennt eine Quelle.",
+      own: { title: "Rezept ohne Quelle", bundle: "b", route: "rules/source" },
+    };
+    const out = html(
+      <FindingsByFile
+        findings={[own]}
+        ruleHref={(rule) => `/${rule.bundle}/${rule.route}`}
+        t={de}
+      />,
+    );
+    expect(out).toContain('<span class="okf-finding__label">Rezept ohne Quelle</span>');
+    expect(out).toContain("Regel dieses Bundles · ");
+    expect(out).toContain(
+      '<a href="/b/rules/source" class="okf-finding__rule">Regel lesen</a>',
+    );
+    // The text is in the language of the bundle, not in English.
+    expect(out).toContain('<span class="okf-finding__text">');
+    expect(html(<FindingsByFile findings={[own]} t={de} />)).not.toContain("Regel lesen");
+  });
+
   it("have notes about earlier versions of OKF beside them", () => {
     const out = html(
       <OlderVersions

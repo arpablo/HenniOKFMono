@@ -268,6 +268,8 @@ export const okfEn = {
     none: "No findings.",
     line: "line {n}",
     wholeBundle: "the whole bundle",
+    ownRule: "Rule of this bundle",
+    toRule: "Read the rule",
     filter: "Filter the findings",
     all: "All",
     bundle: "Bundle",

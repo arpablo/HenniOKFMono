@@ -3,12 +3,12 @@ type: Guide
 title: Extensions
 description: Switching on and off what the viewer does beyond plain OKF, such as maps, hazards, embeds and plugins, and features such as ratings and related pages.
 tags: [extensions, maps, hazards, embeds, plugins, scp, ratings]
-generated: { by: claude-code/2.1.358, at: "2026-12-31T09:30:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-01T16:30:00Z" }
 ---
 
-# Plain OKF, plus sixteen switches
+# Plain OKF, plus seventeen switches
 
-Out of the box the viewer reads plain OKF. Six extensions add more,
+Out of the box the viewer reads plain OKF. Seven extensions add more,
 such as reading paths, safety messages and plugins. Ten features of the
 viewer itself have a switch too, such as the ratings. You decide which of
 them your library uses.
@@ -25,6 +25,7 @@ beyond that for pages of a certain type or with a certain key.
 | Hazards | pages of the type `OKF-Hazard` and blocks `warning` in a text | shows a safety message as a box, on its page and on every page it belongs to |
 | Embeds | links with the title `embed` that stand alone in their paragraph | sets the text of the linked page in the place of the link |
 | Vocabulary of types and tags | pages of the types `OKF-Typedef` and `OKF-Tagdef` with the key `x-okf-aliases` | shows what a type or a tag means above its pages, and takes its other names together ([One vocabulary for all bundles](vocabulary.md)) |
+| Rules of a bundle | pages of the type `OKF-Rule` with the key `x-okf-rule` | checks what such a page asks of the concepts of its bundle, and lists what is missing among the [findings](../writing/findings.md#rules-of-your-own) |
 | Structured Concept Profile | the key `x-okf-scp` | shows copies, translations, relations and newer revisions in Page details |
 
 [Maps](../reading/maps.md), [Hazards](../reading/hazards.md),
@@ -51,7 +52,7 @@ itself.
 
 # Switching an extension or a feature
 
-The gear, then **Viewer Configuration**, lists all sixteen in its section
+The gear, then **Viewer Configuration**, lists all seventeen in its section
 **Extensions**, below the switches for
 [guests](who-sees-what.md#what-guests-may). A toggle switches its
 extension or feature off or on. The button **?** beside a name explains it and says
@@ -105,6 +106,8 @@ extension are not reported.
 * **Vocabulary of types and tags off.** A definition is an ordinary page. Every
   type and every tag stands for itself, and the page **Vocabulary** says that it is
   switched off. The shared vocabulary you chose stays stored.
+* **Rules of a bundle off.** A rule is an ordinary page, and nothing it asks
+  for is checked.
 * **Structured Concept Profile off.** No page shows the fields of
   the profile, an address `/concept/<id>` answers "not found", and the tool
   `find_concept` of MCP is gone. Comments and ratings stay on their pages.

@@ -1,12 +1,12 @@
 ---
 type: Specification
 title: Overview
-description: "How the OKF Viewer recognises a map, a skill, a plugin, a hazard and a definition by the type of a page, what such a page needs, and how the types go together with the OKF Structured Concept Profile."
+description: "How the OKF Viewer recognises a map, a skill, a plugin, a hazard, a definition and a rule by the type of a page, what such a page needs, and how the types go together with the OKF Structured Concept Profile."
 tags: [extensions, types, overview]
-generated: { by: claude-code/2.1.358, at: "2026-12-29T15:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-01T16:30:00Z" }
 x-okf-scp:
   id: urn:uuid:6e0f3b1a-7c52-4d19-a8e4-2b5d9c7f1a36
-  revision: 5
+  revision: 6
 ---
 
 # How a type is recognised
@@ -22,15 +22,15 @@ title: Your first espresso
 ```
 
 * The names are `OKF-Map`, `OKF-Skill`, `OKF-Plugin`, `OKF-Hazard`,
-  `OKF-Typedef` and `OKF-Tagdef`. A reader compares them without regard to case and ignores spaces around them.
+  `OKF-Typedef`, `OKF-Tagdef` and `OKF-Rule`. A reader compares them without regard to case and ignores spaces around them.
 * Only the `type` counts. A reader MUST NOT take a page for a map, a
-  skill, a plugin, a hazard or a definition because of its title, its tags or its folder.
+  skill, a plugin, a hazard, a definition or a rule because of its title, its tags or its folder.
 * A type such as `Map` or `Skill` without the prefix is an ordinary
   type. So an author can still write a page about a map of a city.
 * A map, a skill and a plugin need nothing else: no profile, no
   extension key and no special folder. A hazard states its level in the
   block `x-okf-hazard`, and a [definition](vocabulary.md) lists other names in the key
-  `x-okf-aliases`.
+  `x-okf-aliases`. A [rule](rules.md) says what it asks for in the block `x-okf-rule`.
 
 # What stays as OKF says
 
@@ -72,6 +72,7 @@ it gets the finding `scp-role-retired`, and its `type` decides.
 | `hazard-block` | info | the block of a hazard is no mapping, or holds a key no hazard has |
 | `vocabulary-aliases` | warning | the aliases of a definition are no list of names |
 | `vocabulary-duplicate` | warning | two definitions of a bundle have the same name or alias |
+| `rule-invalid` | warning | the block of a rule is missing or holds something a reader does not know |
 
 [Embeds](embeds.md) are no type. They are a kind of link, and their page
 lists their findings.

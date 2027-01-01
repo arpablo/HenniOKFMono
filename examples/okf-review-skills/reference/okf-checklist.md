@@ -166,6 +166,13 @@ the tag, and `x-okf-aliases` lists its other names.
 | `x-okf-aliases` is a list of names. | `vocabulary-aliases` | warning |
 | No other definition of the same kind in the bundle has the same name or alias, in upper or lower case. | `vocabulary-duplicate` | warning |
 
+A concept of the type `OKF-Rule` says in the block `x-okf-rule` what the
+concepts of its bundle need. Its findings have the title of the rule.
+
+| Check | Code | Severity |
+| --- | --- | --- |
+| `x-okf-rule` has a `severity`, a list `require` and only keys and values the viewer knows. | `rule-invalid` | warning |
+
 The viewer has no finding for skills and plugins. Check them all the
 same and name what you see as a remark.
 

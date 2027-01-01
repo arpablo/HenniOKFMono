@@ -1,9 +1,9 @@
 ---
 type: Guide
 title: Adding maps, hazards and embeds
-description: Maps, hazards, embeds, definitions, skills, plugins and the OKF Structured Concept Profile, with the few lines each needs in a bundle.
-tags: [extensions, maps, hazards, embeds, vocabulary, skills, profile]
-generated: { by: claude-code/2.1.358, at: "2026-12-29T15:00:00Z" }
+description: Maps, hazards, embeds, definitions, rules, skills, plugins and the OKF Structured Concept Profile, with the few lines each needs in a bundle.
+tags: [extensions, maps, hazards, embeds, vocabulary, rules, skills, profile]
+generated: { by: claude-code/2.1.358, at: "2027-01-01T16:30:00Z" }
 ---
 
 # A few lines more
@@ -24,6 +24,7 @@ is. An admin can [switch each extension off](../running/extensions.md).
 | Hazards | a page of the type `OKF-Hazard`, or a block `warning` in a text | a safety box on every page the hazard belongs to, and a list of the bundle's hazards |
 | Embeds | a link with the title `embed`, alone in its paragraph | the text of the linked page in its place |
 | Vocabulary of types and tags | a page of the type `OKF-Typedef` or `OKF-Tagdef` | what a type or a tag means, above its pages, and one list for all its names |
+| Rules of a bundle | a page of the type `OKF-Rule` | nothing new, but you see on the page **Findings** which pages lack something |
 | Skills and plugins | pages of the types `OKF-Skill` and `OKF-Plugin` | plugins for Claude Code and Codex, ready to install |
 | Structured Concept Profile | the key `x-okf-scp` | copies, translations, relations and newer revisions in Page details |
 
@@ -114,6 +115,27 @@ The title is the name of the type. For a tag, write `OKF-Tagdef`. The text
 below may say when to use the name and when to use another one. A definition
 counts in its bundle, and in the whole library once an admin makes the bundle
 [the shared vocabulary](../running/vocabulary.md).
+
+# A rule
+
+A rule says what the pages of your bundle need, and the viewer checks it.
+
+```yaml
+---
+type: OKF-Rule
+title: Recipe without a source
+description: Every recipe names at least one source.
+x-okf-rule:
+  severity: warning
+  for:
+    type: Recipe
+  require:
+    - field: sources
+---
+```
+
+The title is the name of the finding, the description its text.
+[Rules of your own](findings.md#rules-of-your-own) shows what a rule can ask for.
 
 # Skills and plugins
 

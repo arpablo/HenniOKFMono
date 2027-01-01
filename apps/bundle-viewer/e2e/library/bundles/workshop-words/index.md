@@ -9,3 +9,4 @@ license: CC-BY-4.0
 
 - [Task](task.md) - A piece of work with an end.
 - [lamp](lamp.md) - Everything about lamps.
+- [Type without a review](reviewed.md) - Somebody has checked every type.

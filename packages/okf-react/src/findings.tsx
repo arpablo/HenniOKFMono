@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import {
   type Finding,
   type FindingCode,
+  type OwnCode,
+  type OwnRule,
   SEVERITIES,
   type Severity,
   compareFindings,
@@ -20,26 +22,46 @@ import type { OkfLabels } from "./labels-en";
  * concern; and the views of one bundle: its findings by file with a filter,
  * the counts per severity in a line, and the table that leads from a list of
  * bundles to the findings of each. The text of a finding is English and
- * stays so.
+ * stays so; that of an own rule is in the language of its page.
  */
+
+/** The address of the page that states an own rule of a bundle. */
+type RuleHref = (rule: OwnRule) => string | null;
+
+/** What a finding is called: the label of its code, or the title of the rule of the bundle. */
+function findingLabel(f: Finding, t: OkfLabels): string {
+  return f.own?.title ?? (t.findings.codes as Record<string, string>)[f.code] ?? f.code;
+}
 
 export function FindingItem({
   finding: f,
   showFile = true,
+  ruleHref = () => null,
   t,
 }: {
   finding: Finding;
   /** Whether the place names the file; a list under the file names the line alone. */
   showFile?: boolean;
+  /** The address of the page that states an own rule of a bundle. */
+  ruleHref?: RuleHref;
   t: OkfLabels;
 }) {
   const line = f.line ? format(t.findings.line, { n: f.line }) : "";
+  const to = f.own ? ruleHref(f.own) : null;
   return (
     <li className="okf-finding" data-code={f.code} data-severity={f.severity}>
-      <span className="okf-finding__label">{t.findings.codes[f.code]}</span>{" "}
+      <span className="okf-finding__label">{findingLabel(f, t)}</span>{" "}
       <code className="okf-finding__code">
-        {f.code} · {t.findings.severity[f.severity]}
+        {f.own ? t.findings.ownRule : f.code} · {t.findings.severity[f.severity]}
       </code>
+      {to && (
+        <>
+          {" "}
+          <a href={to} className="okf-finding__rule">
+            {t.findings.toRule}
+          </a>
+        </>
+      )}
       {showFile ? (
         <span className="okf-finding__place">
           {f.file ?? t.findings.wholeBundle}
@@ -48,7 +70,7 @@ export function FindingItem({
       ) : (
         line && <span className="okf-finding__place">{line}</span>
       )}
-      <span lang="en" className="okf-finding__text">
+      <span lang={f.own ? undefined : "en"} className="okf-finding__text">
         {f.text}
       </span>
     </li>
@@ -166,7 +188,10 @@ export function FindingCounts({
 }
 
 /** What a filter of findings chooses: a severity, a code, both or neither. */
-export type FindingFilterValue = { severity: Severity | null; code: FindingCode | null };
+export type FindingFilterValue = {
+  severity: Severity | null;
+  code: FindingCode | OwnCode | null;
+};
 
 /** The findings a filter leaves. */
 export function filterFindings(findings: Finding[], value: FindingFilterValue): Finding[] {
@@ -196,7 +221,8 @@ export function FindingFilter({
 }) {
   if (findings.length === 0) return null;
   const counts = countBySeverity(findings);
-  const codes = new Map<FindingCode, number>();
+  const codes = new Map<FindingCode | OwnCode, number>();
+  const titles = new Map(findings.map((f) => [f.code, f.own?.title ?? f.code]));
   for (const f of findings) {
     if (value.severity !== null && f.severity !== value.severity) continue;
     codes.set(f.code, (codes.get(f.code) ?? 0) + 1);
@@ -235,7 +261,7 @@ export function FindingFilter({
           .map((c) =>
             chip(
               c,
-              c,
+              titles.get(c) ?? c,
               codes.get(c) ?? 0,
               value.code === c,
               href({ severity: value.severity, code: value.code === c ? null : c }),
@@ -261,10 +287,12 @@ export function findingSectionId(file: string | null): string {
 export function FindingsByFile({
   findings,
   fileHref = () => null,
+  ruleHref,
   t,
 }: {
   findings: Finding[];
   fileHref?: (file: string) => string | null;
+  ruleHref?: RuleHref;
   t: OkfLabels;
 }) {
   if (findings.length === 0) return <p className="okf-findings__none">{t.findings.none}</p>;
@@ -289,7 +317,7 @@ export function FindingsByFile({
             </h3>
             <ul className="okf-findings__list">
               {list.map((f, i) => (
-                <FindingItem key={i} finding={f} showFile={false} t={t} />
+                <FindingItem key={i} finding={f} showFile={false} ruleHref={ruleHref} t={t} />
               ))}
             </ul>
           </section>

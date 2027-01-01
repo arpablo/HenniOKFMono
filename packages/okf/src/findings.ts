@@ -18,6 +18,16 @@ export { SEVERITIES, type Severity };
 
 export type FindingCode = RuleCode;
 
+/** The code of a rule a bundle states itself: the bundle and the route of its page. */
+export type OwnCode = `own:${string}`;
+export const ownCode = (bundle: string, route: string): OwnCode => `own:${bundle}/${route}`;
+export function isOwnCode(value: string): value is OwnCode {
+  return value.startsWith("own:");
+}
+
+/** The page that states such a rule; its title is the name of the finding. */
+export type OwnRule = { title: string; bundle: string; route: string };
+
 type CodeInfo = {
   severity: Severity;
   /** The rule of OKF v0.3, or of the version the text names, or "application" for the application's own codes. */
@@ -48,7 +58,7 @@ export const CONFORMANCE_CODES: readonly FindingCode[] = (
 ).filter((c) => FINDING_CODES[c].conformance === true);
 
 export type Finding = {
-  code: FindingCode;
+  code: FindingCode | OwnCode;
   severity: Severity;
   /** The slug of the bundle, or null for a finding about a source or the list of sources. */
   bundle: string | null;
@@ -63,6 +73,8 @@ export type Finding = {
   /** The line in the file, 1-based, if known. */
   line: number | null;
   text: string;
+  /** The rule behind a code `own:...`; absent for any other. */
+  own?: OwnRule;
 };
 
 /** A finding as a module reports it, before the bundle and its slug are known. */
@@ -73,12 +85,12 @@ export type LocalFinding<C extends FindingCode = FindingCode> = {
   text: string;
 };
 
-/** Counts per severity. */
+/** Counts per severity; a finding of an own rule brings its severity along. */
 export function countBySeverity(
-  findings: Array<{ code: FindingCode }>,
+  findings: Array<{ code: FindingCode } | { code: OwnCode; severity: Severity } | Finding>,
 ): Record<Severity, number> {
   const counts: Record<Severity, number> = { error: 0, warning: 0, info: 0 };
-  for (const f of findings) counts[severityOf(f.code)] += 1;
+  for (const f of findings) counts["severity" in f ? f.severity : severityOf(f.code)] += 1;
   return counts;
 }
 
@@ -86,13 +98,14 @@ export function countBySeverity(
  * Conformance with the version the bundle was checked against, OKF 0.3 unless
  * an application chose otherwise: only the marked codes decide it. Under 0.3 a
  * `.md` file without front matter or `type` does not make a bundle
- * non-conformant.
+ * non-conformant. The rules of a bundle itself never decide it.
  */
-export function conformance(findings: Array<{ code: FindingCode }>): {
+export function conformance(findings: Array<{ code: FindingCode | OwnCode }>): {
   conformant: boolean;
   errors: number;
 } {
-  const errors = findings.filter((f) => CONFORMANCE_CODES.includes(f.code)).length;
+  const codes: readonly string[] = CONFORMANCE_CODES;
+  const errors = findings.filter((f) => codes.includes(f.code)).length;
   return { conformant: errors === 0, errors };
 }
 

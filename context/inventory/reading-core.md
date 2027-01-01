@@ -27,6 +27,7 @@
 | `extensions.ts` | the register of the extensions and the set that is on | `EXTENSION_IDS`, `ExtensionId`, `Extension`, `EXTENSIONS`, `ExtensionSet`, `ALL_EXTENSIONS`, `isExtensionId`, `extensionSet`, `extensionList`, `extensionOfType`, `activeType` |
 | `maps.ts` | the maps of a bundle, concepts of the type `OKF-Map` | `MapEntry`, `BundleMap`, `MapPageInput`, `readMaps`, `readListing` |
 | `embeds.ts` | the embeds of a bundle, links with the title `embed` alone in their paragraph, the text an embed sets in and the body with its embeds set in | `EMBED_TITLE`, `EMBED_DEPTH`, `isEmbedTitle`, `bodyEmbeds`, `readEmbeds`, `embedText`, `mayEmbed`, `resolvedBody`, `headingDepthAt`, `topHeadingDepth`, `Embed`, `BrokenEmbed`, `BundleEmbed` |
+| `rule-pages.ts` | the rules a bundle states itself: reading the block, whom it concerns, what is missing | `RULE_KEY`, `RuleCondition`, `RuleBlock`, `readRule`, `checkRulePages`, `RuledPage`, `NameOf`, `fieldEntries`, `ruleConcerns`, `unmetConditions` |
 | `vocabulary.ts` | the definitions of types and tags of a bundle, their aliases and findings | `ALIASES_KEY`, `TERM_KINDS`, `TermKind`, `definedKind`, `termKey`, `readAliases`, `checkDefinitions` |
 | `hazards.ts` | the hazards of a bundle, concepts of the type `OKF-Hazard`, and the block `warning` of a body | `HAZARD_KEY`, `HAZARD_LEVELS`, `HazardLevel`, `isHazardLevel`, `hazardLevel`, `hazardRank`, `BundleHazard`, `HazardPageInput`, `readHazards`, `WARNING_BLOCK`, `WarningBlock`, `readWarningBlock` |
 | `cycles.ts` | the cycles of a directed graph | `cycles` |
@@ -79,7 +80,7 @@
 | `build.ts` | building the index | `BundleLocation`, `Counts`, `assignSlugs`, `BuildOptions`, `BuildResult`, `buildIndex` |
 | `reuse.ts` | what a new index takes over from the one in use: the bundles whose files did not change | `StoredBundle`, `StoredIndex`, `openStored`, `copierInto` |
 | `config.ts` | the configuration of the index and the addresses | `IndexConfig`, `configureIndex`, `indexConfig`, `pageHrefOf`, `mediaHrefOf`, `bundleHrefOf`, `clearIndexConfig` |
-| `read.ts` | the connection and every query | `closeIndex`, `openIndex`, `bundleVisible`, `hiddenBundles`, `indexCommit`, `BundleRow`, `PageScp`, `listBundles`, `getBundle`, `bundleRoot`, `PageRow`, `pageRow`, `conceptFields`, `listPages`, `PageBrief`, `listPageBriefs`, `getPage`, `pageByRoute`, `pageByFile`, `PageSource`, `readPageSource`, `NodeRow`, `outline`, `TreeNode`, `outlineTree`, `treeOf`, `sequence`, `trail`, `EdgeRow`, `edgesFrom`, `edgesTo`, `MediaRow`, `getMedia`, `listMedia`, `listFindings`, `countPageFindings`, `staleFindings`, `bundleFindings` |
+| `read.ts` | the connection and every query | `closeIndex`, `openIndex`, `bundleVisible`, `hiddenBundles`, `indexCommit`, `BundleRow`, `PageScp`, `listBundles`, `getBundle`, `bundleRoot`, `PageRow`, `pageRow`, `conceptFields`, `listPages`, `PageBrief`, `listPageBriefs`, `getPage`, `pageByRoute`, `pageByFile`, `PageSource`, `readPageSource`, `NodeRow`, `outline`, `TreeNode`, `outlineTree`, `treeOf`, `sequence`, `trail`, `EdgeRow`, `edgesFrom`, `edgesTo`, `MediaRow`, `getMedia`, `listMedia`, `listFindings`, `staleFindings` |
 | `scope.ts` | which bundles the reader at hand sees: the provider and the views of every connection | `BundleScope`, `ScopedBundle`, `configureScope`, `currentScope`, `hiddenIn`, `installScope` |
 | `origin.ts` | whether an index of an earlier run can stay in use | `StoredBuild`, `storedBuild` |
 | `schema.ts` | the tables and the FTS5 table | `SCHEMA_VERSION`, `SCHEMA`, `SEARCH_SEPARATOR` |
@@ -94,6 +95,8 @@
 | `tag-model.ts` | the shape of tags, the normal form, the step in a cloud; imports only a type | `TagFilter`, `TagCount`, `TaggedPage`, `normalizeTag`, `cloudStep` |
 | `recent.ts` | the pages by their last change, the latest first | `recentPages` |
 | `tags.ts` | the tag cloud and the pages of a tag from the index | `tagCloud`, `pagesWithTag`, everything of `tag-model` |
+| `findings.ts` | the findings as they are shown now: stored, due for review, and of own rules | `bundleFindings`, `countPageFindings` |
+| `rule-pages.ts` | the rules bundles state themselves and their findings | `StatedRule`, `rulesFor`, `ownFindings` |
 | `vocabulary.ts` | what a type or a tag means to a reader and which name an alias stands for, the shared vocabulary, and what is not unified | `configureVocabulary`, `VocabularyChoice`, `Definition`, `Vocabulary`, `vocabulary`, `vocabularyReport`, `UsedTerm`, `VocabularyReport` |
 | `type-pages.ts` | the concepts of a type and the counts of the types from the index | `conceptsOfType`, `TypeCount`, `typeCounts` |
 | `graph-model.ts` | the shape of a graph, colour slots; no import | `GRAPH_LIMIT`, `TYPE_COLOURS`, `ColourSlot`, `GraphNode`, `GraphEdge`, `GraphType`, `GraphData`, `typeSlots`, `degreesOf` |
