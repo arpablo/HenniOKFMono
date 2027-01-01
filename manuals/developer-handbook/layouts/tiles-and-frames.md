@@ -3,7 +3,7 @@ type: Guide
 title: Tiles, their pictures and frames
 description: Give folders and bundles a standard picture and put a picture frame around the tiles.
 tags: [layouts, tiles, images, frames]
-generated: { by: claude-code/2.1.358, at: "2026-12-28T17:15:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-01T12:00:00Z" }
 ---
 
 # The standard pictures
@@ -84,3 +84,21 @@ Text in a frame around the whole tile stands on `matColor`, so the check
 computes its contrast there. For more, such as wood grain or two lines, write
 rules in `layout.css` for `.okf-tile`, `.okf-cover`, `.okf-settings-tile` and
 `.okf-settings-tile__picture`.
+
+# Small tiles
+
+A visitor makes the tiles smaller with the slider of the start page. At the
+full size only the rules of the layout count. Below it `home.css` of the
+viewer sets the gap and the size of the text. Each tile then stands in a
+container named `okf-tile`, and a layout can give a small tile less room
+around its text:
+
+```css
+@container okf-tile (width < 12.5rem) {
+  :root[data-style="harbour"] .okf-tile {
+    padding: 0.45rem;
+  }
+}
+```
+
+Playground and Cortex do so. Look at a new layout with the slider at both ends.

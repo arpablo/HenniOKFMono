@@ -257,6 +257,7 @@ export const de: Texts = {
     introOne: "Ein Bundle im Open Knowledge Format.",
   },
   tiles: {
+    size: "Größe der Kacheln",
     folder: "Ordner",
     bundle: "Bundle",
     oneFolder: "1 Ordner",

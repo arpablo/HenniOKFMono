@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { type Page, expect, test } from "@playwright/test";
-import { AS_ADMIN } from "./accounts";
+import { AS_ADMIN, hydrated } from "./accounts";
 
 /** Every page passes axe with the rules of WCAG 2.1 AA. */
 async function accessible(page: Page) {
@@ -64,6 +64,58 @@ test.describe("the start page", () => {
     await expect(page.locator(".okf-masthead")).toBeVisible();
     await expect(page.locator(".okf-masthead form")).toHaveCount(0);
     await expect(page.locator("#home-q")).toHaveCount(0);
+  });
+});
+
+test.describe("the size of the tiles", () => {
+  const columns = (page: Page) =>
+    page
+      .getByRole("list")
+      .and(page.locator(".okf-tiles"))
+      .first()
+      .evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length);
+
+  test("shrinks with the slider and stays on other pages and after a reload", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const slider = page.getByRole("slider", { name: "Size of the tiles" });
+    await hydrated(slider);
+    await expect(slider).toHaveValue("4");
+    expect(await columns(page)).toBe(3);
+    // The size until now is the largest.
+    await slider.press("ArrowRight");
+    expect(await columns(page)).toBe(3);
+    await slider.press("ArrowLeft");
+    await expect.poll(() => columns(page)).toBe(4);
+    await slider.press("Home");
+    await expect.poll(() => columns(page)).toBe(7);
+    await accessible(page);
+    await page.getByRole("link", { name: /Machines/ }).click();
+    await expect(page).toHaveURL(/\/folders\/machines$/);
+    await expect(slider).toHaveValue("0");
+    expect(await columns(page)).toBe(7);
+    await slider.press("End");
+    await expect.poll(() => columns(page)).toBe(3);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(slider).toHaveValue("4");
+    await slider.press("ArrowLeft");
+    await page.reload();
+    await expect(slider).toHaveValue("3");
+    expect(await columns(page)).toBe(4);
+  });
+
+  test("offers three sizes on a phone", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    const slider = page.getByRole("slider", { name: "Size of the tiles" });
+    await hydrated(slider);
+    await expect(slider).toHaveAttribute("max", "2");
+    expect(await columns(page)).toBe(1);
+    await slider.press("Home");
+    await expect.poll(() => columns(page)).toBe(3);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   });
 });
 

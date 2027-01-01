@@ -116,6 +116,12 @@
 :root[data-style="cortex"] .okf-tile .accent-rule {
   margin-left: 0.6rem;
 }
+/* A small tile keeps its base, with less room beside the text. */
+@container okf-tile (width < 12.5rem) {
+  :root[data-style="cortex"] .okf-tile > :not(.okf-cover) {
+    padding-inline: 0.35rem;
+  }
+}
 :root[data-style="cortex"] .okf-settings-tile__picture {
   border-radius: var(--radius-okf);
 }

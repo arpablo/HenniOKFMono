@@ -520,7 +520,7 @@ geprüft am: 2026-02-03
 quelle: ["[[Book|The book]]", "[[scan.png]]", "Luhmann 1981, p. 3", "[[Gone]]"]
 url: https://example.org/x
 stand: Alt
-gültig bis: 2099-01-01
+gültig bis: 2999-01-01
 ersetzt durch: "[[b]]"
 ---
 `,
@@ -552,7 +552,7 @@ generated: { by: "human:own", at: "2026-01-01T00:00:00Z" }
         { resource: "https://example.org/x" },
       ],
       status: "deprecated",
-      stale_after: "2099-01-01T00:00:00Z",
+      stale_after: "2999-01-01T00:00:00Z",
       superseded_by: "b.md",
     });
     const b = r.page("b.md").data;

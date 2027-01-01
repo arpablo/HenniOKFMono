@@ -113,7 +113,8 @@ function Tile({
   );
 }
 
-const GRID = "grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3";
+/** The full size of the tiles; `home.css` has the smaller ones the slider chooses. */
+const GRID = "okf-tiles grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3";
 
 export function FolderGrid({
   folders,
