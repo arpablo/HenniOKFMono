@@ -18,7 +18,7 @@ import {
 import type { Check } from "@okfmono/okf/check-version";
 import { type ExtensionSet, ALL_EXTENSIONS, extensionList } from "@okfmono/okf/extensions";
 import type { MapEntry } from "@okfmono/okf/maps";
-import { type ScpRef, profileOf, scpReader, urnKey } from "@okfmono/okf-scp/scp";
+import { type ScpRef, profileOf, scpModule, urnKey } from "@okfmono/okf-scp/scp";
 import { slugify } from "@okfmono/okf/slug";
 import { type ScpEntry, checkAcrossBundles, nextSeen, readSeen } from "./profile-check.ts";
 import { type StoredBundle, type StoredIndex, copierInto, openStored } from "./reuse.ts";
@@ -176,7 +176,7 @@ function build(
     const slug = slugs.get(loc.directory)!;
     const same = stored?.unchanged(loc.directory, loc.root);
     if (same) return { loc, slug, bundle: null, stored: same };
-    const options = { extensions, readers: [scpReader], check };
+    const options = { extensions, modules: [scpModule], check };
     return { loc, slug, bundle: readBundle(loc.root, loc.directory, options), stored: null };
   });
   // The rules of the profile across bundles, before the counts of each bundle.

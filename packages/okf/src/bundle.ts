@@ -17,10 +17,16 @@ import {
 import { type OutlineNode, buildOutline } from "./outline.ts";
 import { type Check, checkedVersion, findingsUnder } from "./check-version.ts";
 import { type ExtensionId, type ExtensionSet, ALL_EXTENSIONS } from "./extensions.ts";
-import { type BundleEmbed, readEmbeds } from "./embeds.ts";
-import { type BundleHazard, readHazards } from "./hazards.ts";
-import { checkDefinitions } from "./vocabulary.ts";
-import { type BundleMap, readMaps } from "./maps.ts";
+import type { BundleEmbed } from "./embeds.ts";
+import type { BundleHazard } from "./hazards.ts";
+import { BUNDLE_CHECKS } from "./checks.ts";
+import {
+  type BundleView,
+  type CheckModule,
+  type CheckedPage,
+  runChecks,
+} from "./checks/module.ts";
+import type { BundleMap } from "./maps.ts";
 import {
   type BundleFiles,
   INDEX_FILE,
@@ -289,8 +295,8 @@ export type ReadBundle = {
   /** The raw front matter of the root `index.md`. */
   rootFrontMatter: Record<string, unknown> | null;
   /**
-   * What the readers of `ReadOptions.readers` gave, by the extension each
-   * belongs to. A reader that did not run left no entry.
+   * What the checks of the extensions gave back, by the extension each
+   * belongs to. A check that did not run left no entry.
    */
   parts: Partial<Record<ExtensionId, unknown>>;
   /** The maps of the bundle: its concepts of the type `OKF-Map` (`maps.ts`). */
@@ -301,15 +307,6 @@ export type ReadBundle = {
   embeds: BundleEmbed[];
   findings: LocalFinding[];
 };
-
-const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
-
-function validIsoDate(text: string): boolean {
-  const m = ISO_DATE.exec(text);
-  if (!m) return false;
-  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
-  return d.toISOString().slice(0, 10) === text;
-}
 
 /** The fallback title of a page: the directory for an `index.md`, else the file name. */
 function fallbackTitle(file: string, directory: string): string {
@@ -336,39 +333,12 @@ export type ReadOptions = {
   /** The extensions that are on (`extensions.ts`); all of them by default. */
   extensions?: ExtensionSet;
   /**
-   * Readers of extensions that live outside this package. Each runs while
-   * its extension is on, after the pages are read, and changes nothing.
+   * Checks that live outside this package, such as that of the profile.
+   * Each runs while its extension is on, after those of `checks.ts`.
    */
-  readers?: readonly BundleReader[];
+  modules?: readonly CheckModule[];
   /** Against which version it is checked; OKF 0.3 by default. */
   check?: Check;
-};
-
-/** What a reader of an extension gets of a page. */
-export type ReaderPage = {
-  file: string;
-  kind: "concept" | "index" | "log" | "other";
-  frontMatter: Record<string, unknown> | null;
-  body: string;
-  /** The line of the file on which the body starts. */
-  bodyLine: number;
-  /** The page that the OKF key `superseded_by` resolves to, if any. */
-  supersededBy: string | null;
-};
-
-/**
- * A reader of an extension: it checks the pages of a bundle and gives its
- * findings and its own data, which `ReadBundle.parts` keeps under the id of
- * the extension.
- */
-export type BundleReader = {
-  extension: ExtensionId;
-  read(
-    pages: readonly ReaderPage[],
-    files: BundleFiles,
-    /** The extensions that are on. */
-    extensions: ExtensionSet,
-  ): { data: unknown; findings: LocalFinding[] };
 };
 
 export function readBundle(
@@ -391,22 +361,6 @@ export function readBundle(
     );
   }
 
-  // Paths that differ only by case collide on file systems that ignore case.
-  const byLower = new Map<string, string[]>();
-  for (const p of [...list.markdown, ...list.assets, ...list.dirs.filter(Boolean)]) {
-    const k = p.toLowerCase();
-    byLower.set(k, [...(byLower.get(k) ?? []), p]);
-  }
-  for (const group of byLower.values()) {
-    if (group.length > 1) {
-      report(
-        "path-case-clash",
-        group[0],
-        `The paths ${group.join(", ")} differ only by case; they collide where case is ignored.`,
-      );
-    }
-  }
-
   const parsed: Parsed[] = [];
   const digest = digestOf(list);
   for (const file of markdown) {
@@ -425,9 +379,6 @@ export function readBundle(
   const root = parsed.find((p) => p.file === INDEX_FILE) ?? null;
   const rootData = root?.fm.state === "ok" ? root.fm.data : null;
   const versionFindings: LocalFinding[] = [];
-  if (!root) {
-    report("index-missing", null, "The bundle has no index.md in its root; it is read anyway.");
-  }
   const version = readVersion(rootData, (code, text) =>
     versionFindings.push({ code, file: root ? INDEX_FILE : null, text }),
   );
@@ -467,21 +418,10 @@ export function readBundle(
     }
     if (reserved === "index") {
       kind = "index";
-      if (p.file !== INDEX_FILE && fm.state !== "none") {
-        report(
-          "index-front-matter",
-          p.file,
-          "An index.md below the bundle root has front matter; it is ignored.",
-          1,
-        );
-        frontMatter = null;
-      }
+      if (p.file !== INDEX_FILE) frontMatter = null;
     } else if (reserved === "log") {
       kind = "log";
-      if (fm.state !== "none") {
-        report("log-front-matter", p.file, "A log.md has front matter.", 1);
-        frontMatter = null;
-      }
+      frontMatter = null;
     } else if (fm.state === "ok") {
       const t = fm.data.type;
       const typeText =
@@ -522,31 +462,6 @@ export function readBundle(
       }
     }
 
-    // Log files: date headings YYYY-MM-DD, newest first.
-    if (kind === "log") {
-      let previous: string | null = null;
-      for (const h of p.facts.level2) {
-        if (!validIsoDate(h.value)) {
-          report(
-            "log-date",
-            p.file,
-            `The heading "${h.value}" is not a date YYYY-MM-DD.`,
-            h.line,
-          );
-          continue;
-        }
-        if (previous !== null && h.value > previous) {
-          report(
-            "log-order",
-            p.file,
-            `The date ${h.value} stands after ${previous}; the newest date comes first.`,
-            h.line,
-          );
-        }
-        previous = h.value;
-      }
-    }
-
     const fmTitle =
       (kind === "concept" || kind === "other" || p.file === INDEX_FILE) && fm.state === "ok"
         ? typeof fm.data.title === "string" && fm.data.title.trim()
@@ -569,17 +484,6 @@ export function readBundle(
       for (const label of labels) {
         const source = joins.get(label) ?? null;
         citations.push({ label, source });
-        if (!source) {
-          const at =
-            p.facts.footnoteRefs.find((f) => f.value === label) ??
-            p.facts.footnoteDefs.find((f) => f.value === label);
-          report(
-            "footnote-source",
-            p.file,
-            `The footnote [^${label}] matches no sources[].id; it stays an ordinary footnote.`,
-            at?.line,
-          );
-        }
       }
     }
 
@@ -628,96 +532,32 @@ export function readBundle(
   const linksByFile = new Map<string, string[]>();
   let cover: string | null = null;
 
-  /** An image or a sign: a served image of the bundle, never loaded from outside. */
-  const checkImage = (file: string, value: string, line: number | null, what: string) => {
-    const r = resolve(file, value, files);
-    switch (r.kind) {
-      case "url":
-        if (r.scheme !== "http" && r.scheme !== "https") {
-          report(
-            "link-scheme",
-            file,
-            `${what} ${value} uses another scheme; it is not shown.`,
-            line,
-          );
-        }
-        return null;
-      case "asset":
-        if (!isImage(r.file)) {
-          report("media-type", file, `${what} ${value} is no image type that is served.`, line);
-          return null;
-        }
-        return r.file;
-      case "page":
-        report("media-type", file, `${what} ${value} is a Markdown file, not an image.`, line);
-        return null;
-      case "external":
-        report("path-outside", file, `${what} ${value} leads out of the bundle.`, line);
-        return null;
-      case "hidden":
-        report(
-          "path-hidden",
-          file,
-          `${what} ${value} leads to a name starting with a dot.`,
-          line,
-        );
-        return null;
-      default:
-        report("media-missing", file, `${what} ${value} does not exist in the bundle.`, line);
-        return null;
-    }
-  };
-
+  const resolved = new Map<string, Pick<CheckedPage, "links" | "images">>();
   for (const p of parsed) {
-    const fromConcept = isConcept(p.file);
+    const links = p.facts.links.map((link) => ({
+      ...link,
+      decision: decideLink(resolve(p.file, link.value, files), link.value),
+    }));
+    const images = p.facts.images.map(({ value, line }) => ({
+      value,
+      line,
+      target: resolve(p.file, value, files),
+    }));
+    resolved.set(p.file, { links, images });
     linksByFile.set(
       p.file,
-      p.facts.links.map((l) => l.value),
+      links.map((l) => l.value),
     );
-    for (const link of p.facts.links) {
-      const r = resolve(p.file, link.value, files);
-      const d = decideLink(r, link.value);
-      if (d.render === "page") {
-        addPageLink(p.file, d.file);
-        if (fromConcept && isConcept(d.file)) addEdge(p.file, d.file, "link");
-      } else if (d.render === "text") {
-        const at = link.line;
-        if (d.reason === "scheme") {
-          report(
-            "link-scheme",
-            p.file,
-            `The link ${link.value} uses another scheme; it is shown as text.`,
-            at,
-          );
-        } else if (d.reason === "broken") {
-          report(
-            "link-broken",
-            p.file,
-            `The link ${link.value} leads to no page or file of the bundle.`,
-            at,
-          );
-        } else if (d.reason === "outside") {
-          report("path-outside", p.file, `The link ${link.value} leads out of the bundle.`, at);
-        } else if (d.reason === "hidden") {
-          report(
-            "path-hidden",
-            p.file,
-            `The link ${link.value} leads to a name starting with a dot.`,
-            at,
-          );
-        } else if (d.reason === "type") {
-          report(
-            "media-type",
-            p.file,
-            `The link ${link.value} leads to a file of a type that is not served.`,
-            at,
-          );
-        }
-      }
+    for (const { decision: d } of links) {
+      if (d.render !== "page") continue;
+      addPageLink(p.file, d.file);
+      if (isConcept(p.file) && isConcept(d.file)) addEdge(p.file, d.file, "link");
     }
-    for (const image of p.facts.images) {
-      const target = checkImage(p.file, image.value, image.line, "The image");
-      if (target && p.file === INDEX_FILE && !cover && mediaType(target)) cover = target;
+    if (p.file === INDEX_FILE) {
+      for (const { target: t } of images) {
+        if (!cover && t.kind === "asset" && isImage(t.file) && mediaType(t.file))
+          cover = t.file;
+      }
     }
   }
 
@@ -751,69 +591,39 @@ export function readBundle(
   const rootPage = pages.find((p) => p.file === INDEX_FILE);
 
   const parsedByFile = new Map(parsed.map((p) => [p.file, p]));
-  const parts: Partial<Record<ExtensionId, unknown>> = {};
-  const readers = (options.readers ?? []).filter((r) => extensions.has(r.extension));
-  if (readers.length > 0) {
-    const readerPages: ReaderPage[] = pages.map((p) => {
-      const source = parsedByFile.get(p.file);
+  const checked = checkedVersion(version.okfVersion, options.check ?? "latest");
+  const view: BundleView = {
+    list,
+    files,
+    root: rootData,
+    version: checked,
+    extensions,
+    pages: pages.map((p) => {
+      const { fm, facts } = parsedByFile.get(p.file)!;
       const superseded = p.meta?.supersededBy;
       return {
         file: p.file,
         kind: p.kind,
+        title: p.title,
         frontMatter: p.frontMatter,
-        body: source?.fm.body ?? "",
-        bodyLine: source?.fm.bodyLine ?? 1,
+        hasFrontMatter: fm.state !== "none",
+        body: fm.body,
+        bodyLine: fm.bodyLine,
+        facts,
+        ...resolved.get(p.file)!,
+        citations: p.citations,
         supersededBy: superseded?.state === "page" && superseded.file ? superseded.file : null,
       };
-    });
-    for (const reader of readers) {
-      const part = reader.read(readerPages, files, extensions);
-      parts[reader.extension] = part.data;
-      findings.push(...part.findings);
-    }
-  }
-  const maps = !extensions.has("maps")
-    ? { maps: [], findings: [] }
-    : readMaps(
-        pages.map((p) => {
-          const source = parsedByFile.get(p.file);
-          return {
-            file: p.file,
-            kind: p.kind,
-            type: typeof p.frontMatter?.type === "string" ? p.frontMatter.type : null,
-            body: source?.fm.body ?? "",
-            bodyLine: source?.fm.bodyLine ?? 1,
-          };
-        }),
-        files,
-      );
-  findings.push(...maps.findings);
-  const hazards = !extensions.has("hazards")
-    ? { hazards: [], findings: [] }
-    : readHazards(
-        pages.map((p) => ({ file: p.file, kind: p.kind, frontMatter: p.frontMatter })),
-        files,
-      );
-  findings.push(...hazards.findings);
-  if (extensions.has("vocabulary")) findings.push(...checkDefinitions(pages));
-  const embeds = !extensions.has("embeds")
-    ? { embeds: [], findings: [] }
-    : readEmbeds(
-        pages.map((p) => {
-          const source = parsedByFile.get(p.file);
-          return {
-            file: p.file,
-            kind: p.kind,
-            title: p.title,
-            body: source?.fm.body ?? "",
-            bodyLine: source?.fm.bodyLine ?? 1,
-          };
-        }),
-        files,
-      );
-  findings.push(...embeds.findings);
+    }),
+  };
+  const { findings: broken, parts } = runChecks(
+    [...BUNDLE_CHECKS, ...(options.modules ?? [])],
+    view,
+  );
+  findings.push(...broken);
+  const embeds = (parts.embeds as BundleEmbed[] | undefined) ?? [];
   // An embed is a link too; the edge of its own kind says who takes a text in.
-  for (const e of embeds.embeds) addEdge(e.from, e.file, "embed");
+  for (const e of embeds) addEdge(e.from, e.file, "embed");
 
   return {
     directory,
@@ -836,14 +646,10 @@ export function readBundle(
     rootFingerprint: rootPage?.fingerprint ?? null,
     rootFrontMatter: rootData,
     parts,
-    maps: maps.maps,
-    hazards: hazards.hazards,
-    embeds: embeds.embeds,
-    findings: findingsUnder(
-      checkedVersion(version.okfVersion, options.check ?? "latest"),
-      findings,
-      rootData,
-    ),
+    maps: (parts.maps as BundleMap[] | undefined) ?? [],
+    hazards: (parts.hazards as BundleHazard[] | undefined) ?? [],
+    embeds,
+    findings: findingsUnder(checked, findings),
   };
 }
 

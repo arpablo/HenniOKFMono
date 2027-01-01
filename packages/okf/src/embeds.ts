@@ -1,7 +1,8 @@
 import type { Definition, Heading, Nodes, Paragraph } from "mdast";
 import { toString } from "mdast-util-to-string";
 import { cycles } from "./cycles.ts";
-import type { FindingCode, LocalFinding } from "./findings.ts";
+import type { LocalFinding } from "./findings.ts";
+import type { embedsRules } from "./rules/embeds.ts";
 import { bodyWithoutTitle, parseBody, sections } from "./markdown.ts";
 import { resolve, type BundleFiles } from "./resolve.ts";
 
@@ -20,6 +21,9 @@ import { resolve, type BundleFiles } from "./resolve.ts";
  * finding `embed-...`. Nothing is rejected and no bundle is changed.
  * Pure: it looks only at what it is given.
  */
+
+/** The codes of its findings. */
+export type EmbedCode = (typeof embedsRules)["rules"][number]["code"];
 
 /** The title that makes a link an embed, read without regard to case. */
 export const EMBED_TITLE = "embed";
@@ -54,7 +58,7 @@ export type Embed = {
 export type BrokenEmbed = { raw: string; start: number };
 
 /** What is wrong with a link that has the title of an embed. */
-export type EmbedProblem = { code: FindingCode; line: number | null; text: string };
+export type EmbedProblem = { code: EmbedCode; line: number | null; text: string };
 
 /**
  * The embeds of a body that stands in `file`. A link with the title of an
@@ -245,8 +249,8 @@ export type EmbedPageInput = {
 export function readEmbeds(
   pages: readonly EmbedPageInput[],
   files: BundleFiles,
-): { embeds: BundleEmbed[]; findings: LocalFinding[] } {
-  const findings: LocalFinding[] = [];
+): { embeds: BundleEmbed[]; findings: LocalFinding<EmbedCode>[] } {
+  const findings: LocalFinding<EmbedCode>[] = [];
   const byFile = new Map(pages.map((p) => [p.file, p]));
   const isConcept = (file: string) => byFile.get(file)?.kind === "concept";
   const embeds: BundleEmbed[] = [];

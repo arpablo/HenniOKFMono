@@ -3,7 +3,7 @@ type: Reference
 title: okf
 description: The reading core. It reads a bundle, resolves its links and names what does not follow OKF.
 tags: [packages, reference, bundle]
-generated: { by: claude-code/2.1.358, at: "2026-12-31T09:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-01T15:36:00Z" }
 ---
 
 `@okfmono/okf` turns a folder of Markdown files into data. It needs no
@@ -16,6 +16,9 @@ else.
 | --- | --- |
 | `bundle` | `readBundle()` reads one bundle. `findBundles()` finds the bundles in a folder, and `realFile()` gives the path of a file only if it lies inside the bundle. |
 | `findings` | `conformance()` says whether a bundle follows OKF 0.3, `countBySeverity()` counts the findings. |
+| `rules` | `RULE_MODULES` holds every rule behind a finding, in modules by topic, with severity, source and labels. |
+| `checks` | `BUNDLE_CHECKS` holds the checks of a bundle that was read, one per module of rules. |
+| `checks/module` | `checkModule()` joins rules with a check of your own. The reader of bundles takes it in its option `modules`. |
 | `front-matter` | `splitFrontMatter()` and `parseFrontMatter()` read the head of a single file. |
 | `markdown` | `bodyFacts()` gives the links, images and headings of a text, `sections()` its sections, `visibleText()` its plain text. |
 | `trust` | `pageTrust()` computes the trust tier, the staleness and the lifecycle of a page for a given moment. |

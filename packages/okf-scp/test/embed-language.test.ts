@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { readBundle } from "@okfmono/okf/bundle";
 import { extensionSet } from "@okfmono/okf/extensions";
-import { scpReader } from "@okfmono/okf-scp/scp";
+import { scpModule } from "@okfmono/okf-scp/scp";
 import { cleanUp, makeBundle } from "../../../test-support/helpers";
 
 /** An embed is taken as written; the profile reports one that leads to the wrong language. */
@@ -14,7 +14,7 @@ const concept = (id: string, lang: string, body: string) =>
 
 const read = (files: Record<string, string>, on?: string[]) =>
   readBundle(makeBundle(files), "bundle", {
-    readers: [scpReader],
+    modules: [scpModule],
     ...(on ? { extensions: extensionSet(on) } : {}),
   });
 const found = (b: ReturnType<typeof read>) =>

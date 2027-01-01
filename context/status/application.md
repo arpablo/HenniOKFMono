@@ -4,6 +4,14 @@ What exists and since when, on the one application, its name and start, addresse
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2027-01-01: the checks in modules
+
+What is checked on a bundle that was read stands in modules in
+`packages/okf/src/checks/`, apart from the reader, and maps, hazards, embeds,
+the vocabulary and the profile have the same form (decision 203, step 2 of 4,
+determination MW). No finding changed, compared as for step 1, and neither did
+anything else `readBundle()` gives for the same 36 bundles.
+
 ## 2027-01-01: the register of the rules
 
 Every finding code is a rule in a module of `packages/okf/src/rules/`, with

@@ -2,7 +2,8 @@ import type { Link, List, ListItem, Nodes, Paragraph } from "mdast";
 import { toString } from "mdast-util-to-string";
 import { cycles } from "./cycles.ts";
 import { extensionType } from "./extension-types.ts";
-import type { FindingCode, LocalFinding } from "./findings.ts";
+import type { LocalFinding } from "./findings.ts";
+import type { mapsRules } from "./rules/maps.ts";
 import { parseBody } from "./markdown.ts";
 import { resolve, type BundleFiles } from "./resolve.ts";
 
@@ -15,6 +16,9 @@ import { resolve, type BundleFiles } from "./resolve.ts";
  * entry without one becomes a finding `map-...`.
  * Pure: it looks only at what it is given.
  */
+
+/** The codes of its findings. */
+export type MapCode = (typeof mapsRules)["rules"][number]["code"];
 
 export type MapEntry = {
   /** The text of the link, or of the heading of a group. */
@@ -42,19 +46,14 @@ export type MapPageInput = {
   bodyLine: number;
 };
 
-type Report = (
-  code: FindingCode,
-  file: string | null,
-  text: string,
-  line?: number | null,
-) => void;
+type Report = (code: MapCode, file: string | null, text: string, line?: number | null) => void;
 
 /** Reads the maps of a bundle: every concept of the type `OKF-Map`. */
 export function readMaps(
   pages: readonly MapPageInput[],
   files: BundleFiles,
-): { maps: BundleMap[]; findings: LocalFinding[] } {
-  const findings: LocalFinding[] = [];
+): { maps: BundleMap[]; findings: LocalFinding<MapCode>[] } {
+  const findings: LocalFinding<MapCode>[] = [];
   const report: Report = (code, file, text, line) =>
     findings.push({ code, file, line: line ?? null, text });
   const maps: BundleMap[] = [];

@@ -390,3 +390,13 @@ On 2026-12-08, confirmed with decision 47:
   themselves stay where they were until step 2. `replaces` says which code a
   rule stands in for under OKF 0.1 and 0.2. The labels move from the two label
   sets into the rules, so German stands in the reading core as well.
+- **MW. Why the checks stand apart from the rules** (2027-01-01,
+  unconfirmed). Decision 203, step 2. A check has a file of its own in
+  `checks/`, since the rules carry the labels, which reach the browser, and
+  the checks need the parser. The interface `BundleReader` is gone: a check
+  may give back what it read, such as the maps, so the profile and the
+  extensions have the same form as every other check. `links` also reports
+  `path-outside` and `path-hidden`, which belong to the module `paths`.
+  The rules across bundles, of the time and of the sources stay where they
+  were, outside the reader. Findings on the same line of a file can come in
+  another order over MCP, whose list sorts only by file and line.

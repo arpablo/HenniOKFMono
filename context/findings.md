@@ -14,7 +14,14 @@ severity, source, labels in English and German and the versions of OKF that
 have it, and says when they are checked (`at`). `FINDING_CODES` of
 `@okfmono/okf/findings` and the label sets of `@okfmono/okf-react` are
 derived from it. A new rule is an entry in a module, or a new module with its
-line in `RULE_MODULES`, and its row below. The severities are
+line in `RULE_MODULES`, and its row below.
+
+The rules with `at: "bundle"` are checked in the module of the same name in
+`packages/okf/src/checks/`, a function that gets the bundle that was read
+(`BundleView`) and reports. `packages/okf/src/checks.ts` lists them, and
+`ReadOptions.modules` adds those of other packages, such as `scpModule` of
+`@okfmono/okf-scp`. The rules with `at: "reading"` have no function: the
+reader reports them itself (`bundle.ts`, `metadata.ts`). The severities are
 `error`, `warning` and `info`. A bundle is **conformant** with the version it is checked against, OKF 0.3 by default, when
 it has no finding whose code is marked "decides conformance"
 (`conformance()`); other errors, such as `bundle-size`, concern what the

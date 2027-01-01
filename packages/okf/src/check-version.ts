@@ -20,30 +20,18 @@ export function checkedVersion(declared: string | null, check: Check): CheckedVe
 }
 
 /**
- * The findings of a bundle under the version it is checked against, from
- * those under 0.3. For 0.1 and 0.2 the rules that only 0.3 has go, and their
- * own come in, as the register says (`versions` in `rules.ts`): every Markdown file but the reserved ones has a `type`, and
- * the root `index.md` has no key beside `okf_version`.
+ * The findings of a bundle under the version it is checked against, as the
+ * register says (`versions` in `rules.ts`): a finding whose rule that version
+ * does not have goes, or becomes that of the rule in its place. Under 0.1 and
+ * 0.2 every Markdown file but the reserved ones has a `type`, and the root
+ * `index.md` has no key beside `okf_version`.
  */
 export function findingsUnder(
   version: CheckedVersion,
   findings: readonly LocalFinding[],
-  /** The front matter of the root `index.md`. */
-  root: Record<string, unknown> | null,
 ): LocalFinding[] {
-  if (version === "0.3") return [...findings];
-  const own: LocalFinding[] = findings.flatMap((f) => {
+  return findings.flatMap((f) => {
     const code = codeUnder(version, f.code);
     return code === null ? [] : [{ ...f, code }];
   });
-  const keys = Object.keys(root ?? {}).filter((k) => k !== "okf_version");
-  if (keys.length > 0) {
-    own.push({
-      code: "root-index-keys",
-      file: "index.md",
-      line: 1,
-      text: `OKF ${version} allows only okf_version in the front matter of the root index.md, not ${keys.join(", ")}. If the bundle follows OKF 0.3, declare okf_version "0.3".`,
-    });
-  }
-  return own;
 }

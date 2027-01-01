@@ -1,5 +1,6 @@
 import { extensionType } from "./extension-types.ts";
 import type { LocalFinding } from "./findings.ts";
+import type { vocabularyRules } from "./rules/vocabulary.ts";
 
 /**
  * Definitions of types and tags: a concept of the type `OKF-Typedef` says what
@@ -14,6 +15,9 @@ import type { LocalFinding } from "./findings.ts";
  * bundle is decided by whoever reads several (`vocabulary` of
  * `@okfmono/okf-index`).
  */
+
+/** The codes of its findings. */
+export type VocabularyCode = (typeof vocabularyRules)["rules"][number]["code"];
 
 export const ALIASES_KEY = "x-okf-aliases";
 
@@ -60,8 +64,10 @@ export type DefinitionPageInput = {
 };
 
 /** The findings of the definitions of a bundle: lists that are none, and names claimed twice. */
-export function checkDefinitions(pages: readonly DefinitionPageInput[]): LocalFinding[] {
-  const findings: LocalFinding[] = [];
+export function checkDefinitions(
+  pages: readonly DefinitionPageInput[],
+): LocalFinding<VocabularyCode>[] {
+  const findings: LocalFinding<VocabularyCode>[] = [];
   const claimed = new Map<string, { file: string; name: string }>();
   const definitions = pages
     .filter((p) => p.kind === "concept")

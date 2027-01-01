@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { readBundle } from "@okfmono/okf/bundle";
 import { conformance } from "@okfmono/okf/findings";
-import { canonicalLang, isUrn, profileOf, scpReader, urnKey } from "@okfmono/okf-scp/scp";
+import { canonicalLang, isUrn, profileOf, scpModule, urnKey } from "@okfmono/okf-scp/scp";
 import { cleanUp, makeBundle } from "../../../test-support/helpers";
 
 /**
@@ -18,7 +18,7 @@ const concept = (block: string, body = "", rest = "") =>
 const U = (n: number) => `urn:uuid:00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
 
 const read = (files: Record<string, string>) =>
-  readBundle(makeBundle(files), "bundle", { readers: [scpReader] });
+  readBundle(makeBundle(files), "bundle", { modules: [scpModule] });
 const scp = (b: ReturnType<typeof read>) =>
   b.findings.filter((f) => f.code.startsWith("scp-")).map((f) => `${f.code} ${f.file}`);
 const conceptOf = (b: ReturnType<typeof read>, file: string) =>

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { readBundle } from "@okfmono/okf/bundle";
 import { extensionSet } from "@okfmono/okf/extensions";
-import { profileOf, scpReader } from "@okfmono/okf-scp/scp";
+import { profileOf, scpModule } from "@okfmono/okf-scp/scp";
 import { cleanUp, makeBundle } from "../../../test-support/helpers";
 
 /** The relation `has-hazard` of the profile between a concept and a hazard. */
@@ -15,7 +15,7 @@ const hazard = (block: string, type = "OKF-Hazard") =>
 
 const read = (files: Record<string, string>, on?: string[]) =>
   readBundle(makeBundle(files), "bundle", {
-    readers: [scpReader],
+    modules: [scpModule],
     ...(on ? { extensions: extensionSet(on) } : {}),
   });
 const found = (b: ReturnType<typeof read>, start = "hazard-") =>

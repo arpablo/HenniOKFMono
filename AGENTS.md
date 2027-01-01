@@ -205,7 +205,9 @@ The full list is under `context/memory/`.
 - **A new module of `@okfmono/okf-react`** needs its line in `exports` of
   its `package.json`; the other packages export `./*` to `src/*.ts`.
 - **A new finding code** is a rule in a module of `packages/okf/src/rules/`,
-  with its labels; a new module needs its line in `packages/okf/src/rules.ts`.
+  with its labels; a new module needs its line in `packages/okf/src/rules.ts`,
+  and with `at: "bundle"` its check in `packages/okf/src/checks/` and the
+  line in `packages/okf/src/checks.ts`.
 - **Better Auth stays at 1.7.26 exactly,** with `overrides` for
   `@better-auth/core` and `@better-auth/utils`: two cores in the tree
   break the plugins (`context/memory/application.md`).

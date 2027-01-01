@@ -9,7 +9,7 @@ import { HAZARD_KEY } from "@okfmono/okf/hazards";
 import { ALIASES_KEY, definedKind } from "@okfmono/okf/vocabulary";
 import { conformance, FINDING_CODES, severityOf } from "@okfmono/okf/findings";
 import { parseFrontMatter } from "@okfmono/okf/front-matter";
-import { profileOf, RELATION_TYPES, scpReader } from "@okfmono/okf-scp/scp";
+import { profileOf, RELATION_TYPES, scpModule } from "@okfmono/okf-scp/scp";
 import { buildIndex } from "@okfmono/okf-index/build";
 import { bundleFindings, listFindings, staleFindings } from "@okfmono/okf-index/read";
 import { setIndex } from "../test-support/helpers";
@@ -94,7 +94,7 @@ describe("the example bundles", () => {
   });
 
   it.each(BUNDLES)("%s declares OKF 0.3 and is conformant", (name) => {
-    const bundle = readBundle(path.join(EXAMPLES, name), name, { readers: [scpReader] });
+    const bundle = readBundle(path.join(EXAMPLES, name), name, { modules: [scpModule] });
     const errors = bundle.findings
       .filter((f) => severityOf(f.code) === "error")
       .map((f) => `${f.code} ${f.file}: ${f.text}`);
@@ -129,7 +129,7 @@ describe("the example bundles", () => {
 describe("the bundle of review skills", () => {
   it("raises no finding and holds four skills and a plugin that names two of them", () => {
     const bundle = readBundle(path.join(EXAMPLES, "okf-review-skills"), "okf-review-skills", {
-      readers: [scpReader],
+      modules: [scpModule],
     });
     expect(bundle.findings.map((f) => `${f.code} ${f.file}: ${f.text}`)).toEqual([]);
     const typed = (kind: string) =>
@@ -237,7 +237,7 @@ describe("the copies with the Structured Concept Profile", () => {
         );
       }
       expect(moved).toBe(12);
-      const bundle = readBundle(path.join(EXAMPLES, copy), copy, { readers: [scpReader] });
+      const bundle = readBundle(path.join(EXAMPLES, copy), copy, { modules: [scpModule] });
       expect(bundle.hazards.length).toBe(15);
       expect(bundle.hazards.every((h) => h.level !== null && h.standard === "iso_7010")).toBe(
         true,
@@ -355,7 +355,7 @@ describe("the German translation of a copy", () => {
 
 /** The codes of the findings of a bundle read alone, each once and sorted. */
 function codesOf(name: string): string[] {
-  const bundle = readBundle(dirOf(name), name, { readers: [scpReader] });
+  const bundle = readBundle(dirOf(name), name, { modules: [scpModule] });
   return [...new Set(bundle.findings.map((f) => f.code))].sort();
 }
 
