@@ -24,6 +24,7 @@ import {
 import { currentPersonalStyle } from "@okfmono/okf-next/personal-style";
 import { currentVisitor } from "@okfmono/okf-next/session";
 import { appliedShellTexts } from "@okfmono/okf-styles/store";
+import { DesktopHistory } from "../components/desktop-history";
 import { HeaderSearch } from "../components/header-search";
 import { LanguageSwitch } from "../components/language-switch";
 import { LayoutImage } from "../components/layout-image";
@@ -95,6 +96,21 @@ export default async function Layout({ children }: { children: ReactNode }) {
   const loaded = await loadLibrary(locale);
   // On the desktop no one signs in: the gear leads to the features alone.
   const desktop = isDesktop();
+  const brand = (
+    <Link
+      href="/"
+      className="site-brand text-okf-ink max-md:inline-flex max-md:items-center max-md:text-base"
+    >
+      {/* The mark is decoration: the word names the link. */}
+      <LayoutImage
+        place="mark"
+        width={28}
+        height={28}
+        className="site-brand__mark max-md:mr-1 max-md:size-6 max-md:shrink-0"
+      />
+      <span data-shell="title">{shell.title}</span>
+    </Link>
+  );
   return (
     // The script sets the style variant on `html` before the first paint; React
     // must not take its attributes for a mismatch.
@@ -111,19 +127,15 @@ export default async function Layout({ children }: { children: ReactNode }) {
         </a>
         <header className="okf-shell-header sticky top-0 z-40 border-b">
           <div className="mx-auto flex max-w-okf-page items-center justify-between gap-1 px-2 py-2 md:gap-4 md:px-6 md:py-5">
-            <Link
-              href="/"
-              className="site-brand text-okf-ink max-md:inline-flex max-md:items-center max-md:text-base"
-            >
-              {/* The mark is decoration: the word names the link. */}
-              <LayoutImage
-                place="mark"
-                width={28}
-                height={28}
-                className="site-brand__mark max-md:mr-1 max-md:size-6 max-md:shrink-0"
-              />
-              <span data-shell="title">{shell.title}</span>
-            </Link>
+            {desktop ? (
+              // The window of the app has no bar of a browser with these arrows.
+              <div className="flex min-w-0 items-center gap-1 md:gap-3">
+                <DesktopHistory texts={{ back: t.app.back, forward: t.app.forward }} />
+                {brand}
+              </div>
+            ) : (
+              brand
+            )}
             <div className="flex items-center gap-0 text-[15px] md:gap-6">
               {/* Wide, the magnifier stands before the gear (decision 98). */}
               <div className="md:order-1">

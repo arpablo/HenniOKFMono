@@ -244,6 +244,7 @@ repository is looked up here.
 | 203 | Rules as building blocks, in code and as pages | [application](decisions/application.md) |
 | 204 | A chapter on rules in the handbook | [documents](decisions/documents.md) |
 | 205 | Rules in the desktop app | [operation](decisions/operation.md) |
+| 206 | Back and forward in the desktop app | [operation](decisions/operation.md) |
 | 207 | Images from the internet with a switch | [application](decisions/application.md) |
 
 ## Determined by Claude, confirmed
@@ -595,6 +596,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | MX | How a rule page is read and what it finds | [profile](decisions/profile.md) |
 | MY | How shared rules count | [profile](decisions/profile.md) |
 | MZ | Where rules are described | [documents](decisions/documents.md) |
+| NC | How the desktop app goes back and forward | [operation](decisions/operation.md) |
 | NB | The desktop app carries the version of the release | [operation](decisions/operation.md) |
 | NA | How the desktop app loads a rule bundle | [operation](decisions/operation.md) |
 | ND | How images from other servers are loaded | [application](decisions/application.md) |

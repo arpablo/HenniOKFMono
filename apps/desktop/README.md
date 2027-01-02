@@ -51,6 +51,16 @@ File, Close Bundle (Shift+Cmd+W), leads back to the start page. Its picture
 belongs to the layout chosen in the viewer, one for each layout, made with
 Magnific (`src/assets/`).
 
+## Going back and forward
+
+The window has no bar of a browser, so the header of the viewer shows two
+arrows in the app (`apps/bundle-viewer/src/components/desktop-history.tsx`).
+The menu Go, Cmd with an arrow key on a Mac, Alt with one on Windows and
+Linux, and the side buttons of a mouse do the same. The main process keeps
+the state (`navigationHistory` of Electron) and sends it to the page after
+every navigation. Opening or closing a bundle clears it, since the viewer
+starts anew.
+
 ## Rules
 
 Rules the open bundle states itself (`OKF-Rule`) count without doing anything.

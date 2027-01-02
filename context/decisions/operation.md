@@ -10,6 +10,8 @@ The rules for entries and the list of all of them are in
     (2026-12-08): the backup runs on the VPS, a push brings a new state at
     once, and a page shows all types and leads to their concepts.
     Determinations DR, DS and DT.
+206. **Back and forward in the desktop app** (2027-01-02): the app goes
+     back and forward as a browser does. Determination NC.
 205. **Rules in the desktop app** (2027-01-01): the rules work in the
      desktop app too. One can load a bundle with rules there, and the rules the
      open bundle states itself count as well. Determination NA.
@@ -95,6 +97,13 @@ On 2026-12-08, confirmed with decision 47:
 
 ## Determined by Claude, unconfirmed
 
+- **NC. How the desktop app goes back and forward** (2027-01-02,
+  unconfirmed). Decision 206. Two arrows at the left of the header of the
+  viewer, in the app only, a menu Go, Cmd+arrow and Cmd+[ on a Mac, Alt+arrow
+  elsewhere, and the side buttons of a mouse. Opening or closing a bundle and
+  another rule bundle clear the history, because its pages belong to a viewer
+  that has stopped. The swipe with two fingers on a trackpad is not built:
+  Electron offers none that works with the default settings of macOS.
 - **NB. The desktop app carries the version of the release** (2027-01-01,
   unconfirmed). `apps/desktop/package.json` and its lock file name the version of
   the newest entry of `whats-new.md`, and `tests/manuals.test.ts` compares them.

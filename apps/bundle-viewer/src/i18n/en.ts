@@ -29,6 +29,8 @@ export const en = {
     menu: "Main menu",
     openMenu: "Open menu",
     closeMenu: "Close menu",
+    back: "Back",
+    forward: "Forward",
     settings: "Settings",
     home: "Start",
     explore: "Explore",

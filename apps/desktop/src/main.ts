@@ -12,6 +12,9 @@
  *
  * A second bundle can be loaded for its rules (`OKF_RULES`): they count for
  * every bundle that is opened, until the person removes it.
+ *
+ * The window goes back and forward as a browser does: with the arrows in the
+ * header of the viewer, the menu Go, the keyboard and the side buttons of a mouse.
  */
 
 import crypto from "node:crypto";
@@ -209,7 +212,7 @@ function startViewer(bundle: string): Promise<void> {
       if (!quitting && viewer === null && shown === bundle) {
         shown = null;
         dialog.showErrorBox(NAME, texts().stopped.replace("{code}", String(code)));
-        window?.loadURL(`${ORIGIN}/`);
+        if (window) void showFresh();
       }
     });
   });
@@ -248,7 +251,11 @@ async function closeBundle(): Promise<void> {
   await showFresh();
 }
 
-/** Loads the start of the app anew, without pages kept from the bundle before. */
+/**
+ * Loads the start of the app anew, without pages kept from the bundle before.
+ * The way back ends here, since the pages visited before belong to a viewer that
+ * has stopped.
+ */
 async function showFresh(page = "/"): Promise<void> {
   if (!window) {
     window = openWindow();
@@ -256,6 +263,32 @@ async function showFresh(page = "/"): Promise<void> {
   }
   await window.webContents.session.clearCache();
   await window.loadURL(`${ORIGIN}${page}`);
+  window?.webContents.navigationHistory.clear();
+  tellHistory();
+}
+
+/** Where the window can go from the page it shows. */
+function historyState(): { back: boolean; forward: boolean } {
+  const history = window?.webContents.navigationHistory;
+  return { back: history?.canGoBack() ?? false, forward: history?.canGoForward() ?? false };
+}
+
+/** Goes one page back or forward, if there is one. */
+function go(way: "back" | "forward"): void {
+  const history = window?.webContents.navigationHistory;
+  if (!history || !historyState()[way]) return;
+  if (way === "back") history.goBack();
+  else history.goForward();
+}
+
+/** Tells the menu and the arrows in the header where the window can go. */
+function tellHistory(): void {
+  const state = historyState();
+  for (const way of ["back", "forward"] as const) {
+    const item = Menu.getApplicationMenu()?.getMenuItemById(way);
+    if (item) item.enabled = state[way];
+  }
+  window?.webContents.send("okf:history", state);
 }
 
 /** Shows another bundle, at its start or at a page: the viewer starts anew with it. */
@@ -351,6 +384,7 @@ async function showMcp(): Promise<void> {
 function setMenu(): void {
   const t = texts();
   const mac = process.platform === "darwin";
+  const { back, forward } = historyState();
   Menu.setApplicationMenu(
     Menu.buildFromTemplate([
       ...(mac ? [{ role: "appMenu" as const }] : []),
@@ -409,6 +443,26 @@ function setMenu(): void {
           { role: "togglefullscreen" },
         ],
       },
+      {
+        label: t.go,
+        submenu: [
+          {
+            id: "back",
+            label: t.back,
+            // On a Mac the preload script adds Cmd with an arrow, which a text field keeps.
+            accelerator: mac ? "Cmd+[" : "Alt+Left",
+            enabled: back,
+            click: () => go("back"),
+          },
+          {
+            id: "forward",
+            label: t.forward,
+            accelerator: mac ? "Cmd+]" : "Alt+Right",
+            enabled: forward,
+            click: () => go("forward"),
+          },
+        ],
+      },
       { role: "windowMenu" },
     ]),
   );
@@ -445,6 +499,9 @@ function openWindow(): BrowserWindow {
     openOutside(url);
     return { action: "deny" };
   });
+  // Next.js moves within the page, a full load makes a new one: both change the way back.
+  created.webContents.on("did-navigate", tellHistory);
+  created.webContents.on("did-navigate-in-page", tellHistory);
   created.loadURL(`${ORIGIN}/`);
   return created;
 }
@@ -467,6 +524,13 @@ ipcMain.handle("okf:choose-rules", async (event, kind: unknown) => {
 });
 ipcMain.handle("okf:remove-rules", async (event) => {
   if (fromApp(event)) await useRules(null);
+});
+// The arrows in the header, the keyboard and the side buttons of a mouse.
+ipcMain.handle("okf:history", (event) =>
+  fromApp(event) ? historyState() : { back: false, forward: false },
+);
+ipcMain.on("okf:go", (event, way: unknown) => {
+  if (fromApp(event) && (way === "back" || way === "forward")) go(way);
 });
 ipcMain.on("okf:open", (event, file: unknown) => {
   if (fromApp(event) && typeof file === "string" && file) void openBundle(file);
