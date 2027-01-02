@@ -30,6 +30,8 @@ export const de: Texts = {
     menu: "Hauptmenü",
     openMenu: "Menü öffnen",
     closeMenu: "Menü schließen",
+    back: "Zurück",
+    forward: "Vorwärts",
     settings: "Einstellungen",
     home: "Start",
     explore: "Erkunden",

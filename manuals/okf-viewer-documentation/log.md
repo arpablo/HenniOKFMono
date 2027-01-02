@@ -1,5 +1,8 @@
 # Update Log
 
+## 2027-01-02
+* **Update**: [the desktop app](installing/desktop-app.md#going-back-and-forward) goes back and forward through the pages visited, as a browser does.
+
 ## 2027-01-01
 * **Update**: [the desktop app](installing/desktop-app.md#rules-for-the-bundle) loads a second bundle whose rules count for every bundle that is opened, and opens the page for [the layout of PDFs](running/pdf-layout.md). [Rules for all bundles](running/rules.md) links there.
 * **Update**: how to write a rule stands in the map **Write a Rule** of the bundle **OKF Viewer Developer Handbook** now, with many examples. [Findings](writing/findings.md#rules-of-your-own), [Adding maps, hazards and embeds](writing/adding-extensions.md#a-rule) and [Rules for all bundles](running/rules.md) point there.

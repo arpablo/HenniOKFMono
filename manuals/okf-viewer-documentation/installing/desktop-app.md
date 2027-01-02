@@ -3,7 +3,7 @@ type: Guide
 title: The desktop app
 description: The OKF Viewer as an app for macOS, Windows and Linux, for one person and one bundle, without an account, a server or a network port.
 tags: [installation, desktop, macos, windows, linux, mcp]
-generated: { by: claude-code/2.1.358, at: "2027-01-01T18:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-02T10:45:00Z" }
 ---
 
 # What it is
@@ -67,6 +67,20 @@ picture belongs to the layout you chose.
 
 The app reads the bundle again when it changes, every few seconds. It never
 changes the bundle.
+
+# Going back and forward
+
+The app goes back and forward through the pages you visited, as a browser
+does.
+
+- The two arrows stand at the left of the header. An arrow is pale when there is no page in its direction.
+- The menu **Go** has **Back** and **Forward**.
+- On a Mac, press Cmd with the left or the right arrow key. On Windows and Linux, press Alt with one of them.
+- A mouse with side buttons goes back and forward with them.
+
+In a text field on a Mac, Cmd with an arrow key moves the cursor, as everywhere else.
+The pages visited are forgotten when you open or close a bundle and when you
+choose or remove a rule bundle.
 
 # Rules for the bundle
 
