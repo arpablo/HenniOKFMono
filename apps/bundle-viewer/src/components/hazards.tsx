@@ -7,6 +7,7 @@ import { HazardBox } from "@okfmono/okf-react/hazard-box";
 import { OkfMarkdown, type RenderContext } from "@okfmono/okf-react/markdown";
 import type { Texts } from "../i18n/en";
 import { iconHeightNow } from "../lib/display";
+import { featureActive } from "../lib/extensions";
 import { pageAddress } from "../lib/addresses";
 import { type Reading, embeddedText } from "../lib/reading";
 
@@ -202,6 +203,7 @@ function HazardMessage({
           // The places of the message belong to the page of the hazard.
           elementIds: false,
           iconHeight: iconHeightNow(),
+          webImages: featureActive("web-images"),
           warningBlocks: true,
           headingShift: top === null ? 0 : level - top,
           footnotesLevel: level + 1,

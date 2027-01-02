@@ -139,7 +139,7 @@ The user need not know any setting. So:
 ## What it can do
 
 7. **"Which of these extras do you want?"** All are on by default
-   but the last two. The admin can switch each one later in the browser. Read out the second
+   but the last three. The admin can switch each one later in the browser. Read out the second
    column, not the name.
 
    | Name | What it brings |
@@ -161,6 +161,7 @@ The user need not know any setting. So:
    | \`page-turn\` | the page turns like the leaf of a book with previous and next, and a concept in the reader unfolds |
    | \`declared-version\` | each bundle is checked against the version of OKF it declares, not always against 0.3. Off by default |
    | \`older-versions\` | the page with the findings of a bundle also says what a program that knows only OKF 0.1 or 0.2 would find. Off by default |
+   | \`web-images\` | images in a text that lie on other servers, which then learn the IP address of each reader. Off by default |
 
 8. **"Should the search also find pages that say the same in other words or
    in another language?"** Default: no. It fetches a model of about 135 MB

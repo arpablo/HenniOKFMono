@@ -1,5 +1,8 @@
 # Update Log
 
+## 2027-01-02
+* **Update**: [Reading](interface/reading.md) names `webImages` of `RenderContext`, with which images on other servers are loaded.
+
 ## 2027-01-01
 * **Update**: [Releases and images](viewer/releases.md) says that the desktop app carries the version of the release.
 * **Create**: [Rules in the desktop app](rules/rules-in-the-desktop-app.md) shows three ways to bring a rule into the app and how it works there. The map [Write a Rule](write-a-rule.md) takes it in.

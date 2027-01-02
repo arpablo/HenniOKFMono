@@ -15,7 +15,17 @@ import { INSIDE, type ReaderEntry, flatEntries } from "../lib/reader-entries";
 import { turnTo } from "../lib/reading";
 import { ConceptText } from "./concept-text";
 
-type Given = { origin: string; locale: Locale; t: Texts; now: Date };
+type Given = {
+  origin: string;
+  locale: Locale;
+  t: Texts;
+  now: Date;
+  /**
+   * Keeps the images of other servers at their address, for the print view,
+   * which a browser shows. A book as a file never holds them.
+   */
+  webImages?: boolean;
+};
 
 /** The book of a map before its images are read: where each lies, and its address in the viewer. */
 export type MapBook = Omit<Book, "images"> & {
@@ -24,7 +34,7 @@ export type MapBook = Omit<Book, "images"> & {
 
 /** The book of a map as an EPUB file, with its images. */
 export function mapEbook(open: OpenMap, given: Given): Buffer {
-  const book = mapBook(open, given);
+  const book = mapBook(open, { ...given, webImages: false });
   return writeEpub({
     ...book,
     images: book.images.map(({ file, type, real }) => ({
@@ -43,9 +53,10 @@ type OpenMap = NonNullable<Awaited<ReturnType<typeof openMap>>>;
  * of the map, since a book does not follow later changes. Each entry of the
  * first level is a chapter in a file of its own. A link to a concept of the
  * map leads to its place in the book, any other to the viewer at `origin`.
- * The images are taken in; one that cannot be read leaves its description.
+ * The images are taken in; one that cannot be read leaves its description,
+ * and so does one of another server without `webImages`.
  */
-export function mapBook(open: OpenMap, { origin, locale, t, now }: Given): MapBook {
+export function mapBook(open: OpenMap, { origin, locale, t, now, webImages }: Given): MapBook {
   const { loaded, bundle, map, page, reading, entries, anchors } = open;
   const { view } = reading;
   const address = origin + readerAddress(bundle.slug, map.route);
@@ -152,6 +163,7 @@ export function mapBook(open: OpenMap, { origin, locale, t, now }: Given): MapBo
         e.tag = "span";
       }
     }
+    if (e.tag === "img" && webImages && /^https?:/i.test(e.attributes.src ?? "")) return;
     if (e.tag === "img") {
       const image = imageOf(e.attributes.src ?? "");
       if (image) {

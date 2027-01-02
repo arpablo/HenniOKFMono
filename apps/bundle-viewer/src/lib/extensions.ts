@@ -41,7 +41,8 @@ import { type Config, readConfig } from "./config";
  * of the reader that unfold,
  * `declared-version`, whether a bundle is checked against the version it
  * declares and not always against OKF 0.3, and
- * `older-versions`, what a reader of OKF 0.1 or 0.2 would find in a bundle, on the page of its findings.
+ * `older-versions`, what a reader of OKF 0.1 or 0.2 would find in a bundle, on the page of its findings,
+ * `web-images`, the images of a text whose address leads to another server.
  */
 export const FEATURE_IDS = [
   "ratings",
@@ -54,18 +55,24 @@ export const FEATURE_IDS = [
   "page-turn",
   "declared-version",
   "older-versions",
+  "web-images",
 ] as const;
 export type FeatureId = (typeof FEATURE_IDS)[number];
 
-/** What is off until the admin switches it on: checks only some libraries need. */
-const OFF_AT_FIRST: readonly SwitchId[] = ["declared-version", "older-versions"];
+/**
+ * What is off until the admin switches it on: checks only some libraries need,
+ * and the images from other servers, which then learn who reads. In the desktop
+ * app those images are on at first, since its one reader opens a bundle of their own.
+ */
+const OFF_AT_FIRST: readonly SwitchId[] = ["declared-version", "older-versions", "web-images"];
+const offAtFirst = (id: SwitchId): boolean =>
+  OFF_AT_FIRST.includes(id) && !(id === "web-images" && isDesktop());
 
 /** Everything the admin can switch, in the order of the settings page. */
 export type SwitchId = ExtensionId | FeatureId;
 export const SWITCH_IDS: readonly SwitchId[] = [...EXTENSION_IDS, ...FEATURE_IDS];
 export type SwitchSet = ReadonlySet<SwitchId>;
-const onAtFirst = (): SwitchSet =>
-  new Set(SWITCH_IDS.filter((id) => !OFF_AT_FIRST.includes(id)));
+const onAtFirst = (): SwitchSet => new Set(SWITCH_IDS.filter((id) => !offAtFirst(id)));
 
 const isSwitchId = (id: string): id is SwitchId =>
   (SWITCH_IDS as readonly string[]).includes(id);
@@ -118,9 +125,7 @@ function storedSwitches(config: Config): SwitchSet {
   const without: unknown[] = off;
   const added: unknown[] = Array.isArray(chosen) ? chosen : [];
   return new Set(
-    SWITCH_IDS.filter((id) =>
-      OFF_AT_FIRST.includes(id) ? added.includes(id) : !without.includes(id),
-    ),
+    SWITCH_IDS.filter((id) => (offAtFirst(id) ? added.includes(id) : !without.includes(id))),
   );
 }
 
@@ -143,8 +148,8 @@ export function switchExtension(config: Config, id: string, on: boolean): Switch
   const next = new Set(readSwitches(config));
   if (on) next.add(id);
   else next.delete(id);
-  const off = SWITCH_IDS.filter((e) => !OFF_AT_FIRST.includes(e) && !next.has(e));
-  const added = OFF_AT_FIRST.filter((e) => next.has(e));
+  const off = SWITCH_IDS.filter((e) => !offAtFirst(e) && !next.has(e));
+  const added = SWITCH_IDS.filter((e) => offAtFirst(e) && next.has(e));
   fs.mkdirSync(config.data, { recursive: true });
   const file = fileOf(config);
   const draft = `${file}.${process.pid}.new`;

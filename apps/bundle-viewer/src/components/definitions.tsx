@@ -8,6 +8,7 @@ import { OkfMarkdown, type RenderContext } from "@okfmono/okf-react/markdown";
 import type { Texts } from "../i18n/en";
 import { pageAddress } from "../lib/addresses";
 import { iconHeightNow } from "../lib/display";
+import { featureActive } from "../lib/extensions";
 
 /**
  * What a type or tag means, above the list of its pages: the description of
@@ -110,6 +111,7 @@ function DefinitionText({
     // The places of the text belong to the page of the definition.
     elementIds: false,
     iconHeight: iconHeightNow(),
+    webImages: featureActive("web-images"),
     warningBlocks: extensionOn("hazards"),
     // Its headings stand below the title of the list.
     headingShift: top === null ? 0 : 2 - top,

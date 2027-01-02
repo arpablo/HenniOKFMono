@@ -26,9 +26,12 @@ export const PAGED = "/print/paged-1.0.0-alpha.4.js";
 /** The cookie with the layout this browser chose last; `print.js` writes it. */
 export const PRINT_CHOICE = "okf-print";
 
-/** What the page may load: the fonts, scripts and media of this viewer, nothing else. */
-export const PRINT_CSP =
-  "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'";
+/**
+ * What the page may load: the fonts, scripts and media of this viewer, and with
+ * `webImages` the images of other servers, nothing else.
+ */
+export const printPolicy = (webImages: boolean) =>
+  `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:${webImages ? " https: http:" : ""}; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`;
 
 /**
  * The print view of a map as a whole HTML document. The book stands in a

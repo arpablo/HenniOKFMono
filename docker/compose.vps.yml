@@ -57,7 +57,7 @@ services:
       # hippo, cortex, cookbook, terracotta or the name of a custom variant.
       # OKF_STYLE: "okf"
       # The extensions that are on until the admin switches one, or none.
-      # OKF_EXTENSIONS: "maps,skills,hazards,embeds,vocabulary,rules,scp,ratings,related,svg-images,reader,ebook,pdf,bundle-layout,page-turn,declared-version,older-versions"
+      # OKF_EXTENSIONS: "maps,skills,hazards,embeds,vocabulary,rules,scp,ratings,related,svg-images,reader,ebook,pdf,bundle-layout,page-turn,declared-version,older-versions,web-images"
       # true: a new bundle is seen by the admins only until one releases it.
       # OKF_VISIBILITY_STRICT: "true"
       # How often the viewer looks for changed sources, at least 5.

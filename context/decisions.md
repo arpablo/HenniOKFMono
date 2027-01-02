@@ -244,6 +244,7 @@ repository is looked up here.
 | 203 | Rules as building blocks, in code and as pages | [application](decisions/application.md) |
 | 204 | A chapter on rules in the handbook | [documents](decisions/documents.md) |
 | 205 | Rules in the desktop app | [operation](decisions/operation.md) |
+| 207 | Images from the internet with a switch | [application](decisions/application.md) |
 
 ## Determined by Claude, confirmed
 
@@ -596,6 +597,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | MZ | Where rules are described | [documents](decisions/documents.md) |
 | NB | The desktop app carries the version of the release | [operation](decisions/operation.md) |
 | NA | How the desktop app loads a rule bundle | [operation](decisions/operation.md) |
+| ND | How images from other servers are loaded | [application](decisions/application.md) |
 | MA | Where the focus goes when a link leads into the reader | [reading](decisions/reading.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |

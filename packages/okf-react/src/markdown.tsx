@@ -73,6 +73,11 @@ export type RenderContext = {
    * `ICON_HEIGHT` by default, none with 0.
    */
   iconHeight?: number;
+  /**
+   * Whether an image whose address leads to another server is loaded from
+   * there; off by default, so that no other server learns who reads.
+   */
+  webImages?: boolean;
   /** Whether a fenced block of the language `warning` is shown as a safety message. */
   warningBlocks?: boolean;
   /**
@@ -255,6 +260,13 @@ function markInLine() {
     };
     walk(tree);
   };
+}
+
+/** The address of an image on another server, or null for a scheme other than http and https. */
+function webAddress(url: string, scheme: string | null): string | null {
+  // `//host` takes the scheme of the page, which in the desktop app is none of the web.
+  if (scheme === null) return `https:${url}`;
+  return scheme === "http" || scheme === "https" ? url : null;
 }
 
 /** The URL as written, or what the HTML tree has. */
@@ -481,10 +493,26 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
       return block;
     },
     // An image of the bundle is shown with its size, so that the page does not
-    // jump while loading; an outside one is never loaded, its text stays.
+    // jump while loading; one of another server only where the context asks for
+    // it (`webImages`), else its text stays.
     img: ({ node, src, alt }) => {
       const raw = rawOf(node, src);
       const r = resolve(c.file, raw, c.files);
+      const web = c.webImages && r.kind === "url" ? webAddress(r.url, r.scheme) : null;
+      if (web) {
+        return (
+          // The other server does not learn which page shows its image.
+          <img
+            id={place(node)}
+            src={web}
+            alt={alt ?? ""}
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            className="okf-image"
+          />
+        );
+      }
       const m = r.kind === "asset" && isImage(r.file) ? c.media(r.file) : null;
       if (!m) return <span className="okf-image-missing">{alt}</span>;
       const icon =

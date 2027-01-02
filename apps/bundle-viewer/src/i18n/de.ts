@@ -207,6 +207,7 @@ export const de: Texts = {
       "page-turn": "Blätter-Effekte",
       "declared-version": "Gegen die Version des Bundles prüfen",
       "older-versions": "Prüfung gegen OKF 0.1 und 0.2",
+      "web-images": "Bilder aus dem Internet",
     },
     texts: {
       maps: "Eine Seite vom Typ OKF-Map gibt den Seiten ihres Bundles eine andere Ordnung als die Ordner. Der Viewer bietet sie als Inhaltsverzeichnis an.",
@@ -240,6 +241,8 @@ export const de: Texts = {
         "Befunde und Konformität richten sich dann nach der OKF-Version, die ein Bundle angibt, also 0.1, 0.2 oder 0.3. Gibt es keine an oder eine, die der Viewer nicht kennt, gilt 0.3. Solange das aus ist, wird jedes Bundle gegen 0.3 geprüft. Die Seiten sehen in beiden Fällen gleich aus. Nach einer Änderung liest der Viewer die Bundles neu. Anfangs ist das aus.",
       "older-versions":
         "Die Seite mit den Befunden eines Bundles nennt zusätzlich, was einem Programm auffiele, das nur OKF 0.1 oder 0.2 kennt. Das hilft, wenn andere deine Bundles mit einem solchen Programm lesen. Die Angaben stehen getrennt von den Befunden und zählen nirgends mit. Anfangs ist das aus.",
+      "web-images":
+        "Zeigt ein Bild, dessen Adresse zu einem anderen Server führt, etwa in einem Artikel aus dem Web. Der Browser des Lesers holt es dort, dieser Server erfährt also die IP-Adresse des Lesers und den Zeitpunkt. Solange das aus ist, steht an seiner Stelle die Bildbeschreibung, und kein fremder Server wird gefragt. Anfangs ist das aus, in der Desktop-App an.",
     },
   },
   setup: {

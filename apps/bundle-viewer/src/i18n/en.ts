@@ -205,6 +205,7 @@ export const en = {
       "page-turn": "Page-turning effects",
       "declared-version": "Check against the version of the bundle",
       "older-versions": "Check against OKF 0.1 and 0.2",
+      "web-images": "Images from the internet",
     },
     texts: {
       maps: "A page of the type OKF-Map gives the pages of its bundle another order than the folders. The viewer offers it as a table of contents.",
@@ -238,6 +239,8 @@ export const en = {
         "Findings and conformance then follow the version of OKF that a bundle declares, 0.1, 0.2 or 0.3. A bundle that declares none, or one the viewer does not know, is checked against 0.3. While this is off, every bundle is checked against 0.3. The pages look the same either way. After a change the viewer reads the bundles again. This is off at first.",
       "older-versions":
         "The page with the findings of a bundle also says what a reader that knows only OKF 0.1 or 0.2 would find in it. That helps when others use such a reader for your bundles. The notes stand apart from the findings and count nowhere. This is off at first.",
+      "web-images":
+        "Shows an image whose address leads to another server, as in an article saved from the web. The browser of the reader fetches it there, so that server learns the address of the reader's computer and the time. While this is off, the description of the image stands in its place and no other server is asked. This is off at first, in the desktop app it is on.",
     },
   },
   setup: {

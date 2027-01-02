@@ -6,6 +6,7 @@ import { HazardBox } from "@okfmono/okf-react/hazard-box";
 import { OkfMarkdown, type RenderContext } from "@okfmono/okf-react/markdown";
 import type { Texts } from "../i18n/en";
 import { iconHeightNow } from "../lib/display";
+import { featureActive } from "../lib/extensions";
 import { INSIDE, type ReaderEntry } from "../lib/reader-entries";
 import type { Reading } from "../lib/reading";
 import { embedder } from "./embeds";
@@ -69,6 +70,7 @@ export function ConceptText({
     sourceLabels: {},
     sanctionedLine: null,
     iconHeight: iconHeightNow(),
+    webImages: featureActive("web-images"),
     warningBlocks: extensionOn("hazards"),
     embed:
       resolved && text !== null

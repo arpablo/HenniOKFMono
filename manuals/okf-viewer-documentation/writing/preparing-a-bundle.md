@@ -3,7 +3,7 @@ type: Guide
 title: Preparing a bundle
 description: What the viewer reads from your files, from the label of the cover page to images and links.
 tags: [bundle, front-matter, images, links]
-generated: { by: claude-code/2.1.358, at: "2026-12-30T12:05:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-02T10:40:00Z" }
 ---
 
 # A bundle that shows well
@@ -99,6 +99,9 @@ and adds `verified`. The badge then tells your readers exactly that.
 - Put images and other files inside the bundle and link them with a
   relative path. The viewer serves them under `/media/<bundle>/<path>`.
   A link that leaves the bundle is a finding, and the file is not served.
+- An image with an address on the web shows only where an admin has switched on
+  [Images from the internet](../running/extensions.md#when-to-switch-on-the-images-from-the-internet).
+  Elsewhere its description stands in its place.
 - An image up to 64 pixels high that stands in a sentence or in a cell of a
   table is an icon and stays in the line. A larger one gets a line of its
   own. An admin can [change that height](../running/extensions.md#the-height-of-icons).

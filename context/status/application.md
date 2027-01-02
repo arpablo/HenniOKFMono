@@ -4,6 +4,12 @@ What exists and since when, on the one application, its name and start, addresse
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2027-01-02: images from the internet
+
+An image on another server shows while the feature `web-images` is on: on at
+first in the desktop app, off at first on the web (decision 207,
+determination ND).
+
 ## 2027-01-01: the checks in modules
 
 What is checked on a bundle that was read stands in modules in

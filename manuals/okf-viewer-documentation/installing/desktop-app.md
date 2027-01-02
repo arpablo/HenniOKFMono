@@ -3,7 +3,7 @@ type: Guide
 title: The desktop app
 description: The OKF Viewer as an app for macOS, Windows and Linux, for one person and one bundle, without an account, a server or a network port.
 tags: [installation, desktop, macos, windows, linux, mcp]
-generated: { by: claude-code/2.1.358, at: "2027-01-01T18:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-02T10:40:00Z" }
 ---
 
 # What it is
@@ -18,6 +18,9 @@ The gear leads to the features of the viewer. Each can be switched on and
 off there, as an admin does in [Extensions](../running/extensions.md). **Set
 up** beside the extension for PDFs leads to [the layout of
 PDFs](../running/pdf-layout.md).
+Images that a page takes from another server show from the start. The switch
+[Images from the internet](../running/extensions.md#when-to-switch-on-the-images-from-the-internet)
+turns them off.
 Accounts, comments, ratings, a shared vocabulary, sources, folders and the
 other settings are not part of the app.
 
