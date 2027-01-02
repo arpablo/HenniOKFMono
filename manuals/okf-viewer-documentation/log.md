@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2027-01-02
+* **Update**: an admin can let pages show images from other servers, which the desktop app does from the start. [Extensions](running/extensions.md#when-to-switch-on-the-images-from-the-internet) says what that means for readers. [Preparing a bundle](writing/preparing-a-bundle.md#images-files-and-links), [The desktop app](installing/desktop-app.md) and [Settings](reference/settings.md) name it.
 * **Update**: [the desktop app](installing/desktop-app.md#going-back-and-forward) goes back and forward through the pages visited, as a browser does.
 
 ## 2027-01-01

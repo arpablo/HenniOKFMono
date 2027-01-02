@@ -96,7 +96,12 @@ export function ImageViewer({
     >
       {open && (
         <figure className="okf-image-viewer__figure">
-          <img src={open.src} alt={open.alt} className="okf-image-viewer__image" />
+          <img
+            src={open.src}
+            alt={open.alt}
+            referrerPolicy="no-referrer"
+            className="okf-image-viewer__image"
+          />
           {open.alt && (
             <figcaption className="okf-image-viewer__caption">{open.alt}</figcaption>
           )}

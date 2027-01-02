@@ -278,6 +278,20 @@ describe("the renderer: images and element ids", () => {
     expect(out).toContain('<span class="okf-image-missing">Gone</span>');
   });
 
+  it("an image of another server is loaded only where the context asks for it", () => {
+    const out = html(
+      "![Far](https://example.invalid/x.png) ![Near](//example.invalid/y.png) " +
+        "![Odd](javascript:alert) ![Data](data:image/png;base64,AA) ![Gone](../images/b.png)",
+      { webImages: true },
+    );
+    expect(out).toContain('src="https://example.invalid/x.png" alt="Far"');
+    expect(out).toContain('src="https://example.invalid/y.png" alt="Near"');
+    expect(out.match(/referrerPolicy="no-referrer"/gi)).toHaveLength(2);
+    for (const alt of ["Odd", "Data", "Gone"]) {
+      expect(out).toContain(`<span class="okf-image-missing">${alt}</span>`);
+    }
+  });
+
   it("headings move one level down with the slug of their text, ties with a counter", () => {
     const out = html("# Setup\n\n## Setup\n\nSame text.\n\nSame text.");
     expect(out).toContain('<h2 id="setup">Setup</h2>');

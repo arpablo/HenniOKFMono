@@ -12,7 +12,7 @@ import { readConfig } from "../../../../../lib/config";
 import { featureActive } from "../../../../../lib/extensions";
 import { openMap } from "../../../../../lib/open-map";
 import { readPrintDefault } from "../../../../../lib/print-default";
-import { PRINT_CHOICE, PRINT_CSP, printDocument } from "../../../../../lib/print-document";
+import { PRINT_CHOICE, printDocument, printPolicy } from "../../../../../lib/print-document";
 import { readPrintLayout } from "../../../../../lib/print-layout";
 
 export const runtime = "nodejs";
@@ -39,11 +39,13 @@ async function get(request: Request, { params }: Params): Promise<Response> {
     });
   }
   const { locale, t } = await getTexts();
+  const webImages = featureActive("web-images");
   const book = mapBook(open, {
     origin: isDesktop() ? DESKTOP_ORIGIN : baseAddress(request),
     locale,
     t,
     now: new Date(),
+    webImages,
   });
   const asked = new URL(request.url).searchParams;
   const kept = (await cookies()).get(PRINT_CHOICE)?.value;
@@ -60,7 +62,7 @@ async function get(request: Request, { params }: Params): Promise<Response> {
   return new Response(page, {
     headers: {
       "content-type": "text/html; charset=utf-8",
-      "content-security-policy": PRINT_CSP,
+      "content-security-policy": printPolicy(webImages),
       // It holds what this visitor may see.
       "cache-control": "private, no-store",
       "x-robots-tag": "noindex",

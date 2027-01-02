@@ -3,7 +3,7 @@ type: Reference
 title: Reading a page
 description: "The components that show a page of a bundle. The reading view with its contents and drawer, the panel of a page, the Markdown renderer, the navigation, the head of a page, embeds, safety messages and the image viewer."
 tags: [components, reading, markdown, navigation, reference]
-generated: { by: claude-code/2.1.358, at: "2026-12-30T11:40:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-02T10:40:00Z" }
 ---
 
 # The frame of the reading view
@@ -84,6 +84,7 @@ bundle and the application.
 | `sanctionedLine` | where a sanctioned computation block starts |
 | `elementIds` | whether the places of the body get element IDs, on by default |
 | `iconHeight` | up to which height in pixels an image in a sentence is an icon, 64 by default and none with 0 |
+| `webImages` | whether an image on another server is loaded from there, off by default. Without it its description stands in its place |
 | `warningBlocks` | whether a fenced block `warning` is shown as a safety message |
 | `embed` | a function that sets an embed in, or null to keep the link |
 | `brokenEmbed` | a function that says what stands in the place of an embed without a target, or null to keep the link |

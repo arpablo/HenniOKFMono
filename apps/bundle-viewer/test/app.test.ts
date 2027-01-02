@@ -1188,6 +1188,31 @@ describe("the extensions", () => {
     expect(featureActive("older-versions")).toBe(false);
   });
 
+  it("load images from other servers at first only in the desktop app", async () => {
+    const dir = await library();
+    const config = readConfig();
+    const file = path.join(dir, "data", "extensions.json");
+    const stored = () => JSON.parse(fs.readFileSync(file, "utf8"));
+    expect(featureActive("web-images")).toBe(false);
+    switchExtension(config, "web-images", true);
+    expect(stored()).toEqual({ off: [], on: ["web-images"] });
+    expect(featureActive("web-images")).toBe(true);
+    fs.rmSync(file);
+
+    vi.stubEnv("OKF_MODE", "desktop");
+    expect(featureActive("web-images")).toBe(true);
+    // A choice made before this feature came leaves it on.
+    fs.writeFileSync(file, '{"off":["page-turn"]}');
+    expect(featureActive("web-images")).toBe(true);
+    switchExtension(config, "web-images", false);
+    expect(stored().off).toContain("web-images");
+    expect(featureActive("web-images")).toBe(false);
+    expect(featureActive("older-versions")).toBe(false);
+    switchExtension(config, "web-images", true);
+    expect(featureActive("web-images")).toBe(true);
+    vi.stubEnv("OKF_MODE", "");
+  });
+
   it("check the bundles against the version they declare only while that is on", async () => {
     const dir = await library();
     writeFiles(dir, {

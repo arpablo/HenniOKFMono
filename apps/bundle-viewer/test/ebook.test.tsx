@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { buildIndex } from "@okfmono/okf-index/build";
@@ -6,7 +7,7 @@ import { en } from "../src/i18n/en";
 import { escapeXml, toMarkup, writeMarkup } from "../src/lib/ebook-markup";
 import { bookDisposition, bookName } from "../src/lib/epub";
 import { openMap } from "../src/lib/open-map";
-import { printDocument } from "../src/lib/print-document";
+import { printDocument, printPolicy } from "../src/lib/print-document";
 import { DEFAULT_PRINT_LAYOUT, readPrintLayout } from "../src/lib/print-layout";
 import { cleanUp, makeBundle, setIndex, tempDir } from "../../../test-support/helpers";
 
@@ -38,7 +39,7 @@ const FILES: Record<string, string> = {
   "none.md": concept("Nothing", "No list.", "", "OKF-Map"),
   "mow.md": concept(
     "Mow",
-    "![The lawn](lawn.svg)\n\nA & B < C.\n\n![Lost](lost.svg)\n\n" +
+    "![The lawn](lawn.svg)\n\nA & B < C.\n\n![Lost](lost.svg) ![Afar](https://images.example/a.png)\n\n" +
       "[Water](water.md), [its end](water.md#end), [no such place](water.md#gone), [Alone](alone.md), " +
       "[outside](https://example.org/a?b=1&c=2).\n\n- [x] done\n\n| A |\n| :-: |\n| 1 |",
     "x-okf-scp:\n  relations:\n    has-hazard: [urn:example:blades]\n",
@@ -195,6 +196,27 @@ describe("a map as an e-book", () => {
     expect(page).toContain("DANGER");
     const empty = await print("none");
     expect(empty).not.toContain('class="front contents"');
+  });
+
+  it("shows an image of another server only on paper, and only while that is on", async () => {
+    const dir = process.env.OKF_DATA!;
+    const AFAR = 'src="https://images.example/a.png"';
+    expect(await print("tour")).not.toContain("images.example");
+    expect(printPolicy(false)).not.toContain("https:");
+    fs.writeFileSync(path.join(dir, "extensions.json"), '{"off":[],"on":["web-images"]}');
+    try {
+      vi.stubEnv("OKF_BUNDLE", dir);
+      const open = (await openMap("garden", "tour"))!;
+      const paper = mapBook(open, { ...given, webImages: true });
+      expect(JSON.stringify(paper.chapters)).toContain("https://images.example/a.png");
+      expect(printPolicy(true)).toContain("img-src 'self' data: https: http:;");
+      // The file of a book holds its images itself, so here the description stays.
+      const chapter = (await make("tour")).get("book/chapter-1.xhtml")!;
+      expect(chapter).not.toContain(AFAR);
+      expect(chapter).toContain("Afar");
+    } finally {
+      fs.rmSync(path.join(dir, "extensions.json"));
+    }
   });
 
   it("is laid out for the paper and the pages the address asks for", async () => {

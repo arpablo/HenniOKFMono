@@ -105,6 +105,9 @@ The rules for entries and the list of all of them are in
     start. Built in four steps: the register, the checks moved into the
     modules, the pages, the shared rules with their settings. Until the third
     step the findings stay exactly as they were.
+207. **Images from the internet with a switch** (2027-01-02): an image whose
+    address leads to another server was never loaded. Now a switch decides,
+    on at first in the desktop app and off on the web. Determination ND.
 
 ## Determined by Claude, confirmed
 
@@ -400,3 +403,12 @@ On 2026-12-08, confirmed with decision 47:
   The rules across bundles, of the time and of the sources stay where they
   were, outside the reader. Findings on the same line of a file can come in
   another order over MCP, whose list sorts only by file and line.
+- **ND. How images from other servers are loaded** (2027-01-02, unconfirmed).
+  Decision 207. The feature `web-images` stands last in the list. The
+  reader's browser fetches the image, without a referrer; the viewer is no
+  proxy for it, since it would then fetch any address a bundle names. Only
+  `http`, `https` and `//host`, the last always over `https`. The size is not
+  known before, so such an image is never an icon and the page may move while
+  it loads. The print view and its PDF show it, with `img-src` opened only
+  while the switch is on. An e-book keeps the description, since it holds its
+  images itself. MCP still does not name such images.

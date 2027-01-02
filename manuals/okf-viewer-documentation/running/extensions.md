@@ -3,13 +3,13 @@ type: Guide
 title: Extensions
 description: Switching on and off what the viewer does beyond plain OKF, such as maps, hazards, embeds and plugins, and features such as ratings and related pages.
 tags: [extensions, maps, hazards, embeds, plugins, scp, ratings]
-generated: { by: claude-code/2.1.358, at: "2027-01-01T17:00:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-02T10:40:00Z" }
 ---
 
-# Plain OKF, plus seventeen switches
+# Plain OKF, plus eighteen switches
 
 Out of the box the viewer reads plain OKF. Seven extensions add more,
-such as reading paths, safety messages and plugins. Ten features of the
+such as reading paths, safety messages and plugins. Eleven features of the
 viewer itself have a switch too, such as the ratings. You decide which of
 them your library uses.
 
@@ -34,7 +34,7 @@ beyond that for pages of a certain type or with a certain key.
 [Installing a plugin](../agents/installing-plugins.md) describe what readers and agents
 see of them.
 
-Ten more switches stand in the same list. They are features of the viewer
+Eleven more switches stand in the same list. They are features of the viewer
 itself.
 
 | Feature | What the viewer does |
@@ -49,14 +49,15 @@ itself.
 | Page-turning effects | turns the page like the leaf of a book with **Previous** and **Next** ([A page and its details](../reading/page.md)), and unfolds a concept in the reader for maps |
 | Check against the version of the bundle | checks a bundle against the version of OKF it declares, not always against 0.3 ([Findings](../writing/findings.md#the-version-a-bundle-is-checked-against)). It is off at first |
 | Check against OKF 0.1 and 0.2 | says on the page **Findings** of a bundle what a reader of an earlier version would find in it ([Findings](../writing/findings.md#earlier-versions-of-okf)). It is off at first |
+| Images from the internet | shows an image whose address leads to another server, such as in an article saved from the web. It is off at first, and on at first in the [desktop app](../installing/desktop-app.md) |
 
 # Switching an extension or a feature
 
-The gear, then **Viewer Configuration**, lists all seventeen in its section
+The gear, then **Viewer Configuration**, lists all eighteen in its section
 **Extensions**, below the switches for
 [guests](who-sees-what.md#what-guests-may). A toggle switches its
 extension or feature off or on. The button **?** beside a name explains it and says
-what it reads, and a click on the title of a section folds it. Everything but the two checks against other versions of OKF is on until
+what it reads, and a click on the title of a section folds it. Everything but the two checks against other versions of OKF and the images from the internet is on until
 you switch it off, unless the setting `OKF_EXTENSIONS` of the installation
 names those that start on. Once you switch one here, your choice counts
 and the setting no longer does.
@@ -136,8 +137,27 @@ extension are not reported.
   against OKF 0.3.
 * **Check against OKF 0.1 and 0.2 off.** The page **Findings** of a bundle
   has no section about earlier versions.
+* **Images from the internet off.** The description of such an image stands in
+  its place, and no other server is asked.
 
 Switching it on again brings all of it back, the ratings included.
+
+# When to switch on the images from the internet
+
+An image in a page can lie in the bundle or on another server, with an
+address such as `https://example.org/photo.jpg`. With the switch on, the
+browser of each reader fetches the second kind from that server. The server
+learns the address of the reader's computer and the time. The viewer
+does not tell it which page was open.
+
+Leave the switch off when your viewer is public, or when readers must not be
+visible to others. Switch it on when your bundles hold articles from the web
+and the people who read them agree. Such an image is missing without a
+connection to the internet, and when its server no longer has it. An image
+that should last belongs [into the bundle](../writing/preparing-a-bundle.md#images-files-and-links).
+
+A [PDF](../reading/maps.md#a-map-as-a-pdf) shows these images too while the
+switch is on. An e-book always has their description instead.
 
 # When to switch off the pictures inside SVG files
 

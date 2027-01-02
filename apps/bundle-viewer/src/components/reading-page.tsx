@@ -299,6 +299,7 @@ export function ReadingPage({
     ),
     sanctionedLine: sanctioned,
     iconHeight: iconHeightNow(),
+    webImages: featureActive("web-images"),
     // A block `warning` is a safety message while the extension is on.
     warningBlocks: extensionOn("hazards"),
     embed:

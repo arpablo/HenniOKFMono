@@ -9,3 +9,5 @@ x-okf-rule:
   require:
     - field: x-workshop-minutes
 ---
+
+![A lamp far away](https://images.example/lamp.svg)

@@ -18,6 +18,9 @@ The gear leads to the features of the viewer. Each can be switched on and
 off there, as an admin does in [Extensions](../running/extensions.md). **Set
 up** beside the extension for PDFs leads to [the layout of
 PDFs](../running/pdf-layout.md).
+Images that a page takes from another server show from the start. The switch
+[Images from the internet](../running/extensions.md#when-to-switch-on-the-images-from-the-internet)
+turns them off.
 Accounts, comments, ratings, a shared vocabulary, sources, folders and the
 other settings are not part of the app.
 

@@ -33,7 +33,7 @@ test.describe("as an admin", () => {
     await expect(page).toHaveURL(new RegExp(`${EXTENSIONS}$`));
     await expect(page.locator("h1")).toHaveText("Viewer Configuration");
     await expect(page.locator("#extensions-title")).toHaveText("Extensions");
-    await expect(page.locator("[data-extension]")).toHaveCount(17);
+    await expect(page.locator("[data-extension]")).toHaveCount(18);
     await expect(page.locator('[data-extension][data-on="1"]')).toHaveCount(15);
     await accessible(page);
     expect((await page.request.get("/plugins")).status()).toBe(200);
@@ -574,6 +574,39 @@ test.describe("as an admin", () => {
     expect(await middle()).toEqual([255, 0, 0]);
   });
 
+  test("asks another server for an image only while that is on", async ({ page }) => {
+    const asked: (string | undefined)[] = [];
+    await page.route("https://images.example/**", (route) => {
+      asked.push(route.request().headers().referer);
+      return route.fulfill({
+        contentType: "image/svg+xml",
+        body: '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"/>',
+      });
+    });
+    const row = page.locator('[data-extension="web-images"]');
+    const flip = async (on: string) => {
+      await page.goto(EXTENSIONS);
+      await page.getByRole("switch", { name: "Images from the internet" }).click();
+      await expect(row).toHaveAttribute("data-on", on);
+      await page.goto("/bundles/workshop-words/read/minutes");
+    };
+    const image = page.getByRole("button", { name: /A lamp far away/ });
+    await page.goto("/bundles/workshop-words/read/minutes");
+    await expect(page.locator(".okf-image-missing")).toHaveText("A lamp far away");
+    expect(asked).toEqual([]);
+
+    await flip("1");
+    await expect(image).toHaveJSProperty("naturalWidth", 300);
+    expect(asked[0]).toBeUndefined();
+    await image.click();
+    await expect(page.locator("dialog.okf-image-viewer img")).toBeVisible();
+    await page.keyboard.press("Escape");
+
+    await flip("0");
+    await expect(page.locator(".okf-image-missing")).toBeVisible();
+    await expect(image).toHaveCount(0);
+  });
+
   test("keeps the height of an icon and refuses one that is too large", async ({ page }) => {
     await page.goto(EXTENSIONS);
     const row = page.locator('[data-setting="iconHeight"]');
@@ -597,7 +630,7 @@ test.describe("as an admin", () => {
     await page.goto(EXTENSIONS);
     const section = page.locator("#extensions");
     const maps = section.locator('[data-extension="maps"]');
-    await expect(section).toContainText("15 of 17 on");
+    await expect(section).toContainText("15 of 18 on");
     const text = maps.getByText("A page of the type OKF-Map");
     await expect(text).toBeHidden();
     await maps.getByRole("button", { name: "About Maps", exact: true }).click();
