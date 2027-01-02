@@ -519,6 +519,11 @@ On 2026-12-08, confirmed with decision 47:
   used, since it is a copy that can differ. Sources outside the bundle give
   no notice, one level deep only, and there is no switch. MCP, the search and
   the reader for maps do not name it.
+- **NE. How a link to an image opens** (2027-01-02, unconfirmed). The user
+  reported that an image opened by a link could not be closed: the file filled
+  the window without a header, in the desktop app without any button. A link to
+  an image of the bundle now opens in the image viewer, in the browser too. A
+  link to another file, such as a PDF or a text, still opens the file itself.
 - **MA. Where the focus goes when a link leads into the reader**
   (2026-12-29, unconfirmed). The heading of the entry takes the focus,
   without a frame, and no longer its button, which browsers framed although

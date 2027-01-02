@@ -600,6 +600,7 @@ withdrawn by decision 21, AT to BG by decision 17.
 | NB | The desktop app carries the version of the release | [operation](decisions/operation.md) |
 | NA | How the desktop app loads a rule bundle | [operation](decisions/operation.md) |
 | ND | How images from other servers are loaded | [application](decisions/application.md) |
+| NE | How a link to an image opens | [reading](decisions/reading.md) |
 | MA | Where the focus goes when a link leads into the reader | [reading](decisions/reading.md) |
 | JE | The check of a bundle without the viewer | [repository](decisions/repository.md) |
 | IU | The long files of `context/` by topic | [repository](decisions/repository.md) |

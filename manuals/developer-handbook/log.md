@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2027-01-02
+* **Update**: [Reading](interface/reading.md) says that `ImageViewer` opens links to images too.
 * **Update**: [Reading](interface/reading.md) names `webImages` of `RenderContext`, with which images on other servers are loaded.
 
 ## 2027-01-01
