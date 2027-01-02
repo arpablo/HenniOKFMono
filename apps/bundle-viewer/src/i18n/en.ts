@@ -693,7 +693,7 @@ export const en = {
       reading: {
         title: "Reading",
         items:
-          "Bundles as a website: contents, breadcrumb, Previous and Next|A head that stays: title, trust badge and tools remain in view while the text scrolls, or fold to one line|Folders: up to three levels, each with a cover image and a description|Size of the tiles: a slider puts more of them into a row|In focus: one bundle or one map at the top of the start page|Page details: sources, provenance, front matter and the pages that link here, unchanged as you turn the pages|Related pages: up to three pages close in meaning below a text, with the search by meaning turned on|Large images: a click opens them|On the phone: contents and details slide in from the sides|Two languages: the interface in English and German",
+          "Bundles as a website: contents, breadcrumb, Previous and Next|A head that stays: title, trust badge and tools remain in view while the text scrolls, or fold to one line|Folders: up to three levels, each with a cover image and a description|Size of the tiles: a slider puts more of them into a row|In focus: one bundle or one map at the top of the start page|Page details: sources, provenance, front matter and the pages that link here, unchanged as you turn the pages|Related pages: up to three pages close in meaning below a text, with the search by meaning turned on|Large images: a click opens them|Images from the internet: pages show them once an admin allows it|On the phone: contents and details slide in from the sides|Two languages: the interface in English and German",
       },
       finding: {
         title: "Finding",
