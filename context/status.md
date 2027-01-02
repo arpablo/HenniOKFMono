@@ -64,6 +64,7 @@ topic, and its row at the top of the list below.
 
 | Date | Entry | File |
 | --- | --- | --- |
+| 2027-01-02 | links to images open in the image viewer | [reading](status/reading.md) |
 | 2027-01-02 | images from the internet | [application](status/application.md) |
 | 2027-01-02 | back and forward in the desktop app | [operation](status/operation.md) |
 | 2027-01-01 | a chapter on rules in the handbook | [documents](status/documents.md) |

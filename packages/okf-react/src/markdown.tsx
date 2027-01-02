@@ -409,7 +409,11 @@ export function OkfMarkdown({ text, context: c }: { text: string; context: Rende
         case "media": {
           const m = c.media(d.file);
           return m ? (
-            <a href={m.href} className="okf-link okf-link--file">
+            <a
+              href={m.href}
+              className="okf-link okf-link--file"
+              data-okf-image={isImage(d.file) || undefined}
+            >
               {children}
             </a>
           ) : (

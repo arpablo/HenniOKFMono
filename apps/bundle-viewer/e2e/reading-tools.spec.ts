@@ -244,3 +244,32 @@ test("no reading history and no bookmarks of the viewer", async ({ browser }) =>
   await expect(page.locator("[data-bundle-resume]")).toHaveCount(0);
   await page.close();
 });
+test("a link to an image opens it over the page, with a way to close it", async ({ page }) => {
+  await page.goto(READ + "/guide/setup");
+  await page.goto(care);
+  const link = page.getByRole("link", { name: "The whole lamp" });
+  await expect(link).toHaveAttribute("aria-haspopup", "dialog");
+  const dialog = page.locator("dialog.okf-image-viewer");
+  await link.click();
+  await expect(dialog.getByRole("img", { name: "The whole lamp" })).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`${care}$`));
+  await dialog.getByRole("button", { name: "Close" }).click();
+  await expect(dialog).toBeHidden();
+  await expect(link).toBeFocused();
+  // By keyboard too.
+  await link.press("Enter");
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+});
+test("an open image does not stay over the page one goes back to", async ({ page }) => {
+  await page.goto(READ + "/guide/setup");
+  const contents = page.locator("aside").getByRole("navigation", { name: "Contents" });
+  await contents.locator(`a[href="${care}"]`).click();
+  await page.waitForURL(`**${care}`);
+  await page.getByRole("link", { name: "The whole lamp" }).click();
+  await expect(page.locator("dialog.okf-image-viewer")).toBeVisible();
+  await page.goBack();
+  await page.waitForURL("**/guide/setup");
+  await expect(page.locator("dialog.okf-image-viewer")).toBeHidden();
+});

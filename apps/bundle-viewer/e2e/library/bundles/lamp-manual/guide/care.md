@@ -9,3 +9,7 @@ tags: [care, lamp]
 
 Dust the shade with a dry cloth and check the cable for damage. If the shade
 came loose, [set up the lamp](setup.md) again.
+
+| Part | Picture |
+| --- | --- |
+| Shade | [The whole lamp](../images/lamp.svg) |

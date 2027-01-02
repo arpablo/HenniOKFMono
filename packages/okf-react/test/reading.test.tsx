@@ -257,6 +257,13 @@ describe("the renderer: links through the one resolver", () => {
     expect(out).toContain('title="Not a link: files/data.bin"');
   });
 
+  it("a link to an image is marked for the image viewer, another file is not", () => {
+    expect(html("[The button](../images/a.png)")).toContain(
+      '<a href="/media/demo/images/a.png?v=1" class="okf-link okf-link--file" data-okf-image="true">',
+    );
+    expect(html("[notes](../files/notes.txt)")).not.toContain("data-okf-image");
+  });
+
   it("[[wikilinks]] and raw HTML stay no links and no markup", () => {
     const out = html('[[Setup]] <script>alert(1)</script> <a href="x">x</a>');
     expect(out).toContain("[[Setup]]");

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { OkfLabels } from "./labels-en";
+import { isImage } from "@okfmono/okf/media";
 import type { PathField } from "@okfmono/okf/resolve";
 import type { MediaView } from "./media-view";
 
@@ -51,7 +52,12 @@ export function PathFieldView({
     case "asset": {
       const m = f.file ? lookup.media(f.file) : null;
       return m ? (
-        <a href={m.href} title={f.raw} className="okf-path-field okf-path-field--file">
+        <a
+          href={m.href}
+          title={f.raw}
+          className="okf-path-field okf-path-field--file"
+          data-okf-image={isImage(f.file!) || undefined}
+        >
           {label ?? code(f.file!)}
         </a>
       ) : (

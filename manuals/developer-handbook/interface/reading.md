@@ -3,7 +3,7 @@ type: Reference
 title: Reading a page
 description: "The components that show a page of a bundle. The reading view with its contents and drawer, the panel of a page, the Markdown renderer, the navigation, the head of a page, embeds, safety messages and the image viewer."
 tags: [components, reading, markdown, navigation, reference]
-generated: { by: claude-code/2.1.358, at: "2027-01-02T10:40:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-02T15:30:00Z" }
 ---
 
 # The frame of the reading view
@@ -113,7 +113,10 @@ to which a script moves the focus takes `tabIndex={-1}`.
 layout. It finds the images that `OkfMarkdown` writes
 (`.okf-content img.okf-image` without the icons that are not shrunk, or `selector`). A click, Enter or Space
 opens an image large in a modal dialog. Escape, a click or the button
-closes it, and the focus returns to the image.
+closes it, and the focus returns to the image. A link to an image of the
+bundle carries `data-okf-image` and opens the same way (`VIEWER_LINKS`).
+With Cmd, Ctrl, Shift or Alt held it stays an ordinary link. Going to another
+page closes the dialog.
 
 # Navigation
 

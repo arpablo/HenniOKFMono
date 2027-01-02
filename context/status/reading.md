@@ -4,6 +4,13 @@ What exists and since when, on the reading page, its panel and bars, tags, types
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2027-01-02: links to images open in the image viewer
+
+A link to an image of the bundle, in a text or in a field of the panel, opens
+it over the page instead of leaving the page for the file (determination NE).
+The viewer closes when one goes to another page. Tested in
+`packages/okf-react/test/reading.test.tsx` and `e2e/reading-tools.spec.ts`.
+
 ## 2027-01-01: a source that changed after the check
 
 A page that names a concept of its bundle as source says above its text and

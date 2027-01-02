@@ -3,7 +3,7 @@ type: Guide
 title: A page and its details
 description: The contents, the head and the text of a page, the panel Page details, and reading on a phone.
 tags: [reading, page-details, phone]
-generated: { by: claude-code/2.1.358, at: "2026-12-30T11:40:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-02T15:30:00Z" }
 ---
 
 # What stands where
@@ -35,7 +35,8 @@ Here is where you spend most of your time.
   The page rolls away from its lower corner like a sheet of paper. It changes at once when your
   system asks for reduced motion, in a browser that cannot show it,
   or when the admin has [switched the effect off](../running/extensions.md).
-- Images open large with a click, and Escape closes them. A small icon in
+- Images open large with a click, and **Close** or Escape closes them. A
+  link to an image of the bundle opens it the same way. A small icon in
   a sentence stays as it is.
 
 # Page details
