@@ -93,6 +93,7 @@
 | `src/lib/rules.ts` | the bundle with the shared rules and the bundles left out, in `rules.json` | `readSharedRules`, `setSharedRules`, `rulesChoice` |
 | `src/lib/changes-viewer.ts` | who may change how the viewer works, the admin or the person at the desktop application | `changesTheViewer` |
 | `src/lib/desktop-rules.ts` | the bundle the desktop application loads for its rules, also for its MCP server | `isRulesBundle`, `DESKTOP_RULES` |
+| `src/components/desktop-history.tsx` | the arrows back and forward in the header of the desktop application | `DesktopHistory` |
 | `src/components/desktop-rules.tsx` | the buttons of the desktop application that load or remove it | `DesktopRules` |
 | `src/components/shared-bundle-form.tsx` | the form that chooses such a bundle, for the vocabulary and the rules | `SharedBundleForm` |
 | `src/app/settings/rules/page.tsx` | the shared rules for the admin, and every rule in force |

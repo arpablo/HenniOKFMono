@@ -2,6 +2,9 @@
 export const en = {
   file: "File",
   view: "View",
+  go: "Go",
+  back: "Back",
+  forward: "Forward",
   openFolder: "Open Bundle Folder…",
   openZip: "Open Bundle Zip File…",
   closeBundle: "Close Bundle",

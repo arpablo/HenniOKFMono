@@ -4,6 +4,9 @@ import type { Texts } from "./en";
 export const de: Texts = {
   file: "Ablage",
   view: "Darstellung",
+  go: "Gehe zu",
+  back: "Zurück",
+  forward: "Vorwärts",
   openFolder: "Bundle-Ordner öffnen …",
   openZip: "Bundle-Zip-Datei öffnen …",
   closeBundle: "Bundle schließen",

@@ -4,6 +4,13 @@ What exists and since when, on the image, a VPS, backup, sync after a push.
 The newest state stands first. The list of all entries is in
 [status.md](../status.md).
 
+## 2027-01-02: back and forward in the desktop app
+
+The desktop app goes back and forward with two arrows in the header, a menu
+Go, the keyboard and the side buttons of a mouse (decision 206, determination
+NC). Tried in Electron on Linux under Xvfb. The keys of the Mac and Windows
+are not tried there.
+
 ## 2027-01-01: a rule bundle in the desktop app
 
 The desktop app loads a second bundle for its rules, from the menu File or the
