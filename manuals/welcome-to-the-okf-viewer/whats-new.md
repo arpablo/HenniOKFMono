@@ -3,12 +3,21 @@ type: Guide
 title: What's new
 description: Every release of the OKF Viewer and its new features, the newest first.
 tags: [releases, features]
-generated: { by: claude-code/2.1.358, at: "2027-01-01T18:15:00Z" }
+generated: { by: claude-code/2.1.358, at: "2027-01-02T13:30:00Z" }
 ---
 
 Each release stands here with its most important features. The page of a release
 on GitHub holds the full list, the files to install and what to know before an
 update.
+
+# 0.7.1, January 2, 2027
+
+The desktop app finds its way back, and pages show images from the web.
+
+- [Back and forward](https://okfviewer.henrietteeinstein.cloud/bundles/okf-viewer-documentation/read/installing/desktop-app#going-back-and-forward). The desktop app goes through the pages you visited, with arrows, the keyboard or the side buttons of a mouse.
+- [Images from the internet](https://okfviewer.henrietteeinstein.cloud/bundles/okf-viewer-documentation/read/running/extensions#when-to-switch-on-the-images-from-the-internet). A page shows images that lie on other servers. This is on in the desktop app, and on a website an admin switches it on.
+
+[Release 0.7.1 on GitHub](https://github.com/arpablo/HenniOKFMono/releases/tag/v0.7.1)
 
 # 0.7.0, January 1, 2027
 
